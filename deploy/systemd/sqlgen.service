@@ -1,0 +1,32 @@
+# =====================================================================
+# 可选：开机自启（Docker 已 enable 时通常不需要；仅作冗余保险）
+# =====================================================================
+# 服务器现状：Caddy / yshome 由 systemd 管理，Docker 由 systemd 管理；
+# 容器带 restart: unless-stopped，Docker 开机后会自动拉起 sqlgen-mysql/api。
+# 本单元是冗余保险，安装前请确认没有同名单元（一般不会有）。
+#
+# 安装（新增文件，不覆盖任何现有单元）：
+#   install -m 644 /opt/sqlgen/deploy/systemd/sqlgen.service /etc/systemd/system/sqlgen.service
+#   systemctl daemon-reload
+#   systemctl enable --now sqlgen.service
+# 卸载：
+#   systemctl disable --now sqlgen.service && rm -f /etc/systemd/system/sqlgen.service
+# =====================================================================
+[Unit]
+Description=SQLGen (docker compose) - 电力营销问答式 SQL 生成系统
+Documentation=file:/opt/sqlgen/README.md
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=/opt/sqlgen
+EnvironmentFile=/opt/sqlgen/.env
+ExecStart=/usr/bin/docker compose --project-name sqlgen -f /opt/sqlgen/docker-compose.yml up -d
+ExecStop=/usr/bin/docker compose --project-name sqlgen -f /opt/sqlgen/docker-compose.yml stop
+TimeoutStartSec=600
+
+[Install]
+WantedBy=multi-user.target

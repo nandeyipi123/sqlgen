@@ -1,0 +1,113 @@
+[
+  {
+    "label": "环比",
+    "question": "2026年10月各用户用电量环比2026年9月的下降幅度，列出下降超过20%的用户",
+    "execStatus": "OK",
+    "repairRounds": 0,
+    "rowCount": 88,
+    "elapsedMs": 2552,
+    "sql": "SELECT y.yhbh AS 用户编号, y.yhmc AS 用户名称, ROUND(d9.ydl,2) AS 上月用电量, ROUND(d10.ydl,2) AS 本月用电量, ROUND((d10.ydl - d9.ydl) / d9.ydl * 100, 2) AS 环比变化率 FROM c_ydl d10 JOIN c_ydl d9 ON d10.yhbh = d9.yhbh AND d9.ym = '202609' JOIN c_yhxx y ON d10.yhbh = y.yhbh WHERE d10.ym = '202610' AND d9.ydl > 0 AND (d10.ydl - d9.ydl) / d9.ydl * 100 < -20 ORDER BY 环比变化率 ASC",
+    "tables": [
+      "c_ydl",
+      "c_yhxx"
+    ],
+    "errors": [],
+    "check": {
+      "has_with": false,
+      "has_over": false,
+      "parse_ok": true,
+      "cte": false,
+      "window": false,
+      "ok": true
+    }
+  },
+  {
+    "label": "同比",
+    "question": "2026年10月各供电所应收电费与2025年10月相比的同比变化率",
+    "execStatus": "OK",
+    "repairRounds": 0,
+    "rowCount": 5,
+    "elapsedMs": 2262,
+    "sql": "SELECT CASE a.gds WHEN 'YC' THEN '城东供电所' WHEN 'CN' THEN '城南供电所' WHEN 'XC' THEN '新城供电所' WHEN 'BH' THEN '滨海供电所' WHEN 'LA' THEN '临安供电所' ELSE a.gds END AS 供电所, SUM(CASE WHEN b.ym = '202610' THEN b.ysje ELSE 0 END) AS 本期应收电费, SUM(CASE WHEN b.ym = '202510' THEN b.ysje ELSE 0 END) AS 同期应收电费, ROUND((SUM(CASE WHEN b.ym = '202610' THEN b.ysje ELSE 0 END) - SUM(CASE WHEN b.ym = '202510' THEN b.ysje ELSE 0 END)) / SUM(CASE WHEN b.ym = '202510' THEN b.ysje ELSE 0 END) * 100, 2) AS 同比变化率 FROM c_khxx a JOIN c_ysdf b ON a.khbh = b.khbh WHERE b.ym IN ('202610', '202510') GROUP BY a.gds ORDER BY 同比变化率 DESC",
+    "tables": [
+      "c_khxx",
+      "c_ysdf"
+    ],
+    "errors": [],
+    "check": {
+      "has_with": false,
+      "has_over": false,
+      "parse_ok": true,
+      "cte": false,
+      "window": false,
+      "ok": true
+    }
+  },
+  {
+    "label": "排名 TopN",
+    "question": "2026年10月各用户的用电量排名前10",
+    "execStatus": "OK",
+    "repairRounds": 0,
+    "rowCount": 10,
+    "elapsedMs": 1595,
+    "sql": "SELECT d.yhbh AS 用户编号, y.yhmc AS 用户名称, d.ydl AS 用电量 FROM c_ydl d LEFT JOIN c_yhxx y ON d.yhbh = y.yhbh WHERE d.ym = '202610' ORDER BY d.ydl DESC LIMIT 10",
+    "tables": [
+      "c_ydl",
+      "c_yhxx"
+    ],
+    "errors": [],
+    "check": {
+      "has_with": false,
+      "has_over": false,
+      "parse_ok": true,
+      "cte": false,
+      "window": false,
+      "ok": true
+    }
+  },
+  {
+    "label": "去重计数",
+    "question": "每个供电所下有多少个不同的客户（去重计数）",
+    "execStatus": "OK",
+    "repairRounds": 0,
+    "rowCount": 5,
+    "elapsedMs": 1829,
+    "sql": "SELECT CASE a.gds WHEN 'YC' THEN '城东供电所' WHEN 'CN' THEN '城南供电所' WHEN 'XC' THEN '新城供电所' WHEN 'BH' THEN '滨海供电所' WHEN 'LA' THEN '临安供电所' ELSE a.gds END AS 供电所, COUNT(DISTINCT a.khbh) AS 客户数 FROM c_khxx a GROUP BY a.gds ORDER BY 客户数 DESC",
+    "tables": [
+      "c_khxx"
+    ],
+    "errors": [],
+    "check": {
+      "has_with": false,
+      "has_over": false,
+      "parse_ok": true,
+      "cte": false,
+      "window": false,
+      "ok": true
+    }
+  },
+  {
+    "label": "分组内比较",
+    "question": "2026年10月欠费金额高于本供电所平均欠费金额的用户清单",
+    "execStatus": "OK",
+    "repairRounds": 1,
+    "rowCount": 11,
+    "elapsedMs": 5512,
+    "sql": "SELECT t.gds AS 供电所代码, CASE t.gds WHEN 'YC' THEN '城东供电所' WHEN 'CN' THEN '城南供电所' WHEN 'XC' THEN '新城供电所' WHEN 'BH' THEN '滨海供电所' WHEN 'LA' THEN '临安供电所' ELSE t.gds END AS 供电所, y.yhbh AS 用户编号, y.yhmc AS 用户名称, tq.tqmc AS 台区名称, f.qfje AS 欠费金额, t.avg_qfje AS 本所平均欠费金额 FROM (SELECT k.gds, AVG(s.qfje) AS avg_qfje FROM c_khxx k JOIN c_ysdf s ON k.khbh = s.khbh WHERE s.ym = '202610' AND s.qfje > 0 GROUP BY k.gds) t JOIN c_khxx k2 ON k2.gds = t.gds JOIN c_yhxx y ON y.khbh = k2.khbh JOIN c_tq tq ON y.tqbh = tq.tqbh JOIN c_ysdf f ON f.yhbh = y.yhbh AND f.ym = '202610' WHERE f.qfje > 0 AND f.qfje > t.avg_qfje ORDER BY t.gds, f.qfje DESC",
+    "tables": [
+      "c_khxx",
+      "c_yhxx",
+      "c_tq",
+      "c_ysdf"
+    ],
+    "errors": [],
+    "check": {
+      "has_with": false,
+      "has_over": false,
+      "parse_ok": true,
+      "cte": false,
+      "window": false,
+      "ok": true
+    }
+  }
+]

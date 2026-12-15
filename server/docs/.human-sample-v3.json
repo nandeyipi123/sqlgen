@@ -1,0 +1,442 @@
+[
+  {
+    "index": 1,
+    "domain": "客户档案",
+    "question": "城南供电所暂停状态的客户名单（含客户编号、名称、联系电话）",
+    "errors": [],
+    "execStatus": "OK",
+    "rowCount": 10,
+    "repairRounds": 0,
+    "elapsedMs": 1513,
+    "sql": "SELECT khbh AS 客户编号, khmc AS 客户名称, lxdh AS 联系电话 FROM c_khxx WHERE gds = 'CN' AND khzt = '02'",
+    "explain": "从客户基本信息表中筛选城南供电所（gds='CN'）且客户状态为暂停（khzt='02'）的客户，输出客户编号、名称和联系电话。",
+    "assumptions": [
+      "未指定时间范围，按当前客户状态快照查询，不限制立户日期"
+    ],
+    "tables": [
+      "c_khxx"
+    ],
+    "rows": [
+      [
+        "3700000001",
+        "宁波城南电子厂",
+        "13195366400"
+      ],
+      [
+        "3700000053",
+        "李芳",
+        "18451479842"
+      ],
+      [
+        "3700000057",
+        "宁波城南电器股份有限公司",
+        "15008160696"
+      ]
+    ],
+    "columns": [
+      "客户编号",
+      "客户名称",
+      "联系电话"
+    ],
+    "execError": null
+  },
+  {
+    "index": 2,
+    "domain": "客户档案",
+    "question": "按供电所和用户类型统计客户数量",
+    "errors": [],
+    "execStatus": "OK",
+    "rowCount": 23,
+    "repairRounds": 0,
+    "elapsedMs": 1539,
+    "sql": "SELECT CASE a.gds WHEN 'YC' THEN '城东供电所' WHEN 'CN' THEN '城南供电所' WHEN 'XC' THEN '新城供电所' WHEN 'BH' THEN '滨海供电所' WHEN 'LA' THEN '临安供电所' ELSE a.gds END AS 供电所, CASE a.yhlx WHEN '01' THEN '居民' WHEN '02' THEN '商业' WHEN '03' THEN '大工业' WHEN '04' THEN '一般工商业' WHEN '05' THEN '农业生产' ELSE a.yhlx END AS 用户类型, COUNT(*) AS 客户数量 FROM c_khxx a WHERE a.khzt = '01' GROUP BY a.gds, a.yhlx ORDER BY a.gds, a.yhlx",
+    "explain": "按供电所和用户类型分组统计状态正常的在册客户数量",
+    "assumptions": [
+      "客户数按业务口径只统计状态正常的客户（khzt='01'），不含暂停和销户",
+      "未指定时间范围，统计当前全部在册客户"
+    ],
+    "tables": [
+      "c_khxx"
+    ],
+    "rows": [
+      [
+        "滨海供电所",
+        "居民",
+        19
+      ],
+      [
+        "滨海供电所",
+        "商业",
+        5
+      ],
+      [
+        "滨海供电所",
+        "大工业",
+        1
+      ]
+    ],
+    "columns": [
+      "供电所",
+      "用户类型",
+      "客户数量"
+    ],
+    "execError": null
+  },
+  {
+    "index": 3,
+    "domain": "电费",
+    "question": "2026年9月城东供电所欠费超过500元的用户，按欠费金额倒序取前10条",
+    "errors": [],
+    "execStatus": "OK",
+    "rowCount": 5,
+    "repairRounds": 0,
+    "elapsedMs": 2157,
+    "sql": "SELECT y.yhbh AS 用户编号, y.yhmc AS 用户名称, CASE k.gds WHEN 'YC' THEN '城东供电所' WHEN 'CN' THEN '城南供电所' WHEN 'XC' THEN '新城供电所' WHEN 'BH' THEN '滨海供电所' WHEN 'LA' THEN '临安供电所' ELSE k.gds END AS 供电所, f.ym AS 账期, f.qfje AS 欠费金额 FROM c_ysdf f JOIN c_yhxx y ON f.yhbh = y.yhbh JOIN c_khxx k ON y.khbh = k.khbh WHERE f.ym = '202609' AND k.gds = 'YC' AND f.qfje > 500 ORDER BY f.qfje DESC LIMIT 10",
+    "explain": "查询2026年9月账期、城东供电所（gds='YC'）下欠费金额大于500元的用户，按欠费金额倒序取前10条。",
+    "assumptions": [
+      "欠费口径按 c_ysdf.qfje > 0 定义，本需求额外要求欠费金额超过500元，故条件为 qfje > 500",
+      "供电所归属取客户基本信息表 c_khxx.gds",
+      "账期 2026年9月 写作 '202609'"
+    ],
+    "tables": [
+      "c_ysdf",
+      "c_yhxx",
+      "c_khxx"
+    ],
+    "rows": [
+      [
+        "3800000073",
+        "宁波城东建材股份有限公司",
+        "城东供电所",
+        "202609",
+        19063.09
+      ],
+      [
+        "3800000028",
+        "宁波城东电子厂",
+        "城东供电所",
+        "202609",
+        2969.07
+      ],
+      [
+        "3800000116",
+        "宁波城东纺织有限公司",
+        "城东供电所",
+        "202609",
+        2301.14
+      ]
+    ],
+    "columns": [
+      "用户编号",
+      "用户名称",
+      "供电所",
+      "账期",
+      "欠费金额"
+    ],
+    "execError": null
+  },
+  {
+    "index": 4,
+    "domain": "电费",
+    "question": "2026年8月到10月每月实收电费总额",
+    "errors": [],
+    "execStatus": "OK",
+    "rowCount": 3,
+    "repairRounds": 0,
+    "elapsedMs": 1312,
+    "sql": "SELECT ym AS 账期, SUM(sjje) AS 实收电费总额 FROM c_ysdf WHERE ym BETWEEN '202608' AND '202610' GROUP BY ym ORDER BY ym",
+    "explain": "按账期汇总2026年8月至10月每月实收电费（SUM(sjje)），逐月输出总额。",
+    "assumptions": [
+      "时间范围按账期 ym 取 '202608' 至 '202610' 三个自然月",
+      "实收电费按业务口径使用 SUM(c_ysdf.sjje)",
+      "未限定机构范围，统计全部客户"
+    ],
+    "tables": [
+      "c_ysdf"
+    ],
+    "rows": [
+      [
+        "202608",
+        1503540.12
+      ],
+      [
+        "202609",
+        1879871.98
+      ],
+      [
+        "202610",
+        1876238.89
+      ]
+    ],
+    "columns": [
+      "账期",
+      "实收电费总额"
+    ],
+    "execError": null
+  },
+  {
+    "index": 5,
+    "domain": "电费",
+    "question": "2026年10月欠费率最高的3个供电所",
+    "errors": [],
+    "execStatus": "OK",
+    "rowCount": 3,
+    "repairRounds": 0,
+    "elapsedMs": 1712,
+    "sql": "SELECT CASE a.gds WHEN 'YC' THEN '城东供电所' WHEN 'CN' THEN '城南供电所' WHEN 'XC' THEN '新城供电所' WHEN 'BH' THEN '滨海供电所' WHEN 'LA' THEN '临安供电所' ELSE a.gds END AS 供电所, ROUND(SUM(b.qfje) / SUM(b.ysje) * 100, 2) AS 欠费率 FROM c_khxx a JOIN c_ysdf b ON a.khbh = b.khbh WHERE b.ym = '202610' GROUP BY a.gds ORDER BY ROUND(SUM(b.qfje) / SUM(b.ysje) * 100, 2) DESC LIMIT 3",
+    "explain": "按供电所汇总2026年10月的欠费金额与应收电费，计算欠费率（金额口径），取欠费率最高的3个供电所。",
+    "assumptions": [
+      "欠费率按业务口径使用 SUM(qfje)/SUM(ysje)*100 计算，未剔除冲正负值",
+      "仅统计2026年10月账期数据",
+      "按供电所代码分组，输出时转换为中文名称"
+    ],
+    "tables": [
+      "c_khxx",
+      "c_ysdf"
+    ],
+    "rows": [
+      [
+        "滨海供电所",
+        40.44
+      ],
+      [
+        "城东供电所",
+        27.83
+      ],
+      [
+        "城南供电所",
+        20.93
+      ]
+    ],
+    "columns": [
+      "供电所",
+      "欠费率"
+    ],
+    "execError": null
+  },
+  {
+    "index": 6,
+    "domain": "电量",
+    "question": "2026年10月用电量环比下降超过20%的用户",
+    "errors": [],
+    "execStatus": "OK",
+    "rowCount": 88,
+    "repairRounds": 0,
+    "elapsedMs": 2238,
+    "sql": "WITH cur AS (SELECT yhbh, SUM(ydl) AS ydl FROM c_ydl WHERE ym = '202610' GROUP BY yhbh), prev AS (SELECT yhbh, SUM(ydl) AS ydl FROM c_ydl WHERE ym = '202609' GROUP BY yhbh) SELECT c.yhbh AS 用户编号, y.yhmc AS 用户名称, p.ydl AS 上月用电量, c.ydl AS 本月用电量, ROUND((c.ydl - p.ydl) / p.ydl * 100, 2) AS 环比变化率 FROM cur c JOIN prev p ON c.yhbh = p.yhbh JOIN c_yhxx y ON c.yhbh = y.yhbh WHERE p.ydl > 0 AND (c.ydl - p.ydl) / p.ydl * 100 < -20 ORDER BY 环比变化率 ASC",
+    "explain": "以用户编号为单位汇总2026年10月与2026年9月的用电量，计算月度环比变化率，筛选出环比下降超过20%（即变化率小于-20%）的用户，并关联用户信息表带出用户名称。",
+    "assumptions": [
+      "环比对比的上月取2026年9月（ym='202609'）",
+      "用电量按用户编号汇总（同一用户多计量点/多条记录先求和）",
+      "上月用电量为0的用户无法计算环比，予以排除",
+      "下降超过20%指环比变化率 < -20%"
+    ],
+    "tables": [
+      "c_yhxx",
+      "c_ydl"
+    ],
+    "rows": [
+      [
+        "3800000167",
+        "褚勇",
+        515.19,
+        71.79,
+        -86.07
+      ],
+      [
+        "3800000240",
+        "宁波滨海电子厂",
+        2756.71,
+        458.57,
+        -83.37
+      ],
+      [
+        "3800000105",
+        "宁波临安塑料有限公司",
+        4921.95,
+        862.03,
+        -82.49
+      ]
+    ],
+    "columns": [
+      "用户编号",
+      "用户名称",
+      "上月用电量",
+      "本月用电量",
+      "环比变化率"
+    ],
+    "execError": null
+  },
+  {
+    "index": 7,
+    "domain": "计量",
+    "question": "各计量点类型的计量点数量",
+    "errors": [],
+    "execStatus": "OK",
+    "rowCount": 2,
+    "repairRounds": 0,
+    "elapsedMs": 1036,
+    "sql": "SELECT CASE jldlx WHEN '01' THEN '单相计量点' WHEN '02' THEN '三相计量点' ELSE jldlx END AS 计量点类型, COUNT(*) AS 计量点数量 FROM c_jld GROUP BY jldlx ORDER BY 计量点数量 DESC",
+    "explain": "按计量点类型（jldlx）分组统计 c_jld 表中的计量点数量，并将类型代码转换为中文含义输出。",
+    "assumptions": [
+      "统计全部计量点，不区分计量点状态（jldzt）",
+      "未指定时间范围，按全量数据统计"
+    ],
+    "tables": [
+      "c_jld"
+    ],
+    "rows": [
+      [
+        "单相计量点",
+        124
+      ],
+      [
+        "三相计量点",
+        116
+      ]
+    ],
+    "columns": [
+      "计量点类型",
+      "计量点数量"
+    ],
+    "execError": null
+  },
+  {
+    "index": 8,
+    "domain": "计量",
+    "question": "每个供电所的电能表数量",
+    "errors": [],
+    "execStatus": "OK",
+    "rowCount": 5,
+    "repairRounds": 0,
+    "elapsedMs": 2337,
+    "sql": "SELECT CASE t.gds WHEN 'YC' THEN '城东供电所' WHEN 'CN' THEN '城南供电所' WHEN 'XC' THEN '新城供电所' WHEN 'BH' THEN '滨海供电所' WHEN 'LA' THEN '临安供电所' ELSE t.gds END AS 供电所, COUNT(DISTINCT d.dbbh) AS 电能表数量 FROM c_tq t JOIN c_yhxx y ON y.tqbh = t.tqbh JOIN c_jld j ON j.yhbh = y.yhbh JOIN c_bdzz b ON b.jldbh = j.jldbh JOIN c_dlsb d ON d.bdzzh = b.bdzzh GROUP BY t.gds ORDER BY COUNT(DISTINCT d.dbbh) DESC",
+    "explain": "通过台区-用户-计量点-表计装置-电能表的层级关联，按台区所属供电所统计电能表数量（去重）。",
+    "assumptions": [
+      "电能表归属供电所的口径为：电能表所属表计装置→计量点→用户→台区→台区所属供电所",
+      "统计全部电能表，不按电能表状态过滤",
+      "按电能表编号去重计数"
+    ],
+    "tables": [
+      "c_tq",
+      "c_yhxx",
+      "c_jld",
+      "c_bdzz",
+      "c_dlsb"
+    ],
+    "rows": [
+      [
+        "城东供电所",
+        51
+      ],
+      [
+        "城南供电所",
+        49
+      ],
+      [
+        "新城供电所",
+        49
+      ]
+    ],
+    "columns": [
+      "供电所",
+      "电能表数量"
+    ],
+    "execError": null
+  },
+  {
+    "index": 9,
+    "domain": "台区",
+    "question": "2026年10月线损率最低的3个台区",
+    "errors": [],
+    "execStatus": "OK",
+    "rowCount": 3,
+    "repairRounds": 0,
+    "elapsedMs": 1790,
+    "sql": "SELECT t.tqmc AS 台区名称, CASE t.gds WHEN 'YC' THEN '城东供电所' WHEN 'CN' THEN '城南供电所' WHEN 'XC' THEN '新城供电所' WHEN 'BH' THEN '滨海供电所' WHEN 'LA' THEN '临安供电所' ELSE t.gds END AS 供电所, ROUND((x.gdl - x.sdl) / x.gdl * 100, 2) AS 线损率 FROM c_tqxs x JOIN c_tq t ON x.tqbh = t.tqbh WHERE x.ym = '202610' AND x.gdl > 0 ORDER BY 线损率 ASC LIMIT 3",
+    "explain": "统计2026年10月各台区线损率，按线损率升序取最低的3个台区，并带出台区名称与所属供电所。",
+    "assumptions": [
+      "线损率按业务口径 (供电量-售电量)/供电量*100 计算，保留2位小数",
+      "排除供电量为0或空的台区，避免除零",
+      "未限定供电所范围，默认统计全部供电所"
+    ],
+    "tables": [
+      "c_tqxs",
+      "c_tq"
+    ],
+    "rows": [
+      [
+        "城南2号台区",
+        "城南供电所",
+        2.15
+      ],
+      [
+        "临安4号台区",
+        "临安供电所",
+        2.71
+      ],
+      [
+        "临安3号台区",
+        "临安供电所",
+        2.74
+      ]
+    ],
+    "columns": [
+      "台区名称",
+      "供电所",
+      "线损率"
+    ],
+    "execError": null
+  },
+  {
+    "index": 10,
+    "domain": "台区",
+    "question": "2026年10月各台区供电量与售电量的差值",
+    "errors": [],
+    "execStatus": "OK",
+    "rowCount": 24,
+    "repairRounds": 0,
+    "elapsedMs": 1639,
+    "sql": "SELECT t.tqmc AS 台区名称, CASE t.gds WHEN 'YC' THEN '城东供电所' WHEN 'CN' THEN '城南供电所' WHEN 'XC' THEN '新城供电所' WHEN 'BH' THEN '滨海供电所' WHEN 'LA' THEN '临安供电所' ELSE t.gds END AS 供电所, x.gdl AS 供电量, x.sdl AS 售电量, (x.gdl - x.sdl) AS 供电量与售电量差值 FROM c_tqxs x JOIN c_tq t ON x.tqbh = t.tqbh WHERE x.ym = '202610' ORDER BY 供电量与售电量差值 DESC",
+    "explain": "查询2026年10月各台区的供电量(gdl)与售电量(sdl)，并计算两者差值，按台区维度关联台区信息表输出台区名称和供电所。",
+    "assumptions": [
+      "未指定机构范围，默认统计全部供电所的所有台区",
+      "差值按供电量减售电量计算，即线损电量口径"
+    ],
+    "tables": [
+      "c_tqxs",
+      "c_tq"
+    ],
+    "rows": [
+      [
+        "城南3号台区",
+        "城南供电所",
+        119335.39,
+        109915.86,
+        9419.53
+      ],
+      [
+        "滨海1号台区",
+        "滨海供电所",
+        115611.22,
+        107837.29,
+        7773.93
+      ],
+      [
+        "城东1号台区",
+        "城东供电所",
+        109345.9,
+        101757.57,
+        7588.33
+      ]
+    ],
+    "columns": [
+      "台区名称",
+      "供电所",
+      "供电量",
+      "售电量",
+      "供电量与售电量差值"
+    ],
+    "execError": null
+  }
+]

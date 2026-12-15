@@ -1,0 +1,572 @@
+[
+  {
+    "id": 136,
+    "table_name": "c_bdzz",
+    "column_name": "bdzzh",
+    "data_type": "varchar(32)",
+    "business_name": "变压器编号（人工）",
+    "ai_suggest": "表计装置编号",
+    "review_status": 3,
+    "is_enum": 0
+  },
+  {
+    "id": 137,
+    "table_name": "c_bdzz",
+    "column_name": "jldbh",
+    "data_type": "varchar(32)",
+    "business_name": "计量点编号",
+    "ai_suggest": "计量点编号",
+    "review_status": 1,
+    "is_enum": 0
+  },
+  {
+    "id": 138,
+    "table_name": "c_bdzz",
+    "column_name": "sbxh",
+    "data_type": "varchar(64)",
+    "business_name": "设备型号",
+    "ai_suggest": "设备型号",
+    "review_status": 1,
+    "is_enum": 0
+  },
+  {
+    "id": 139,
+    "table_name": "c_bdzz",
+    "column_name": "anzrq",
+    "data_type": "date",
+    "business_name": "安装日期",
+    "ai_suggest": "安装日期",
+    "review_status": 1,
+    "is_enum": 0
+  },
+  {
+    "id": 140,
+    "table_name": "c_bdzz",
+    "column_name": "bzzt",
+    "data_type": "varchar(4)",
+    "business_name": "装置状态",
+    "ai_suggest": "装置状态",
+    "review_status": 1,
+    "is_enum": 1
+  },
+  {
+    "id": 141,
+    "table_name": "c_bdzz",
+    "column_name": "bz",
+    "data_type": "varchar(255)",
+    "business_name": "备注",
+    "ai_suggest": "备注",
+    "review_status": 1,
+    "is_enum": 0
+  },
+  {
+    "id": 142,
+    "table_name": "c_dlsb",
+    "column_name": "dbbh",
+    "data_type": "varchar(32)",
+    "business_name": null,
+    "ai_suggest": null,
+    "review_status": 0,
+    "is_enum": 0
+  },
+  {
+    "id": 143,
+    "table_name": "c_dlsb",
+    "column_name": "bdzzh",
+    "data_type": "varchar(32)",
+    "business_name": null,
+    "ai_suggest": null,
+    "review_status": 0,
+    "is_enum": 0
+  },
+  {
+    "id": 144,
+    "table_name": "c_dlsb",
+    "column_name": "bl",
+    "data_type": "int",
+    "business_name": null,
+    "ai_suggest": null,
+    "review_status": 0,
+    "is_enum": 0
+  },
+  {
+    "id": 145,
+    "table_name": "c_dlsb",
+    "column_name": "zzcs",
+    "data_type": "int",
+    "business_name": null,
+    "ai_suggest": null,
+    "review_status": 0,
+    "is_enum": 0
+  },
+  {
+    "id": 146,
+    "table_name": "c_dlsb",
+    "column_name": "jjrq",
+    "data_type": "date",
+    "business_name": null,
+    "ai_suggest": null,
+    "review_status": 0,
+    "is_enum": 0
+  },
+  {
+    "id": 147,
+    "table_name": "c_dlsb",
+    "column_name": "zt",
+    "data_type": "varchar(4)",
+    "business_name": null,
+    "ai_suggest": null,
+    "review_status": 0,
+    "is_enum": 1
+  },
+  {
+    "id": 131,
+    "table_name": "c_jld",
+    "column_name": "jldbh",
+    "data_type": "varchar(32)",
+    "business_name": null,
+    "ai_suggest": null,
+    "review_status": 0,
+    "is_enum": 0
+  },
+  {
+    "id": 132,
+    "table_name": "c_jld",
+    "column_name": "yhbh",
+    "data_type": "varchar(32)",
+    "business_name": null,
+    "ai_suggest": null,
+    "review_status": 0,
+    "is_enum": 0
+  },
+  {
+    "id": 133,
+    "table_name": "c_jld",
+    "column_name": "bdzzh",
+    "data_type": "varchar(32)",
+    "business_name": null,
+    "ai_suggest": null,
+    "review_status": 0,
+    "is_enum": 0
+  },
+  {
+    "id": 134,
+    "table_name": "c_jld",
+    "column_name": "jldzt",
+    "data_type": "varchar(4)",
+    "business_name": null,
+    "ai_suggest": null,
+    "review_status": 0,
+    "is_enum": 1
+  },
+  {
+    "id": 135,
+    "table_name": "c_jld",
+    "column_name": "jldlx",
+    "data_type": "varchar(4)",
+    "business_name": null,
+    "ai_suggest": null,
+    "review_status": 0,
+    "is_enum": 1
+  },
+  {
+    "id": 115,
+    "table_name": "c_khxx",
+    "column_name": "khbh",
+    "data_type": "varchar(32)",
+    "business_name": null,
+    "ai_suggest": null,
+    "review_status": 0,
+    "is_enum": 0
+  },
+  {
+    "id": 116,
+    "table_name": "c_khxx",
+    "column_name": "khmc",
+    "data_type": "varchar(128)",
+    "business_name": null,
+    "ai_suggest": null,
+    "review_status": 0,
+    "is_enum": 0
+  },
+  {
+    "id": 117,
+    "table_name": "c_khxx",
+    "column_name": "gds",
+    "data_type": "varchar(8)",
+    "business_name": null,
+    "ai_suggest": null,
+    "review_status": 0,
+    "is_enum": 1
+  },
+  {
+    "id": 118,
+    "table_name": "c_khxx",
+    "column_name": "yhlx",
+    "data_type": "varchar(4)",
+    "business_name": "用户类型",
+    "ai_suggest": null,
+    "review_status": 1,
+    "is_enum": 1
+  },
+  {
+    "id": 119,
+    "table_name": "c_khxx",
+    "column_name": "khzt",
+    "data_type": "varchar(4)",
+    "business_name": "客户状态",
+    "ai_suggest": null,
+    "review_status": 1,
+    "is_enum": 1
+  },
+  {
+    "id": 120,
+    "table_name": "c_khxx",
+    "column_name": "lxdh",
+    "data_type": "varchar(32)",
+    "business_name": "联系电话",
+    "ai_suggest": null,
+    "review_status": 1,
+    "is_enum": 0
+  },
+  {
+    "id": 121,
+    "table_name": "c_khxx",
+    "column_name": "dz",
+    "data_type": "varchar(255)",
+    "business_name": "客户地址",
+    "ai_suggest": null,
+    "review_status": 1,
+    "is_enum": 0
+  },
+  {
+    "id": 122,
+    "table_name": "c_khxx",
+    "column_name": "lrrq",
+    "data_type": "date",
+    "business_name": "立户日期",
+    "ai_suggest": null,
+    "review_status": 1,
+    "is_enum": 0
+  },
+  {
+    "id": 123,
+    "table_name": "c_khxx",
+    "column_name": "bz",
+    "data_type": "varchar(255)",
+    "business_name": "备注",
+    "ai_suggest": null,
+    "review_status": 1,
+    "is_enum": 0
+  },
+  {
+    "id": 161,
+    "table_name": "c_tq",
+    "column_name": "tqbh",
+    "data_type": "varchar(32)",
+    "business_name": "台区编号",
+    "ai_suggest": null,
+    "review_status": 1,
+    "is_enum": 0
+  },
+  {
+    "id": 162,
+    "table_name": "c_tq",
+    "column_name": "tqmc",
+    "data_type": "varchar(128)",
+    "business_name": "台区名称",
+    "ai_suggest": null,
+    "review_status": 1,
+    "is_enum": 0
+  },
+  {
+    "id": 163,
+    "table_name": "c_tq",
+    "column_name": "gds",
+    "data_type": "varchar(8)",
+    "business_name": "供电所代码",
+    "ai_suggest": null,
+    "review_status": 1,
+    "is_enum": 1
+  },
+  {
+    "id": 164,
+    "table_name": "c_tq",
+    "column_name": "tqrl",
+    "data_type": "decimal(16,2)",
+    "business_name": "台区容量",
+    "ai_suggest": null,
+    "review_status": 1,
+    "is_enum": 0
+  },
+  {
+    "id": 165,
+    "table_name": "c_tq",
+    "column_name": "tqzt",
+    "data_type": "varchar(4)",
+    "business_name": "台区状态",
+    "ai_suggest": null,
+    "review_status": 1,
+    "is_enum": 1
+  },
+  {
+    "id": 166,
+    "table_name": "c_tqxs",
+    "column_name": "id",
+    "data_type": "bigint",
+    "business_name": "主键",
+    "ai_suggest": null,
+    "review_status": 1,
+    "is_enum": 0
+  },
+  {
+    "id": 167,
+    "table_name": "c_tqxs",
+    "column_name": "tqbh",
+    "data_type": "varchar(32)",
+    "business_name": "台区编号",
+    "ai_suggest": null,
+    "review_status": 1,
+    "is_enum": 0
+  },
+  {
+    "id": 168,
+    "table_name": "c_tqxs",
+    "column_name": "ym",
+    "data_type": "varchar(6)",
+    "business_name": "账期",
+    "ai_suggest": null,
+    "review_status": 1,
+    "is_enum": 0
+  },
+  {
+    "id": 169,
+    "table_name": "c_tqxs",
+    "column_name": "gdl",
+    "data_type": "decimal(16,2)",
+    "business_name": "供电量",
+    "ai_suggest": null,
+    "review_status": 1,
+    "is_enum": 0
+  },
+  {
+    "id": 170,
+    "table_name": "c_tqxs",
+    "column_name": "sdl",
+    "data_type": "decimal(16,2)",
+    "business_name": "售电量",
+    "ai_suggest": null,
+    "review_status": 1,
+    "is_enum": 0
+  },
+  {
+    "id": 171,
+    "table_name": "c_tqxs",
+    "column_name": "xsdl",
+    "data_type": "decimal(16,2)",
+    "business_name": "线损电量",
+    "ai_suggest": null,
+    "review_status": 1,
+    "is_enum": 0
+  },
+  {
+    "id": 156,
+    "table_name": "c_ydl",
+    "column_name": "id",
+    "data_type": "bigint",
+    "business_name": "主键",
+    "ai_suggest": null,
+    "review_status": 1,
+    "is_enum": 0
+  },
+  {
+    "id": 157,
+    "table_name": "c_ydl",
+    "column_name": "yhbh",
+    "data_type": "varchar(32)",
+    "business_name": "用户编号",
+    "ai_suggest": null,
+    "review_status": 1,
+    "is_enum": 0
+  },
+  {
+    "id": 158,
+    "table_name": "c_ydl",
+    "column_name": "ym",
+    "data_type": "varchar(6)",
+    "business_name": "账期",
+    "ai_suggest": null,
+    "review_status": 1,
+    "is_enum": 0
+  },
+  {
+    "id": 159,
+    "table_name": "c_ydl",
+    "column_name": "ydl",
+    "data_type": "decimal(16,2)",
+    "business_name": "用电量",
+    "ai_suggest": null,
+    "review_status": 1,
+    "is_enum": 0
+  },
+  {
+    "id": 160,
+    "table_name": "c_ydl",
+    "column_name": "dj",
+    "data_type": "decimal(10,4)",
+    "business_name": "电价",
+    "ai_suggest": null,
+    "review_status": 1,
+    "is_enum": 0
+  },
+  {
+    "id": 124,
+    "table_name": "c_yhxx",
+    "column_name": "yhbh",
+    "data_type": "varchar(32)",
+    "business_name": "用户编号",
+    "ai_suggest": null,
+    "review_status": 1,
+    "is_enum": 0
+  },
+  {
+    "id": 125,
+    "table_name": "c_yhxx",
+    "column_name": "khbh",
+    "data_type": "varchar(32)",
+    "business_name": "客户编号",
+    "ai_suggest": null,
+    "review_status": 1,
+    "is_enum": 0
+  },
+  {
+    "id": 126,
+    "table_name": "c_yhxx",
+    "column_name": "yhmc",
+    "data_type": "varchar(128)",
+    "business_name": "用户名称",
+    "ai_suggest": null,
+    "review_status": 1,
+    "is_enum": 0
+  },
+  {
+    "id": 127,
+    "table_name": "c_yhxx",
+    "column_name": "yhzt",
+    "data_type": "varchar(4)",
+    "business_name": "用户状态",
+    "ai_suggest": null,
+    "review_status": 1,
+    "is_enum": 1
+  },
+  {
+    "id": 128,
+    "table_name": "c_yhxx",
+    "column_name": "bdrq",
+    "data_type": "date",
+    "business_name": "报装日期",
+    "ai_suggest": null,
+    "review_status": 1,
+    "is_enum": 0
+  },
+  {
+    "id": 129,
+    "table_name": "c_yhxx",
+    "column_name": "tqbh",
+    "data_type": "varchar(32)",
+    "business_name": "台区编号",
+    "ai_suggest": null,
+    "review_status": 1,
+    "is_enum": 0
+  },
+  {
+    "id": 130,
+    "table_name": "c_yhxx",
+    "column_name": "dz",
+    "data_type": "varchar(255)",
+    "business_name": "用电地址",
+    "ai_suggest": null,
+    "review_status": 1,
+    "is_enum": 0
+  },
+  {
+    "id": 148,
+    "table_name": "c_ysdf",
+    "column_name": "id",
+    "data_type": "bigint",
+    "business_name": "主键",
+    "ai_suggest": null,
+    "review_status": 1,
+    "is_enum": 0
+  },
+  {
+    "id": 149,
+    "table_name": "c_ysdf",
+    "column_name": "khbh",
+    "data_type": "varchar(32)",
+    "business_name": "客户编号",
+    "ai_suggest": null,
+    "review_status": 1,
+    "is_enum": 0
+  },
+  {
+    "id": 150,
+    "table_name": "c_ysdf",
+    "column_name": "yhbh",
+    "data_type": "varchar(32)",
+    "business_name": "用户编号",
+    "ai_suggest": null,
+    "review_status": 1,
+    "is_enum": 0
+  },
+  {
+    "id": 151,
+    "table_name": "c_ysdf",
+    "column_name": "ym",
+    "data_type": "varchar(6)",
+    "business_name": "账期",
+    "ai_suggest": null,
+    "review_status": 1,
+    "is_enum": 0
+  },
+  {
+    "id": 152,
+    "table_name": "c_ysdf",
+    "column_name": "ysje",
+    "data_type": "decimal(16,2)",
+    "business_name": "应收金额",
+    "ai_suggest": null,
+    "review_status": 1,
+    "is_enum": 0
+  },
+  {
+    "id": 153,
+    "table_name": "c_ysdf",
+    "column_name": "sjje",
+    "data_type": "decimal(16,2)",
+    "business_name": "实收金额",
+    "ai_suggest": null,
+    "review_status": 1,
+    "is_enum": 0
+  },
+  {
+    "id": 154,
+    "table_name": "c_ysdf",
+    "column_name": "qfje",
+    "data_type": "decimal(16,2)",
+    "business_name": "欠费金额",
+    "ai_suggest": null,
+    "review_status": 1,
+    "is_enum": 0
+  },
+  {
+    "id": 155,
+    "table_name": "c_ysdf",
+    "column_name": "yjje",
+    "data_type": "decimal(16,2)",
+    "business_name": "违约金",
+    "ai_suggest": null,
+    "review_status": 1,
+    "is_enum": 0
+  }
+]

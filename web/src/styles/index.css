@@ -1,0 +1,95 @@
+/* 全局基础样式：内部工具风格，信息密度高、干净、不花哨 */
+
+:root {
+  --sqlgen-header-height: 56px;
+  --sqlgen-bg: #f4f6f9;
+  --sqlgen-panel: #ffffff;
+  --sqlgen-border: #e4e7ed;
+  --sqlgen-text: #303133;
+  --sqlgen-text-secondary: #606266;
+  --sqlgen-text-muted: #909399;
+  --sqlgen-accent: #1f5fbf;
+  --sqlgen-accent-soft: #ecf2fb;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  color: var(--sqlgen-text);
+  background: var(--sqlgen-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--sqlgen-accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* 页面通用容器：限宽 + 统一留白 */
+.page-container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 20px 24px 32px;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.page-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.page-subtitle {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--sqlgen-text-muted);
+}
+
+/* 代码 / 等宽内容 */
+.mono {
+  font-family: 'Cascadia Mono', Consolas, 'Courier New', monospace;
+}
+
+/* 全局滚动条（内部工具，细一点不占地方） */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c7ccd6;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8b0be;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}

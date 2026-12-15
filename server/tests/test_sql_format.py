@@ -1,0 +1,126 @@
+"""M20：SQL 展示格式化（sqlPretty）测试。"""
+
+from datetime import datetime
+from types import SimpleNamespace
+
+import sqlglot
+
+from app.api.chat import _message_to_dict
+from app.services.orchestrator import _build_result_message
+from app.services.sql_format import pretty_sql
+
+
+SINGLE_LINE = "SELECT a, b FROM t WHERE x = 1 AND y = 2 ORDER BY a LIMIT 10"
+
+
+def test_pretty_single_line_has_line_breaks():
+    pretty = pretty_sql(SINGLE_LINE)
+    assert "\n" in pretty
+    lines = [line.strip() for line in pretty.splitlines()]
+    assert lines[0].startswith("SELECT")
+    for keyword in ("FROM", "WHERE", "ORDER BY", "LIMIT"):
+        assert any(line.startswith(keyword) for line in lines), keyword
+
+
+def test_pretty_semantics_unchanged():
+    pretty = pretty_sql(SINGLE_LINE)
+    original_tree = sqlglot.parse_one(SINGLE_LINE, dialect="mysql")
+    pretty_tree = sqlglot.parse_one(pretty, dialect="mysql")
+    assert original_tree.sql(dialect="mysql") == pretty_tree.sql(dialect="mysql")
+
+
+def test_pretty_keeps_chinese_alias_and_comment():
+    sql = "SELECT org_no AS 组织编号, cons_name AS 用户名称 FROM m_c_cons WHERE org_no LIKE '5100150%'"
+    pretty = pretty_sql(sql)
+    assert "组织编号" in pretty and "用户名称" in pretty
+    assert "'5100150%'" in pretty
+
+    commented = "-- 中文注释\nSELECT 1 AS 一"
+    pretty_commented = pretty_sql(commented)
+    assert "中文注释" in pretty_commented
+    assert "一" in pretty_commented
+
+
+def test_pretty_keeps_literals_and_backticks():
+    sql = "SELECT cons_no, cons_name FROM `m_c_cons` WHERE cons_name LIKE '%永安%'"
+    pretty = pretty_sql(sql)
+    assert "`m_c_cons`" in pretty
+    assert "'%永安%'" in pretty
+    # 语义等价
+    assert sqlglot.parse_one(sql, dialect="mysql").sql(dialect="mysql") == sqlglot.parse_one(
+        pretty, dialect="mysql"
+    ).sql(dialect="mysql")
+
+
+def test_pretty_invalid_sql_returns_original():
+    bad = "SELECT ((( "
+    assert pretty_sql(bad) == bad
+
+
+def test_pretty_empty_returns_empty():
+    assert pretty_sql("") == ""
+    assert pretty_sql("   ") == ""
+
+
+def test_pretty_cache_works():
+    pretty_sql.cache_clear()
+    first = pretty_sql(SINGLE_LINE)
+    second = pretty_sql(SINGLE_LINE)
+    assert first == second
+    info = pretty_sql.cache_info()
+    assert info.maxsize == 1024
+    assert info.hits >= 1
+
+
+def test_result_and_history_messages_have_sql_pretty():
+    state = {
+        "ds_id": 2,
+        "sql": SINGLE_LINE,
+        "explain": "",
+        "assumptions": [],
+        "tables": ["t"],
+        "confidence": 0.9,
+        "exec_status": "OK",
+        "exec_error": None,
+        "row_count": 1,
+        "row_count_capped": False,
+        "columns": ["a"],
+        "rows": [[1]],
+        "repair_rounds": 0,
+    }
+    message = _build_result_message(1, "测试问题", state, 10, datetime(2026, 11, 20, 10, 0, 0))
+    assert message["sql"] == SINGLE_LINE
+    assert message["sqlPretty"] == pretty_sql(SINGLE_LINE)
+    assert "\n" in message["sqlPretty"]
+
+    chat_message = SimpleNamespace(
+        id=2,
+        role="ASSISTANT",
+        question="测试问题",
+        created_at=datetime(2026, 11, 20, 10, 0, 0),
+        sql_text=SINGLE_LINE,
+        explain="",
+        assumptions=[],
+        tables_used=["t"],
+        confidence=None,
+        exec_status="OK",
+        exec_error=None,
+        row_count=1,
+        columns_json=["a"],
+        rows_preview=[[1]],
+        repair_rounds=0,
+        elapsed_ms=10,
+    )
+    history = _message_to_dict(chat_message)
+    assert history["sql"] == SINGLE_LINE
+    assert history["sqlPretty"] == pretty_sql(SINGLE_LINE)
+    assert "\n" in history["sqlPretty"]
+
+    # USER 消息不带 sqlPretty
+    user_message = SimpleNamespace(
+        id=3,
+        role="USER",
+        question="测试问题",
+        created_at=datetime(2026, 11, 20, 10, 0, 0),
+    )
+    assert "sqlPretty" not in _message_to_dict(user_message)

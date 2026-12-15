@@ -1,0 +1,41 @@
+# Secrets & local env (NEVER commit real API keys or DB passwords)
+.env
+.env.local
+.env.*.local
+server/.env
+deploy/.env
+!*.env.example
+!server/.env.example
+!deploy/.env.example
+!web/.env.development.local.example
+!web/.env.subpath
+
+# Local runtime tools, dumps, backups & staging bundles
+.local/
+backup/
+deploy/release-staging/
+.dsh-tasks/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Node / Vite
+node_modules/
+dist/
+dist-ssr/
+*.local
+.vite/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

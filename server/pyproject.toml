@@ -1,0 +1,28 @@
+[project]
+name = "sqlgen-server"
+version = "0.1.0"
+description = "电力营销「问答式 SQL 生成」系统 —— 后端服务"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "sqlalchemy>=2.0",
+    "alembic>=1.14",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.6",
+    "httpx>=0.27",
+    "sqlglot>=25.0",
+    "pymysql>=1.1",
+    "cryptography>=43.0",
+    "bcrypt>=4.2",
+    "sse-starlette>=2.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

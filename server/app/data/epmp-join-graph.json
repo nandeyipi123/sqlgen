@@ -1,0 +1,958 @@
+{
+  "version": 1,
+  "dsSchema": "epmp_mock",
+  "dsSchemas": [
+    "epmp_mock",
+    "epmp"
+  ],
+  "dsId": 2,
+  "relations": [
+    {
+      "leftTable": "m_c_cons",
+      "rightTable": "ac_org",
+      "on": "m_c_cons.org_no = ac_org.id",
+      "keys": [
+        {
+          "left": "org_no",
+          "right": "id"
+        }
+      ],
+      "cardinality": "N:1",
+      "note": "县公司层级可用 LEFT(org_no, 7) = ac_org.id；展示单位名称取 ac_org.name，禁止按名称 LIKE 过滤",
+      "support": 22,
+      "verified": true,
+      "source": "manual",
+      "keyIndexed": false
+    },
+    {
+      "leftTable": "m_c_cons",
+      "rightTable": "m_c_cust",
+      "on": "m_c_cons.cust_id = m_c_cust.id",
+      "keys": [
+        {
+          "left": "cust_id",
+          "right": "id"
+        }
+      ],
+      "cardinality": "N:1",
+      "note": "客户资料（法人/注册资本/企业规模等）在 m_c_cust，经 cust_id 关联",
+      "support": 3,
+      "verified": true,
+      "source": "manual",
+      "keyIndexed": false
+    },
+    {
+      "leftTable": "m_c_cons",
+      "rightTable": "m_c_sp",
+      "on": "m_c_cons.id = m_c_sp.cons_id",
+      "keys": [
+        {
+          "left": "id",
+          "right": "cons_id"
+        }
+      ],
+      "cardinality": "1:N",
+      "note": "受电点经 cons_id 关联客户；一个客户可有多个受电点",
+      "support": 7,
+      "verified": true,
+      "source": "manual",
+      "keyIndexed": false
+    },
+    {
+      "leftTable": "m_c_sp",
+      "rightTable": "m_c_mp",
+      "on": "m_c_sp.id = m_c_mp.sp_id",
+      "keys": [
+        {
+          "left": "id",
+          "right": "sp_id"
+        }
+      ],
+      "cardinality": "1:N",
+      "note": "计量点经 sp_id 关联受电点",
+      "support": 6,
+      "verified": true,
+      "source": "manual",
+      "keyIndexed": false
+    },
+    {
+      "leftTable": "m_c_cons",
+      "rightTable": "m_c_mp",
+      "on": "m_c_cons.id = m_c_mp.cons_id",
+      "keys": [
+        {
+          "left": "id",
+          "right": "cons_id"
+        }
+      ],
+      "cardinality": "1:N",
+      "note": "一个客户可能有多个计量点，按户取线路/台区时请先按 cons_id 聚合（如 MAX(line_id), MAX(tg_id)）防止行翻倍",
+      "support": 4,
+      "verified": true,
+      "source": "manual",
+      "keyIndexed": false
+    },
+    {
+      "leftTable": "m_c_mp",
+      "rightTable": "m_c_meter_mp_rela",
+      "on": "m_c_mp.id = m_c_meter_mp_rela.mp_id",
+      "keys": [
+        {
+          "left": "id",
+          "right": "mp_id"
+        }
+      ],
+      "cardinality": "1:N",
+      "note": "计量点到电能表必须经 m_c_meter_mp_rela 桥接，不要直接用 m_c_meter.mp_id",
+      "support": 8,
+      "verified": true,
+      "source": "manual",
+      "keyIndexed": false
+    },
+    {
+      "leftTable": "m_c_meter",
+      "rightTable": "m_c_meter_mp_rela",
+      "on": "m_c_meter.id = m_c_meter_mp_rela.meter_id",
+      "keys": [
+        {
+          "left": "id",
+          "right": "meter_id"
+        }
+      ],
+      "cardinality": "1:N",
+      "note": "电能表与计量点关系表（桥接表）；一表可对应多个计量点，按计量点取表时注意行数",
+      "support": 8,
+      "verified": true,
+      "source": "manual",
+      "keyIndexed": false
+    },
+    {
+      "leftTable": "m_c_meter",
+      "rightTable": "m_c_meter_read",
+      "on": "m_c_meter.id = m_c_meter_read.meter_id",
+      "keys": [
+        {
+          "left": "id",
+          "right": "meter_id"
+        }
+      ],
+      "cardinality": "1:N",
+      "note": "一块电表有多条历史抄表记录，取最后抄表日期/示数时请先按 meter_id 聚合（如 MAX(mr_date)）",
+      "support": 4,
+      "verified": true,
+      "source": "manual",
+      "keyIndexed": false
+    },
+    {
+      "leftTable": "m_c_cons",
+      "rightTable": "m_c_meter",
+      "on": "m_c_cons.id = m_c_meter.cons_id",
+      "keys": [
+        {
+          "left": "id",
+          "right": "cons_id"
+        }
+      ],
+      "cardinality": "1:N",
+      "note": "电能表可直接按 cons_id 关联客户（缺列反查场景）；需要计量点信息时走 m_c_meter_mp_rela / m_c_mp",
+      "support": 3,
+      "verified": true,
+      "source": "manual",
+      "keyIndexed": false
+    },
+    {
+      "leftTable": "m_c_meter",
+      "rightTable": "m_d_meter",
+      "on": "m_c_meter.id = m_d_meter.id",
+      "keys": [
+        {
+          "left": "id",
+          "right": "id"
+        }
+      ],
+      "cardinality": "1:1",
+      "note": "运行电能表（m_c_meter）与电能表信息（m_d_meter）按 id 对应（取 cur_status_code / cpu_type 等）",
+      "support": 2,
+      "verified": true,
+      "source": "manual",
+      "keyIndexed": true
+    },
+    {
+      "leftTable": "m_c_cons",
+      "rightTable": "m_c_cons_contact_rela",
+      "on": "m_c_cons.id = m_c_cons_contact_rela.cons_id",
+      "keys": [
+        {
+          "left": "id",
+          "right": "cons_id"
+        }
+      ],
+      "cardinality": "1:N",
+      "note": "一户可有多条联系方式（1:N），按户输出时须 GROUP_CONCAT 或先聚合，防止一户多行",
+      "support": 2,
+      "verified": true,
+      "source": "manual",
+      "keyIndexed": false
+    },
+    {
+      "leftTable": "m_c_cons_contact_rela",
+      "rightTable": "m_c_contact",
+      "on": "m_c_cons_contact_rela.contact_id = m_c_contact.id",
+      "keys": [
+        {
+          "left": "contact_id",
+          "right": "id"
+        }
+      ],
+      "cardinality": "N:1",
+      "note": "联系方式关系表 → 联系信息；同一联系信息可被多户共用",
+      "support": 2,
+      "verified": true,
+      "source": "manual",
+      "keyIndexed": false
+    },
+    {
+      "leftTable": "m_c_cons",
+      "rightTable": "m_c_cons_cert_rela",
+      "on": "m_c_cons.id = m_c_cons_cert_rela.cons_id",
+      "keys": [
+        {
+          "left": "id",
+          "right": "cons_id"
+        }
+      ],
+      "cardinality": "1:N",
+      "note": "一户可有多份证件（1:N），按户输出时须聚合防重复",
+      "support": 1,
+      "verified": true,
+      "source": "manual",
+      "keyIndexed": false
+    },
+    {
+      "leftTable": "m_c_cons_cert_rela",
+      "rightTable": "m_c_cert",
+      "on": "m_c_cons_cert_rela.cert_id = m_c_cert.id",
+      "keys": [
+        {
+          "left": "cert_id",
+          "right": "id"
+        }
+      ],
+      "cardinality": "N:1",
+      "note": "证件关系表 → 证件（证件生效/到期日期在 m_c_cert）",
+      "support": 2,
+      "verified": true,
+      "source": "manual",
+      "keyIndexed": false
+    },
+    {
+      "leftTable": "m_c_cons",
+      "rightTable": "m_r_sect",
+      "on": "m_c_cons.mr_sect_no = m_r_sect.id",
+      "keys": [
+        {
+          "left": "mr_sect_no",
+          "right": "id"
+        }
+      ],
+      "cardinality": "N:1",
+      "note": "客户所属抄表段",
+      "support": 9,
+      "verified": true,
+      "source": "manual",
+      "keyIndexed": false
+    },
+    {
+      "leftTable": "m_c_mp",
+      "rightTable": "m_r_sect",
+      "on": "m_c_mp.mr_sect_no = m_r_sect.id",
+      "keys": [
+        {
+          "left": "mr_sect_no",
+          "right": "id"
+        }
+      ],
+      "cardinality": "N:1",
+      "note": "计量点所属抄表段；按户取线路/台区优先走 m_c_mp",
+      "support": 1,
+      "verified": true,
+      "source": "manual",
+      "keyIndexed": false
+    },
+    {
+      "leftTable": "m_c_mp",
+      "rightTable": "m_g_tg",
+      "on": "m_c_mp.tg_id = m_g_tg.id",
+      "keys": [
+        {
+          "left": "tg_id",
+          "right": "id"
+        }
+      ],
+      "cardinality": "N:1",
+      "note": "计量点所属台区；按户取台区时先按 cons_id 聚合防翻倍",
+      "support": 6,
+      "verified": true,
+      "source": "manual",
+      "keyIndexed": false
+    },
+    {
+      "leftTable": "m_c_mp",
+      "rightTable": "m_g_line",
+      "on": "m_c_mp.line_id = m_g_line.id",
+      "keys": [
+        {
+          "left": "line_id",
+          "right": "id"
+        }
+      ],
+      "cardinality": "N:1",
+      "note": "计量点所属线路；按户取线路时先按 cons_id 聚合防翻倍",
+      "support": 5,
+      "verified": true,
+      "source": "manual",
+      "keyIndexed": false
+    },
+    {
+      "leftTable": "m_c_cons",
+      "rightTable": "m_g_tran",
+      "on": "m_c_cons.id = m_g_tran.cons_id",
+      "keys": [
+        {
+          "left": "id",
+          "right": "cons_id"
+        }
+      ],
+      "cardinality": "1:N",
+      "note": "变压器经 cons_id 关联客户（首次运行日期 frst_run_date、铭牌容量 plate_cap 在 m_g_tran）",
+      "support": 2,
+      "verified": true,
+      "source": "manual",
+      "keyIndexed": false
+    },
+    {
+      "leftTable": "m_g_tran",
+      "rightTable": "m_g_tg",
+      "on": "m_g_tran.tg_id = m_g_tg.id",
+      "keys": [
+        {
+          "left": "tg_id",
+          "right": "id"
+        }
+      ],
+      "cardinality": "N:1",
+      "note": "变压器所属台区",
+      "support": 0,
+      "verified": true,
+      "source": "manual",
+      "keyIndexed": false
+    },
+    {
+      "leftTable": "m_c_mp",
+      "rightTable": "m_c_cons_prc",
+      "on": "m_c_mp.tariff_id = m_c_cons_prc.id",
+      "keys": [
+        {
+          "left": "tariff_id",
+          "right": "id"
+        }
+      ],
+      "cardinality": "N:1",
+      "note": "计量点执行电价：m_c_mp.tariff_id = m_c_cons_prc.id",
+      "support": 6,
+      "verified": true,
+      "source": "manual",
+      "keyIndexed": false
+    },
+    {
+      "leftTable": "m_c_cons",
+      "rightTable": "m_c_cons_prc",
+      "on": "m_c_cons.id = m_c_cons_prc.cons_id",
+      "keys": [
+        {
+          "left": "id",
+          "right": "cons_id"
+        }
+      ],
+      "cardinality": "1:N",
+      "note": "用户电价按 cons_id 关联客户；一户可能多条电价记录，取当前电价时注意去重",
+      "support": 1,
+      "verified": true,
+      "source": "manual",
+      "keyIndexed": false
+    },
+    {
+      "leftTable": "m_c_cons_prc",
+      "rightTable": "m_e_cat_prc",
+      "on": "m_c_cons_prc.prc_code = m_e_cat_prc.prc_code",
+      "keys": [
+        {
+          "left": "prc_code",
+          "right": "prc_code"
+        }
+      ],
+      "cardinality": "N:1",
+      "note": "目录电价按 prc_code 关联；若同时有 para_vn 建议双键（para_vn + prc_code）",
+      "support": 5,
+      "verified": true,
+      "source": "manual",
+      "keyIndexed": false
+    },
+    {
+      "leftTable": "m_e_cons_prc_amt_arc",
+      "rightTable": "m_e_cat_prc",
+      "on": "m_e_cons_prc_amt_arc.para_vn = m_e_cat_prc.para_vn AND m_e_cons_prc_amt_arc.prc_code = m_e_cat_prc.prc_code",
+      "keys": [
+        {
+          "left": "para_vn",
+          "right": "para_vn"
+        },
+        {
+          "left": "prc_code",
+          "right": "prc_code"
+        }
+      ],
+      "cardinality": "N:1",
+      "note": "目录电价必须双键关联（para_vn + prc_code）；只按 prc_code 可能串版本",
+      "support": 5,
+      "verified": true,
+      "source": "manual",
+      "keyIndexed": false
+    },
+    {
+      "leftTable": "m_e_cons_snap_arc",
+      "rightTable": "m_e_cons_prc_amt_arc",
+      "on": "m_e_cons_snap_arc.id = m_e_cons_prc_amt_arc.calc_id",
+      "keys": [
+        {
+          "left": "id",
+          "right": "calc_id"
+        }
+      ],
+      "cardinality": "1:N",
+      "note": "用电客户快照归档 → 用户电价电费归档（calc_id）；按户汇总时注意账期过滤与聚合",
+      "support": 11,
+      "verified": true,
+      "source": "manual",
+      "keyIndexed": false
+    },
+    {
+      "leftTable": "m_e_cons_prc_amt_arc",
+      "rightTable": "m_e_kwh_amt_arc",
+      "on": "m_e_cons_prc_amt_arc.id = m_e_kwh_amt_arc.prc_amt_id",
+      "keys": [
+        {
+          "left": "id",
+          "right": "prc_amt_id"
+        }
+      ],
+      "cardinality": "1:N",
+      "note": "电度电费归档按 prc_amt_id 关联用户电价电费归档",
+      "support": 1,
+      "verified": true,
+      "source": "manual",
+      "keyIndexed": false
+    },
+    {
+      "leftTable": "m_c_cons_prc_tactic",
+      "rightTable": "m_c_cons",
+      "on": "m_c_cons_prc_tactic.cons_id = m_c_cons.id",
+      "keys": [
+        {
+          "left": "cons_id",
+          "right": "id"
+        }
+      ],
+      "cardinality": "N:1",
+      "note": "用户定价策略按 cons_id 关联客户",
+      "support": 1,
+      "verified": true,
+      "source": "manual",
+      "keyIndexed": false
+    },
+    {
+      "leftTable": "m_c_cons_prc_tactic",
+      "rightTable": "m_c_sp",
+      "on": "m_c_cons_prc_tactic.sp_id = m_c_sp.id",
+      "keys": [
+        {
+          "left": "sp_id",
+          "right": "id"
+        }
+      ],
+      "cardinality": "N:1",
+      "note": "用户定价策略按 sp_id 关联受电点",
+      "support": 6,
+      "verified": true,
+      "source": "manual",
+      "keyIndexed": false
+    },
+    {
+      "leftTable": "m_c_cons",
+      "rightTable": "m_a_rcvbl_flow",
+      "on": "m_c_cons.cons_no = m_a_rcvbl_flow.cons_no",
+      "keys": [
+        {
+          "left": "cons_no",
+          "right": "cons_no"
+        }
+      ],
+      "cardinality": "1:N",
+      "note": "应收电费现表；查历史欠费须现表 id NOT IN 归档表 + UNION ALL 归档表（m_a_rcvbl_flow_arc）去重",
+      "support": 3,
+      "verified": true,
+      "source": "manual",
+      "keyIndexed": false
+    },
+    {
+      "leftTable": "m_c_cons",
+      "rightTable": "m_a_rcvbl_flow_arc",
+      "on": "m_c_cons.cons_no = m_a_rcvbl_flow_arc.cons_no",
+      "keys": [
+        {
+          "left": "cons_no",
+          "right": "cons_no"
+        }
+      ],
+      "cardinality": "1:N",
+      "note": "应收电费归档表（无 org_no，组织过滤走 m_c_cons.org_no）；与现表 UNION ALL 时注意去重",
+      "support": 2,
+      "verified": true,
+      "source": "manual",
+      "keyIndexed": false
+    },
+    {
+      "leftTable": "m_c_cons",
+      "rightTable": "m_a_acct_bal",
+      "on": "m_c_cons.cons_no = m_a_acct_bal.cons_no",
+      "keys": [
+        {
+          "left": "cons_no",
+          "right": "cons_no"
+        }
+      ],
+      "cardinality": "1:N",
+      "note": "账户余额（钱包）；一户可能多条余额记录，按户取 prepay_bal 时先聚合（如 SUM）",
+      "support": 1,
+      "verified": true,
+      "source": "manual",
+      "keyIndexed": false
+    },
+    {
+      "leftTable": "m_c_cons",
+      "rightTable": "m_a_pay_flow",
+      "on": "m_c_cons.cons_no = m_a_pay_flow.cons_no",
+      "keys": [
+        {
+          "left": "cons_no",
+          "right": "cons_no"
+        }
+      ],
+      "cardinality": "1:N",
+      "note": "收费记录（缴费流水）；按 charge_ym / charge_date 过滤，一户多笔缴费注意聚合",
+      "support": 3,
+      "verified": true,
+      "source": "manual",
+      "keyIndexed": false
+    },
+    {
+      "leftTable": "m_c_cons",
+      "rightTable": "m_a_rcved_flow",
+      "on": "m_c_cons.cons_no = m_a_rcved_flow.cons_no",
+      "keys": [
+        {
+          "left": "cons_no",
+          "right": "cons_no"
+        }
+      ],
+      "cardinality": "1:N",
+      "note": "实收电费信息按户号关联；一户多条实收记录，汇总时先聚合",
+      "support": 2,
+      "verified": true,
+      "source": "manual",
+      "keyIndexed": false
+    },
+    {
+      "leftTable": "m_c_cons",
+      "rightTable": "m_a_prepay_flow",
+      "on": "m_c_cons.cons_no = m_a_prepay_flow.cons_no",
+      "keys": [
+        {
+          "left": "cons_no",
+          "right": "cons_no"
+        }
+      ],
+      "cardinality": "1:N",
+      "note": "预收电费信息按户号关联；prepay_date 为 YYYYMMDD 字符串（如 '20260201'），汇总时先聚合",
+      "support": 0,
+      "verified": true,
+      "source": "manual",
+      "keyIndexed": false
+    },
+    {
+      "leftTable": "m_a_pay_flow",
+      "rightTable": "m_a_rcved_flow",
+      "on": "m_a_pay_flow.id = m_a_rcved_flow.charge_id",
+      "keys": [
+        {
+          "left": "id",
+          "right": "charge_id"
+        }
+      ],
+      "cardinality": "1:N",
+      "note": "收费记录 → 实收电费信息（charge_id）",
+      "support": 2,
+      "verified": true,
+      "source": "manual",
+      "keyIndexed": false
+    },
+    {
+      "leftTable": "m_a_pay_flow",
+      "rightTable": "m_a_prepay_flow",
+      "on": "m_a_pay_flow.id = m_a_prepay_flow.charge_id",
+      "keys": [
+        {
+          "left": "id",
+          "right": "charge_id"
+        }
+      ],
+      "cardinality": "1:N",
+      "note": "收费记录 → 预收电费信息（charge_id）",
+      "support": 2,
+      "verified": true,
+      "source": "manual",
+      "keyIndexed": false
+    },
+    {
+      "leftTable": "m_a_pay_flow",
+      "rightTable": "m_a_pc_tran",
+      "on": "m_a_pay_flow.id = m_a_pc_tran.charge_id",
+      "keys": [
+        {
+          "left": "id",
+          "right": "charge_id"
+        }
+      ],
+      "cardinality": "1:N",
+      "note": "收费记录 → 缴费终端流水（charge_id）",
+      "support": 1,
+      "verified": true,
+      "source": "manual",
+      "keyIndexed": false
+    },
+    {
+      "leftTable": "m_c_fc_gc",
+      "rightTable": "m_c_fc_gn",
+      "on": "m_c_fc_gc.id = m_c_fc_gn.gc_id",
+      "keys": [
+        {
+          "left": "id",
+          "right": "gc_id"
+        }
+      ],
+      "cardinality": "1:N",
+      "note": "发电客户 → 发电公共连接点（并网点）；一个发电客户可有多个并网点",
+      "support": 1,
+      "verified": true,
+      "source": "manual",
+      "keyIndexed": false
+    },
+    {
+      "leftTable": "m_c_fc_gn",
+      "rightTable": "m_g_tg",
+      "on": "m_c_fc_gn.tg_id = m_g_tg.id",
+      "keys": [
+        {
+          "left": "tg_id",
+          "right": "id"
+        }
+      ],
+      "cardinality": "N:1",
+      "note": "发电公共连接点所属台区",
+      "support": 1,
+      "verified": true,
+      "source": "manual",
+      "keyIndexed": false
+    },
+    {
+      "leftTable": "m_c_fc_gn",
+      "rightTable": "m_g_line",
+      "on": "m_c_fc_gn.line_id = m_g_line.id",
+      "keys": [
+        {
+          "left": "line_id",
+          "right": "id"
+        }
+      ],
+      "cardinality": "N:1",
+      "note": "发电公共连接点所属线路",
+      "support": 1,
+      "verified": true,
+      "source": "manual",
+      "keyIndexed": false
+    },
+    {
+      "leftTable": "m_c_fc_gc",
+      "rightTable": "m_c_fc_proinfo_gc_rela",
+      "on": "m_c_fc_gc.id = m_c_fc_proinfo_gc_rela.gc_id",
+      "keys": [
+        {
+          "left": "id",
+          "right": "gc_id"
+        }
+      ],
+      "cardinality": "1:N",
+      "note": "发电客户与项目关系（桥接表）；多项目对应多发电客户，注意聚合",
+      "support": 3,
+      "verified": true,
+      "source": "manual",
+      "keyIndexed": false
+    },
+    {
+      "leftTable": "m_c_fc_proinfo",
+      "rightTable": "m_c_fc_proinfo_gc_rela",
+      "on": "m_c_fc_proinfo.id = m_c_fc_proinfo_gc_rela.proinfo_id",
+      "keys": [
+        {
+          "left": "id",
+          "right": "proinfo_id"
+        }
+      ],
+      "cardinality": "1:N",
+      "note": "发电项目与客户关系（桥接表）；一个项目可对应多个发电客户",
+      "support": 3,
+      "verified": true,
+      "source": "manual",
+      "keyIndexed": false
+    },
+    {
+      "leftTable": "m_c_fc_gc",
+      "rightTable": "m_c_fc_mechanism",
+      "on": "m_c_fc_gc.id = m_c_fc_mechanism.gc_id",
+      "keys": [
+        {
+          "left": "id",
+          "right": "gc_id"
+        }
+      ],
+      "cardinality": "1:N",
+      "note": "发电用户机制信息按 gc_id 关联发电客户",
+      "support": 1,
+      "verified": true,
+      "source": "manual",
+      "keyIndexed": false
+    },
+    {
+      "leftTable": "m_c_fc_gn",
+      "rightTable": "m_c_fc_gn_mp_rela",
+      "on": "m_c_fc_gn.id = m_c_fc_gn_mp_rela.gn_id",
+      "keys": [
+        {
+          "left": "id",
+          "right": "gn_id"
+        }
+      ],
+      "cardinality": "1:N",
+      "note": "并网点与计量点关系（桥接表）",
+      "support": 1,
+      "verified": true,
+      "source": "manual",
+      "keyIndexed": false
+    },
+    {
+      "leftTable": "m_c_fc_gn_mp_rela",
+      "rightTable": "m_c_mp",
+      "on": "m_c_fc_gn_mp_rela.mp_id = m_c_mp.id",
+      "keys": [
+        {
+          "left": "mp_id",
+          "right": "id"
+        }
+      ],
+      "cardinality": "N:1",
+      "note": "并网点计量点关系 → 计量点",
+      "support": 1,
+      "verified": true,
+      "source": "manual",
+      "keyIndexed": false
+    },
+    {
+      "leftTable": "m_c_fc_gc",
+      "rightTable": "m_r_sect",
+      "on": "m_c_fc_gc.mr_sect_no = m_r_sect.id",
+      "keys": [
+        {
+          "left": "mr_sect_no",
+          "right": "id"
+        }
+      ],
+      "cardinality": "N:1",
+      "note": "发电客户所属抄表段",
+      "support": 3,
+      "verified": true,
+      "source": "manual",
+      "keyIndexed": false
+    },
+    {
+      "leftTable": "m_c_fc_gc",
+      "rightTable": "ac_org",
+      "on": "m_c_fc_gc.org_no = ac_org.id",
+      "keys": [
+        {
+          "left": "org_no",
+          "right": "id"
+        }
+      ],
+      "cardinality": "N:1",
+      "note": "发电客户所属单位（org_no = ac_org.id）",
+      "support": 3,
+      "verified": true,
+      "source": "manual",
+      "keyIndexed": false
+    },
+    {
+      "leftTable": "m_e_cons_snap_arc",
+      "rightTable": "ac_org",
+      "on": "m_e_cons_snap_arc.org_no = ac_org.id",
+      "keys": [
+        {
+          "left": "org_no",
+          "right": "id"
+        }
+      ],
+      "cardinality": "N:1",
+      "note": "用电客户快照归档按 org_no 关联组织",
+      "support": 7,
+      "verified": true,
+      "source": "manual",
+      "keyIndexed": false
+    },
+    {
+      "leftTable": "m_e_cons_snap_arc",
+      "rightTable": "m_r_sect",
+      "on": "m_e_cons_snap_arc.mr_sect_no = m_r_sect.id",
+      "keys": [
+        {
+          "left": "mr_sect_no",
+          "right": "id"
+        }
+      ],
+      "cardinality": "N:1",
+      "note": "用电客户快照归档所属抄表段",
+      "support": 1,
+      "verified": true,
+      "source": "manual",
+      "keyIndexed": false
+    },
+    {
+      "leftTable": "m_c_mp",
+      "rightTable": "ac_org",
+      "on": "m_c_mp.org_no = ac_org.id",
+      "keys": [
+        {
+          "left": "org_no",
+          "right": "id"
+        }
+      ],
+      "cardinality": "N:1",
+      "note": "计量点所属单位（org_no = ac_org.id）",
+      "support": 1,
+      "verified": true,
+      "source": "manual",
+      "keyIndexed": false
+    },
+    {
+      "leftTable": "m_c_meter",
+      "rightTable": "m_r_coll_obj",
+      "on": "m_c_meter.id = m_r_coll_obj.meter_id",
+      "keys": [
+        {
+          "left": "id",
+          "right": "meter_id"
+        }
+      ],
+      "cardinality": "1:N",
+      "note": "由 2 条启用案例提炼",
+      "support": 2,
+      "verified": true,
+      "source": "auto",
+      "keyIndexed": false
+    },
+    {
+      "leftTable": "m_c_meter_read",
+      "rightTable": "m_c_mp",
+      "on": "m_c_meter_read.mp_id = m_c_mp.id",
+      "keys": [
+        {
+          "left": "mp_id",
+          "right": "id"
+        }
+      ],
+      "cardinality": "N:1",
+      "note": "由 2 条启用案例提炼",
+      "support": 2,
+      "verified": true,
+      "source": "auto",
+      "keyIndexed": false
+    },
+    {
+      "leftTable": "m_e_mp_para_snap_arc",
+      "rightTable": "m_e_mp_pq_arc",
+      "on": "m_e_mp_para_snap_arc.id = m_e_mp_pq_arc.mp_para_snap_id",
+      "keys": [
+        {
+          "left": "id",
+          "right": "mp_para_snap_id"
+        }
+      ],
+      "cardinality": "1:N",
+      "note": "由 2 条启用案例提炼",
+      "support": 2,
+      "verified": true,
+      "source": "auto",
+      "keyIndexed": false
+    }
+  ],
+  "multiRowTables": {
+    "m_c_mp": "一个客户可能有多个计量点，按户取线路/台区时请先按 cons_id 聚合（如 MAX(line_id), MAX(tg_id)）防止行翻倍",
+    "m_c_meter_read": "一块电表有多条历史抄表记录，取最后抄表日期/示数时请先按 meter_id 聚合（如 MAX(mr_date)）",
+    "m_a_rcvbl_flow": "应收电费现表，查历史欠费须与 m_a_rcvbl_flow_arc 去重 UNION ALL 合并",
+    "m_a_rcvbl_flow_arc": "应收电费归档表（无 org_no），与现表 UNION ALL 去重合并；组织过滤走 m_c_cons.org_no",
+    "m_c_meter_mp_rela": "计量点-电能表关系表（桥接）；一表可对应多个计量点，按计量点聚合取表时注意行数",
+    "m_c_cons_contact_rela": "一户可有多条联系方式（1:N），按户输出须 GROUP_CONCAT 聚合防一户多行",
+    "m_c_cons_cert_rela": "一户可有多份证件（1:N），按户输出须聚合防重复",
+    "m_a_pay_flow": "一户可有多笔缴费记录；按户汇总时注意 SUM 聚合，按 charge_ym / charge_date 过滤",
+    "m_a_rcved_flow": "一户可有多条实收记录；按户汇总时先聚合",
+    "m_a_prepay_flow": "一户可有多条预收记录；按户汇总时先聚合",
+    "m_a_acct_bal": "一户可能有多条账户余额记录；按户取 prepay_bal 时先聚合",
+    "m_c_sp": "一个客户可有多个受电点，按户输出时注意行数",
+    "m_c_cons_prc": "一户可能有多条用户电价记录，取当前电价时注意去重",
+    "m_c_cons_prc_tactic": "一户可有多个定价策略，按需去重",
+    "m_c_fc_proinfo_gc_rela": "项目与发电客户多对多关系（桥接表），注意聚合防重复",
+    "m_e_cons_prc_amt_arc": "一户多期电价电费归档；按户汇总时注意账期过滤与聚合"
+  },
+  "bridgeTables": [
+    "m_c_meter_mp_rela",
+    "m_c_cons_contact_rela",
+    "m_c_cons_cert_rela",
+    "m_c_fc_proinfo_gc_rela",
+    "m_c_fc_gn_mp_rela",
+    "m_c_cons",
+    "m_c_mp",
+    "m_c_meter"
+  ],
+  "meta": {
+    "examples": 46,
+    "minedKeyPairs": 146,
+    "minedTablePairs": 104,
+    "manualRelations": 50,
+    "autoRelations": 3,
+    "supportTotal": 182,
+    "droppedManual": 0,
+    "droppedAuto": 0,
+    "excludedTablePairs": 21,
+    "bannedTablePairs": 1,
+    "belowSupportTablePairs": 31,
+    "minAutoSupport": 2
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "generatedAt": "2026-11-12 15:49:07",
+  "dsId": 2,
+  "counts": {
+    "tables": 84,
+    "columns": 2473,
+    "codes": 2243,
+    "glossary": 30,
+    "examples": 35,
+    "eval": 30
+  },
+  "glossary": {
+    "total": 30,
+    "enabled": 26,
+    "disabled": [
+      "欠费率",
+      "电费回收率",
+      "台区线损率",
+      "电费类别"
+    ],
+    "conflictWithDemoTerms": [
+      "应收电费",
+      "实收电费",
+      "欠费",
+      "违约金",
+      "账期",
+      "欠费率",
+      "电费回收率",
+      "台区线损率"
+    ]
+  },
+  "eval": {
+    "total": 30,
+    "difficulty": {
+      "EASY": 10,
+      "MEDIUM": 12,
+      "HARD": 8
+    }
+  },
+  "selfCheck": {
+    "sqlErrors": [],
+    "sqlParseErrors": [],
+    "evalErrors": []
+  },
+  "files": {
+    "sql": "D:\\临时文件夹\\sqlgen\\seed\\epmp\\knowledge-import.sql",
+    "eval": "D:\\临时文件夹\\sqlgen\\seed\\eval-questions-epmp.jsonl",
+    "orgOptional": "D:\\临时文件夹\\sqlgen\\seed\\epmp\\org-tree-import.optional.sql",
+    "report": "D:\\临时文件夹\\sqlgen\\import\\epmp\\M2-导入包说明.md"
+  }
+}

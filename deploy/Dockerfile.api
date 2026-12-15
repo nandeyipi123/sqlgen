@@ -1,0 +1,61 @@
+# =====================================================================
+# SQLGen 后端镜像（修订版 v2：Caddy 架构，api 监听 8000）
+# =====================================================================
+# 构建上下文 = /opt/sqlgen/api-build/（由 scripts/package.ps1 生成）：
+#   api-build/
+#   ├─ Dockerfile        ← 本文件
+#   ├─ pyproject.toml
+#   ├─ uv.lock
+#   ├─ alembic.ini
+#   ├─ alembic/
+#   └─ app/
+#
+# 特点：
+#   * Python 3.12（server/pyproject.toml 要求 >=3.12,<3.13，宿主 3.10 不能用）
+#   * 用 uv sync --frozen 按 uv.lock 装依赖，与本地开发完全一致
+#   * 默认走阿里云 PyPI 镜像（服务器在阿里云，公网 pypi 慢）
+#   * 不打包 server/.env；配置全部由 docker compose env_file 注入
+#   * 单 worker：登录 token 存进程内，多 worker 会随机 401
+# ---------------------------------------------------------------------
+
+FROM python:3.12-slim
+
+ARG PIP_INDEX_URL=https://mirrors.aliyun.com/pypi/simple/
+ARG UV_INDEX_URL=https://mirrors.aliyun.com/pypi/simple/
+
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    PIP_INDEX_URL=${PIP_INDEX_URL} \
+    UV_INDEX_URL=${UV_INDEX_URL} \
+    TZ=Asia/Shanghai
+
+# 时区数据（全站北京时间）
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends tzdata \
+    && ln -snf /usr/share/zoneinfo/$TZ /etc/localtime \
+    && echo $TZ > /etc/timezone \
+    && rm -rf /var/lib/apt/lists/*
+
+# uv 只用于构建期装依赖；运行期直接用 .venv 里的 uvicorn
+RUN pip install --no-cache-dir uv
+
+WORKDIR /app
+
+# 先装依赖（uv.lock 不变则命中镜像层缓存）
+COPY pyproject.toml uv.lock ./
+RUN uv sync --frozen --no-dev --no-install-project
+
+# 再拷代码
+COPY alembic.ini ./
+COPY alembic ./alembic
+COPY app ./app
+
+ENV PATH="/app/.venv/bin:$PATH"
+
+RUN python -c "import fastapi, sqlalchemy, pymysql, alembic, sqlglot, cryptography; print('deps ok')"
+
+EXPOSE 8000
+
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers", "--forwarded-allow-ips", "*", "--workers", "1"]

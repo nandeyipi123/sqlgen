@@ -1,0 +1,8312 @@
+[
+ {
+  "org_no": "510",
+  "org_name": "四川能源发展集团有限责任公司",
+  "short_name": null,
+  "level": 0,
+  "parent_no": null,
+  "id_path": "510/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "51001",
+  "org_name": "四川省水电投资经营集团有限公司",
+  "short_name": null,
+  "level": 0,
+  "parent_no": "510",
+  "id_path": "510/51001/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "5100101",
+  "org_name": "四川省水电投资经营集团有限公司本部",
+  "short_name": null,
+  "level": 1,
+  "parent_no": "51001",
+  "id_path": "510/51001/5100101/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010101",
+  "org_name": "公司领导",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100101",
+  "id_path": "510/51001/5100101/510010101/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010102",
+  "org_name": "投资发展部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100101",
+  "id_path": "510/51001/5100101/510010102/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010103",
+  "org_name": "建设管理部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100101",
+  "id_path": "510/51001/5100101/510010103/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010104",
+  "org_name": "安全环保部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100101",
+  "id_path": "510/51001/5100101/510010104/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010105",
+  "org_name": "生产技术部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100101",
+  "id_path": "510/51001/5100101/510010105/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010106",
+  "org_name": "综合信息调度中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100101",
+  "id_path": "510/51001/5100101/510010106/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010107",
+  "org_name": "经营管理部",
+  "short_name": null,
+  "level": null,
+  "parent_no": "5100101",
+  "id_path": "510/51001/5100101/510010107/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "5100102",
+  "org_name": "三台永安电力股份有限公司",
+  "short_name": null,
+  "level": 1,
+  "parent_no": "51001",
+  "id_path": "510/51001/5100102/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "111",
+  "org_name": "测试",
+  "short_name": null,
+  "level": null,
+  "parent_no": "5100102",
+  "id_path": "510/51001/5100102/111/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "222",
+  "org_name": "测试",
+  "short_name": null,
+  "level": null,
+  "parent_no": "111",
+  "id_path": "510/51001/5100102/111/222/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010201",
+  "org_name": "公司领导",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100102",
+  "id_path": "510/51001/5100102/510010201/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010202",
+  "org_name": "办公室",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100102",
+  "id_path": "510/51001/5100102/510010202/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010203",
+  "org_name": "党群工作部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100102",
+  "id_path": "510/51001/5100102/510010203/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010204",
+  "org_name": "规划建设部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100102",
+  "id_path": "510/51001/5100102/510010204/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010205",
+  "org_name": "生产技术部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100102",
+  "id_path": "510/51001/5100102/510010205/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010206",
+  "org_name": "安全监察部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100102",
+  "id_path": "510/51001/5100102/510010206/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010207",
+  "org_name": "市场营销部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100102",
+  "id_path": "510/51001/5100102/510010207/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010208",
+  "org_name": "人力资源部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100102",
+  "id_path": "510/51001/5100102/510010208/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010209",
+  "org_name": "财务资产部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100102",
+  "id_path": "510/51001/5100102/510010209/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010210",
+  "org_name": "电力调度中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100102",
+  "id_path": "510/51001/5100102/510010210/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010211",
+  "org_name": "计量检定中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100102",
+  "id_path": "510/51001/5100102/510010211/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010212",
+  "org_name": "检修调试中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100102",
+  "id_path": "510/51001/5100102/510010212/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010213",
+  "org_name": "客户服务中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100102",
+  "id_path": "510/51001/5100102/510010213/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010214",
+  "org_name": "永安电厂",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100102",
+  "id_path": "510/51001/5100102/510010214/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010215",
+  "org_name": "文峰电厂",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100102",
+  "id_path": "510/51001/5100102/510010215/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010216",
+  "org_name": "吴家渡电厂",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100102",
+  "id_path": "510/51001/5100102/510010216/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010217",
+  "org_name": "潼川供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100102",
+  "id_path": "510/51001/5100102/510010217/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010218",
+  "org_name": "芦溪供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100102",
+  "id_path": "510/51001/5100102/510010218/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010219",
+  "org_name": "花园供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100102",
+  "id_path": "510/51001/5100102/510010219/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010220",
+  "org_name": "西平供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100102",
+  "id_path": "510/51001/5100102/510010220/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010221",
+  "org_name": "刘营供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100102",
+  "id_path": "510/51001/5100102/510010221/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010222",
+  "org_name": "古井供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100102",
+  "id_path": "510/51001/5100102/510010222/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010223",
+  "org_name": "塔山供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100102",
+  "id_path": "510/51001/5100102/510010223/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010224",
+  "org_name": "富顺供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100102",
+  "id_path": "510/51001/5100102/510010224/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010225",
+  "org_name": "新生供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100102",
+  "id_path": "510/51001/5100102/510010225/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010226",
+  "org_name": "观桥供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100102",
+  "id_path": "510/51001/5100102/510010226/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010227",
+  "org_name": "景福供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100102",
+  "id_path": "510/51001/5100102/510010227/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010228",
+  "org_name": "金石供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100102",
+  "id_path": "510/51001/5100102/510010228/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010229",
+  "org_name": "纪检监察部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100102",
+  "id_path": "510/51001/5100102/510010229/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010230",
+  "org_name": "经营部（电厂）",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100102",
+  "id_path": "510/51001/5100102/510010230/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010233",
+  "org_name": "北坝供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100102",
+  "id_path": "510/51001/5100102/510010233/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "5100105",
+  "org_name": "资中龙源电力有限公司",
+  "short_name": null,
+  "level": 1,
+  "parent_no": "51001",
+  "id_path": "510/51001/5100105/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010501",
+  "org_name": "公司领导",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100105",
+  "id_path": "510/51001/5100105/510010501/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010507",
+  "org_name": "市场营销部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100105",
+  "id_path": "510/51001/5100105/510010507/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010509",
+  "org_name": "财务资产部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100105",
+  "id_path": "510/51001/5100105/510010509/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010510",
+  "org_name": "电力调度中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100105",
+  "id_path": "510/51001/5100105/510010510/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010511",
+  "org_name": "计量检定中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100105",
+  "id_path": "510/51001/5100105/510010511/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010514",
+  "org_name": "球溪供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100105",
+  "id_path": "510/51001/5100105/510010514/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010515",
+  "org_name": "龙江供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100105",
+  "id_path": "510/51001/5100105/510010515/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010517",
+  "org_name": "太平供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100105",
+  "id_path": "510/51001/5100105/510010517/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010518",
+  "org_name": "孟塘供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100105",
+  "id_path": "510/51001/5100105/510010518/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010519",
+  "org_name": "龙结供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100105",
+  "id_path": "510/51001/5100105/510010519/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010520",
+  "org_name": "发轮供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100105",
+  "id_path": "510/51001/5100105/510010520/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010566",
+  "org_name": "客服中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100105",
+  "id_path": "510/51001/5100105/510010566/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "5100108",
+  "org_name": "四川能投合江电力有限公司",
+  "short_name": null,
+  "level": 1,
+  "parent_no": "51001",
+  "id_path": "510/51001/5100108/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010801",
+  "org_name": "经营管理部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100108",
+  "id_path": "510/51001/5100108/510010801/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010802",
+  "org_name": "城区供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100108",
+  "id_path": "510/51001/5100108/510010802/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010803",
+  "org_name": "九支供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100108",
+  "id_path": "510/51001/5100108/510010803/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "51001080314",
+  "org_name": "尧坝供电服务站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510010803",
+  "id_path": "510/51001/5100108/510010803/51001080314/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "51001080315",
+  "org_name": "先市供电服务站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510010803",
+  "id_path": "510/51001/5100108/510010803/51001080315/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "51001080316",
+  "org_name": "二里点",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510010803",
+  "id_path": "510/51001/5100108/510010803/51001080316/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "51001080317",
+  "org_name": "车辋供电服务站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510010803",
+  "id_path": "510/51001/5100108/510010803/51001080317/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "51001080318",
+  "org_name": "九支供电服务站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510010803",
+  "id_path": "510/51001/5100108/510010803/51001080318/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "51001080319",
+  "org_name": "五通供电服务站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510010803",
+  "id_path": "510/51001/5100108/510010803/51001080319/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010804",
+  "org_name": "佛荫供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100108",
+  "id_path": "510/51001/5100108/510010804/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "51001080408",
+  "org_name": "密溪点",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510010804",
+  "id_path": "510/51001/5100108/510010804/51001080408/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "51001080409",
+  "org_name": "荔江供电服务站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510010804",
+  "id_path": "510/51001/5100108/510010804/51001080409/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "51001080410",
+  "org_name": "大桥供电服务站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510010804",
+  "id_path": "510/51001/5100108/510010804/51001080410/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "51001080411",
+  "org_name": "大桥点",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510010804",
+  "id_path": "510/51001/5100108/510010804/51001080411/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "51001080412",
+  "org_name": "堰坝供电服务站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510010804",
+  "id_path": "510/51001/5100108/510010804/51001080412/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "51001080413",
+  "org_name": "凤鸣供电服务站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510010804",
+  "id_path": "510/51001/5100108/510010804/51001080413/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010805",
+  "org_name": "白沙供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100108",
+  "id_path": "510/51001/5100108/510010805/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "51001080503",
+  "org_name": "白米供电服务站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510010805",
+  "id_path": "510/51001/5100108/510010805/51001080503/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "51001080504",
+  "org_name": "望龙供电服务站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510010805",
+  "id_path": "510/51001/5100108/510010805/51001080504/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "51001080505",
+  "org_name": "白沙供电服务站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510010805",
+  "id_path": "510/51001/5100108/510010805/51001080505/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "51001080506",
+  "org_name": "参宝供电服务站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510010805",
+  "id_path": "510/51001/5100108/510010805/51001080506/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "51001080507",
+  "org_name": "焦滩营业点",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510010805",
+  "id_path": "510/51001/5100108/510010805/51001080507/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010806",
+  "org_name": "榕山供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100108",
+  "id_path": "510/51001/5100108/510010806/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "51001080620",
+  "org_name": "榕右点",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510010806",
+  "id_path": "510/51001/5100108/510010806/51001080620/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "51001080621",
+  "org_name": "榕山供电服务站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510010806",
+  "id_path": "510/51001/5100108/510010806/51001080621/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "51001080622",
+  "org_name": "白鹿供电服务站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510010806",
+  "id_path": "510/51001/5100108/510010806/51001080622/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "51001080623",
+  "org_name": "甘雨点",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510010806",
+  "id_path": "510/51001/5100108/510010806/51001080623/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "51001080624",
+  "org_name": "福宝点",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510010806",
+  "id_path": "510/51001/5100108/510010806/51001080624/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "51001080625",
+  "org_name": "南滩点",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510010806",
+  "id_path": "510/51001/5100108/510010806/51001080625/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "51001080626",
+  "org_name": "石龙点",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510010806",
+  "id_path": "510/51001/5100108/510010806/51001080626/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "51001080627",
+  "org_name": "先滩点",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510010806",
+  "id_path": "510/51001/5100108/510010806/51001080627/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "51001080628",
+  "org_name": "自怀点",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510010806",
+  "id_path": "510/51001/5100108/510010806/51001080628/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010807",
+  "org_name": "甘雨供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100108",
+  "id_path": "510/51001/5100108/510010807/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "51001080723",
+  "org_name": "甘雨供电服务站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510010807",
+  "id_path": "510/51001/5100108/510010807/51001080723/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "51001080724",
+  "org_name": "福宝供电服务站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510010807",
+  "id_path": "510/51001/5100108/510010807/51001080724/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "51001080725",
+  "org_name": "新南滩点",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510010807",
+  "id_path": "510/51001/5100108/510010807/51001080725/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "51001080726",
+  "org_name": "石龙供电服务站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510010807",
+  "id_path": "510/51001/5100108/510010807/51001080726/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "51001080727",
+  "org_name": "先滩供电服务站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510010807",
+  "id_path": "510/51001/5100108/510010807/51001080727/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "51001080728",
+  "org_name": "新自怀点",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510010807",
+  "id_path": "510/51001/5100108/510010807/51001080728/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010829",
+  "org_name": "龙潭变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100108",
+  "id_path": "510/51001/5100108/510010829/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010830",
+  "org_name": "马街变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100108",
+  "id_path": "510/51001/5100108/510010830/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010831",
+  "org_name": "城北变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100108",
+  "id_path": "510/51001/5100108/510010831/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010832",
+  "org_name": "甘雨变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100108",
+  "id_path": "510/51001/5100108/510010832/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010833",
+  "org_name": "榕山110KV变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100108",
+  "id_path": "510/51001/5100108/510010833/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010834",
+  "org_name": "白米变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100108",
+  "id_path": "510/51001/5100108/510010834/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010835",
+  "org_name": "石佛变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100108",
+  "id_path": "510/51001/5100108/510010835/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010836",
+  "org_name": "梨子湾变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100108",
+  "id_path": "510/51001/5100108/510010836/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010837",
+  "org_name": "元兴水电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100108",
+  "id_path": "510/51001/5100108/510010837/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010838",
+  "org_name": "榕山35KV变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100108",
+  "id_path": "510/51001/5100108/510010838/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010839",
+  "org_name": "园区变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100108",
+  "id_path": "510/51001/5100108/510010839/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010840",
+  "org_name": "白沙变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100108",
+  "id_path": "510/51001/5100108/510010840/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010841",
+  "org_name": "先市变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100108",
+  "id_path": "510/51001/5100108/510010841/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010842",
+  "org_name": "九支变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100108",
+  "id_path": "510/51001/5100108/510010842/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010843",
+  "org_name": "车辋变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100108",
+  "id_path": "510/51001/5100108/510010843/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010844",
+  "org_name": "大沙沱水电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100108",
+  "id_path": "510/51001/5100108/510010844/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010845",
+  "org_name": "佛荫变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100108",
+  "id_path": "510/51001/5100108/510010845/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010846",
+  "org_name": "凤鸣变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100108",
+  "id_path": "510/51001/5100108/510010846/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010847",
+  "org_name": "石龙变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100108",
+  "id_path": "510/51001/5100108/510010847/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010848",
+  "org_name": "竹板滩水电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100108",
+  "id_path": "510/51001/5100108/510010848/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010849",
+  "org_name": "老龙口水电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100108",
+  "id_path": "510/51001/5100108/510010849/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010850",
+  "org_name": "黔鱼洞水电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100108",
+  "id_path": "510/51001/5100108/510010850/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010851",
+  "org_name": "锁口点",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100108",
+  "id_path": "510/51001/5100108/510010851/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010852",
+  "org_name": "客户服务中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100108",
+  "id_path": "510/51001/5100108/510010852/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "5100109",
+  "org_name": "四川昭觉电力有限责任公司",
+  "short_name": null,
+  "level": 1,
+  "parent_no": "51001",
+  "id_path": "510/51001/5100109/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010901",
+  "org_name": "公司领导",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100109",
+  "id_path": "510/51001/5100109/510010901/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010906",
+  "org_name": "市场营销部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100109",
+  "id_path": "510/51001/5100109/510010906/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010910",
+  "org_name": "计量检定中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100109",
+  "id_path": "510/51001/5100109/510010910/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010912",
+  "org_name": "城关供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100109",
+  "id_path": "510/51001/5100109/510010912/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010913",
+  "org_name": "四开供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100109",
+  "id_path": "510/51001/5100109/510010913/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010914",
+  "org_name": "俄尔供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100109",
+  "id_path": "510/51001/5100109/510010914/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010915",
+  "org_name": "比尔供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100109",
+  "id_path": "510/51001/5100109/510010915/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010916",
+  "org_name": "且莫供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100109",
+  "id_path": "510/51001/5100109/510010916/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010917",
+  "org_name": "解放沟供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100109",
+  "id_path": "510/51001/5100109/510010917/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010918",
+  "org_name": "城区农电所",
+  "short_name": null,
+  "level": null,
+  "parent_no": "5100109",
+  "id_path": "510/51001/5100109/510010918/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010919",
+  "org_name": "庆恒供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100109",
+  "id_path": "510/51001/5100109/510010919/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010920",
+  "org_name": "悬崖村供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100109",
+  "id_path": "510/51001/5100109/510010920/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010937",
+  "org_name": "达普",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100109",
+  "id_path": "510/51001/5100109/510010937/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010940",
+  "org_name": "生产技术部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100109",
+  "id_path": "510/51001/5100109/510010940/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510010941",
+  "org_name": "龙恩供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100109",
+  "id_path": "510/51001/5100109/510010941/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "5100110",
+  "org_name": "美姑电力有限公司",
+  "short_name": null,
+  "level": 1,
+  "parent_no": "51001",
+  "id_path": "510/51001/5100110/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011001",
+  "org_name": "公司领导",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100110",
+  "id_path": "510/51001/5100110/510011001/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011002",
+  "org_name": "办公室",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100110",
+  "id_path": "510/51001/5100110/510011002/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011003",
+  "org_name": "党群工作部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100110",
+  "id_path": "510/51001/5100110/510011003/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011004",
+  "org_name": "规划建设部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100110",
+  "id_path": "510/51001/5100110/510011004/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011005",
+  "org_name": "生产技术部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100110",
+  "id_path": "510/51001/5100110/510011005/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011006",
+  "org_name": "安全监察部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100110",
+  "id_path": "510/51001/5100110/510011006/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011007",
+  "org_name": "市场营销部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100110",
+  "id_path": "510/51001/5100110/510011007/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011008",
+  "org_name": "人力资源部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100110",
+  "id_path": "510/51001/5100110/510011008/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011009",
+  "org_name": "财务资产部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100110",
+  "id_path": "510/51001/5100110/510011009/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011010",
+  "org_name": "电力调度中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100110",
+  "id_path": "510/51001/5100110/510011010/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011011",
+  "org_name": "计量检定中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100110",
+  "id_path": "510/51001/5100110/510011011/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011012",
+  "org_name": "胜利电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100110",
+  "id_path": "510/51001/5100110/510011012/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011013",
+  "org_name": "二级电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100110",
+  "id_path": "510/51001/5100110/510011013/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011014",
+  "org_name": "牛牛坝电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100110",
+  "id_path": "510/51001/5100110/510011014/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011015",
+  "org_name": "乐约电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100110",
+  "id_path": "510/51001/5100110/510011015/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011016",
+  "org_name": "华岗电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100110",
+  "id_path": "510/51001/5100110/510011016/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011017",
+  "org_name": "客户服务中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100110",
+  "id_path": "510/51001/5100110/510011017/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011021",
+  "org_name": "城关供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100110",
+  "id_path": "510/51001/5100110/510011021/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "5100110001",
+  "org_name": "测试",
+  "short_name": null,
+  "level": 2,
+  "parent_no": "510011021",
+  "id_path": "510/51001/5100110/510011021/5100110001/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011034",
+  "org_name": "后苏供电所",
+  "short_name": null,
+  "level": 2,
+  "parent_no": "5100110",
+  "id_path": "510/51001/5100110/510011034/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011039",
+  "org_name": "候布供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510011034",
+  "id_path": "510/51001/5100110/510011034/510011039/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011040",
+  "org_name": "苏洛供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510011034",
+  "id_path": "510/51001/5100110/510011034/510011040/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011035",
+  "org_name": "大九供电所",
+  "short_name": null,
+  "level": 2,
+  "parent_no": "5100110",
+  "id_path": "510/51001/5100110/510011035/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011041",
+  "org_name": "九口供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510011035",
+  "id_path": "510/51001/5100110/510011035/510011041/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011042",
+  "org_name": "大桥供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510011035",
+  "id_path": "510/51001/5100110/510011035/510011042/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011036",
+  "org_name": "洪瓦供电所",
+  "short_name": null,
+  "level": 2,
+  "parent_no": "5100110",
+  "id_path": "510/51001/5100110/510011036/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011046",
+  "org_name": "瓦侯110供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510011036",
+  "id_path": "510/51001/5100110/510011036/510011046/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011037",
+  "org_name": "新桥供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100110",
+  "id_path": "510/51001/5100110/510011037/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011038",
+  "org_name": "牛牛坝供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100110",
+  "id_path": "510/51001/5100110/510011038/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011045",
+  "org_name": "洪溪供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100110",
+  "id_path": "510/51001/5100110/510011045/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011049",
+  "org_name": "瓦黑供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100110",
+  "id_path": "510/51001/5100110/510011049/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011051",
+  "org_name": "拉柳供电所",
+  "short_name": null,
+  "level": 2,
+  "parent_no": "5100110",
+  "id_path": "510/51001/5100110/510011051/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011043",
+  "org_name": "柳洪供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510011051",
+  "id_path": "510/51001/5100110/510011051/510011043/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011047",
+  "org_name": "拉木阿觉供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510011051",
+  "id_path": "510/51001/5100110/510011051/510011047/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011052",
+  "org_name": "峨龙供电所",
+  "short_name": null,
+  "level": 2,
+  "parent_no": "5100110",
+  "id_path": "510/51001/5100110/510011052/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011044",
+  "org_name": "峨曲古供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510011052",
+  "id_path": "510/51001/5100110/510011052/510011044/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011050",
+  "org_name": "龙门供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510011052",
+  "id_path": "510/51001/5100110/510011052/510011050/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "5100111",
+  "org_name": "美姑金禾开发有限公司",
+  "short_name": null,
+  "level": 1,
+  "parent_no": "5100110",
+  "id_path": "510/51001/5100110/5100111/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011101",
+  "org_name": "美姑金禾开发有限公司",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100111",
+  "id_path": "510/51001/5100110/5100111/510011101/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "5100112",
+  "org_name": "四川省水电集团金阳电力有限公司",
+  "short_name": null,
+  "level": 1,
+  "parent_no": "51001",
+  "id_path": "510/51001/5100112/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011201",
+  "org_name": "公司领导",
+  "short_name": null,
+  "level": null,
+  "parent_no": "5100112",
+  "id_path": "510/51001/5100112/510011201/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011202",
+  "org_name": "办公室",
+  "short_name": null,
+  "level": null,
+  "parent_no": "5100112",
+  "id_path": "510/51001/5100112/510011202/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011203",
+  "org_name": "党群工作部",
+  "short_name": null,
+  "level": null,
+  "parent_no": "5100112",
+  "id_path": "510/51001/5100112/510011203/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011204",
+  "org_name": "规划建设部",
+  "short_name": null,
+  "level": null,
+  "parent_no": "5100112",
+  "id_path": "510/51001/5100112/510011204/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011205",
+  "org_name": "生产技术部",
+  "short_name": null,
+  "level": null,
+  "parent_no": "5100112",
+  "id_path": "510/51001/5100112/510011205/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011206",
+  "org_name": "安全监察部",
+  "short_name": null,
+  "level": null,
+  "parent_no": "5100112",
+  "id_path": "510/51001/5100112/510011206/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011207",
+  "org_name": "市场营销部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100112",
+  "id_path": "510/51001/5100112/510011207/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011208",
+  "org_name": "人力资源部",
+  "short_name": null,
+  "level": null,
+  "parent_no": "5100112",
+  "id_path": "510/51001/5100112/510011208/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011209",
+  "org_name": "财务资产部",
+  "short_name": null,
+  "level": null,
+  "parent_no": "5100112",
+  "id_path": "510/51001/5100112/510011209/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011210",
+  "org_name": "电力调度中心",
+  "short_name": null,
+  "level": null,
+  "parent_no": "5100112",
+  "id_path": "510/51001/5100112/510011210/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011211",
+  "org_name": "计量检定中心",
+  "short_name": null,
+  "level": null,
+  "parent_no": "5100112",
+  "id_path": "510/51001/5100112/510011211/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011212",
+  "org_name": "安装调试中心",
+  "short_name": null,
+  "level": null,
+  "parent_no": "5100112",
+  "id_path": "510/51001/5100112/510011212/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011213",
+  "org_name": "大宗所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100112",
+  "id_path": "510/51001/5100112/510011213/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011214",
+  "org_name": "城关供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100112",
+  "id_path": "510/51001/5100112/510011214/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011215",
+  "org_name": "对坪片区供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100112",
+  "id_path": "510/51001/5100112/510011215/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011216",
+  "org_name": "派来片区供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100112",
+  "id_path": "510/51001/5100112/510011216/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011217",
+  "org_name": "天台片区供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100112",
+  "id_path": "510/51001/5100112/510011217/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011218",
+  "org_name": "南瓦片区供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100112",
+  "id_path": "510/51001/5100112/510011218/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011222",
+  "org_name": "洛觉片区供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100112",
+  "id_path": "510/51001/5100112/510011222/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "5100113",
+  "org_name": "普格电力有限公司",
+  "short_name": null,
+  "level": 1,
+  "parent_no": "51001",
+  "id_path": "510/51001/5100113/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011301",
+  "org_name": "公司领导",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100113",
+  "id_path": "510/51001/5100113/510011301/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011302",
+  "org_name": "办公室",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100113",
+  "id_path": "510/51001/5100113/510011302/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011303",
+  "org_name": "党群工作部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100113",
+  "id_path": "510/51001/5100113/510011303/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011304",
+  "org_name": "规划建设部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100113",
+  "id_path": "510/51001/5100113/510011304/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011305",
+  "org_name": "生产技术部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100113",
+  "id_path": "510/51001/5100113/510011305/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011306",
+  "org_name": "安全监察部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100113",
+  "id_path": "510/51001/5100113/510011306/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011307",
+  "org_name": "市场营销部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100113",
+  "id_path": "510/51001/5100113/510011307/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011308",
+  "org_name": "人力资源部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100113",
+  "id_path": "510/51001/5100113/510011308/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011309",
+  "org_name": "财务资产部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100113",
+  "id_path": "510/51001/5100113/510011309/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011310",
+  "org_name": "电力调度中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100113",
+  "id_path": "510/51001/5100113/510011310/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011311",
+  "org_name": "城关供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100113",
+  "id_path": "510/51001/5100113/510011311/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011312",
+  "org_name": "螺髻山供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100113",
+  "id_path": "510/51001/5100113/510011312/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011313",
+  "org_name": "西洛供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100113",
+  "id_path": "510/51001/5100113/510011313/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011314",
+  "org_name": "小兴场供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100113",
+  "id_path": "510/51001/5100113/510011314/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011315",
+  "org_name": "小兴场变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100113",
+  "id_path": "510/51001/5100113/510011315/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011316",
+  "org_name": "熊家梁子变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100113",
+  "id_path": "510/51001/5100113/510011316/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011317",
+  "org_name": "螺髻山变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100113",
+  "id_path": "510/51001/5100113/510011317/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011318",
+  "org_name": "苏家湾电厂",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100113",
+  "id_path": "510/51001/5100113/510011318/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011319",
+  "org_name": "白水河电厂",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100113",
+  "id_path": "510/51001/5100113/510011319/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011320",
+  "org_name": "扇子坝电厂",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100113",
+  "id_path": "510/51001/5100113/510011320/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011321",
+  "org_name": "小槽河电厂",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100113",
+  "id_path": "510/51001/5100113/510011321/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011322",
+  "org_name": "吉乐电厂",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100113",
+  "id_path": "510/51001/5100113/510011322/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011323",
+  "org_name": "荞窝变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100113",
+  "id_path": "510/51001/5100113/510011323/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011324",
+  "org_name": "西洛变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100113",
+  "id_path": "510/51001/5100113/510011324/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011325",
+  "org_name": "工勤类人员",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100113",
+  "id_path": "510/51001/5100113/510011325/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011326",
+  "org_name": "洛乌沟供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100113",
+  "id_path": "510/51001/5100113/510011326/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011327",
+  "org_name": "荞窝供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100113",
+  "id_path": "510/51001/5100113/510011327/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "5100114",
+  "org_name": "普格县精立工程有限责任公司",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100113",
+  "id_path": "510/51001/5100113/5100114/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011401",
+  "org_name": "普格县精立工程有限责任公司",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100114",
+  "id_path": "510/51001/5100113/5100114/510011401/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "5100115",
+  "org_name": "德格格萨尔电力有限公司",
+  "short_name": null,
+  "level": 1,
+  "parent_no": "51001",
+  "id_path": "510/51001/5100115/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011501",
+  "org_name": "公司领导",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100115",
+  "id_path": "510/51001/5100115/510011501/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011502",
+  "org_name": "办公室",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100115",
+  "id_path": "510/51001/5100115/510011502/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011503",
+  "org_name": "财务资产部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100115",
+  "id_path": "510/51001/5100115/510011503/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011504",
+  "org_name": "技术安全部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100115",
+  "id_path": "510/51001/5100115/510011504/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011505",
+  "org_name": "规划建设部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100115",
+  "id_path": "510/51001/5100115/510011505/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011506",
+  "org_name": "物资管理部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100115",
+  "id_path": "510/51001/5100115/510011506/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011507",
+  "org_name": "市场营销部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100115",
+  "id_path": "510/51001/5100115/510011507/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011508",
+  "org_name": "安装调试中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100115",
+  "id_path": "510/51001/5100115/510011508/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011509",
+  "org_name": "电力调度中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100115",
+  "id_path": "510/51001/5100115/510011509/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011510",
+  "org_name": "计量检定中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100115",
+  "id_path": "510/51001/5100115/510011510/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011511",
+  "org_name": "城区供电一所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100115",
+  "id_path": "510/51001/5100115/510011511/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011512",
+  "org_name": "麦宿供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100115",
+  "id_path": "510/51001/5100115/510011512/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011513",
+  "org_name": "马尼干弋供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100115",
+  "id_path": "510/51001/5100115/510011513/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011514",
+  "org_name": "年古供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100115",
+  "id_path": "510/51001/5100115/510011514/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011515",
+  "org_name": "阿须供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100115",
+  "id_path": "510/51001/5100115/510011515/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011516",
+  "org_name": "八一桥电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100115",
+  "id_path": "510/51001/5100115/510011516/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011517",
+  "org_name": "兴城电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100115",
+  "id_path": "510/51001/5100115/510011517/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011518",
+  "org_name": "多瀑沟电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100115",
+  "id_path": "510/51001/5100115/510011518/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011519",
+  "org_name": "八里达电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100115",
+  "id_path": "510/51001/5100115/510011519/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011520",
+  "org_name": "浪多电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100115",
+  "id_path": "510/51001/5100115/510011520/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011521",
+  "org_name": "俄支电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100115",
+  "id_path": "510/51001/5100115/510011521/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011522",
+  "org_name": "若达电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100115",
+  "id_path": "510/51001/5100115/510011522/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011523",
+  "org_name": "马尼干弋变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100115",
+  "id_path": "510/51001/5100115/510011523/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011524",
+  "org_name": "柯洛洞变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100115",
+  "id_path": "510/51001/5100115/510011524/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011525",
+  "org_name": "城关变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100115",
+  "id_path": "510/51001/5100115/510011525/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011526",
+  "org_name": "雪通变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100115",
+  "id_path": "510/51001/5100115/510011526/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011527",
+  "org_name": "人力资源部",
+  "short_name": null,
+  "level": null,
+  "parent_no": "5100115",
+  "id_path": "510/51001/5100115/510011527/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011528",
+  "org_name": "党群组织部",
+  "short_name": null,
+  "level": null,
+  "parent_no": "5100115",
+  "id_path": "510/51001/5100115/510011528/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011529",
+  "org_name": "客户服务中心",
+  "short_name": null,
+  "level": null,
+  "parent_no": "5100115",
+  "id_path": "510/51001/5100115/510011529/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011530",
+  "org_name": "城区供电二所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100115",
+  "id_path": "510/51001/5100115/510011530/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011531",
+  "org_name": "柯洛洞供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100115",
+  "id_path": "510/51001/5100115/510011531/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011532",
+  "org_name": "龚垭供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100115",
+  "id_path": "510/51001/5100115/510011532/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011533",
+  "org_name": "竹庆供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100115",
+  "id_path": "510/51001/5100115/510011533/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "5100116",
+  "org_name": "四川省水电投资经营集团青川县电力有限公司",
+  "short_name": null,
+  "level": 1,
+  "parent_no": "51001",
+  "id_path": "510/51001/5100116/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011601",
+  "org_name": "公司领导",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100116",
+  "id_path": "510/51001/5100116/510011601/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011602",
+  "org_name": "办公室",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100116",
+  "id_path": "510/51001/5100116/510011602/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011603",
+  "org_name": "生产技术部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100116",
+  "id_path": "510/51001/5100116/510011603/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011604",
+  "org_name": "安全监察部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100116",
+  "id_path": "510/51001/5100116/510011604/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011605",
+  "org_name": "市场营销部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100116",
+  "id_path": "510/51001/5100116/510011605/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011606",
+  "org_name": "人力资源部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100116",
+  "id_path": "510/51001/5100116/510011606/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011607",
+  "org_name": "财务资产部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100116",
+  "id_path": "510/51001/5100116/510011607/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011608",
+  "org_name": "电力调度中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100116",
+  "id_path": "510/51001/5100116/510011608/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011609",
+  "org_name": "青溪供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100116",
+  "id_path": "510/51001/5100116/510011609/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011610",
+  "org_name": "凉水供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100116",
+  "id_path": "510/51001/5100116/510011610/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011611",
+  "org_name": "关庄供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100116",
+  "id_path": "510/51001/5100116/510011611/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011612",
+  "org_name": "曲河供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100116",
+  "id_path": "510/51001/5100116/510011612/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011615",
+  "org_name": "杨村子电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100116",
+  "id_path": "510/51001/5100116/510011615/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011620",
+  "org_name": "康坝变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100116",
+  "id_path": "510/51001/5100116/510011620/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011621",
+  "org_name": "青溪变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100116",
+  "id_path": "510/51001/5100116/510011621/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011622",
+  "org_name": "和平变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100116",
+  "id_path": "510/51001/5100116/510011622/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011623",
+  "org_name": "关庄变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100116",
+  "id_path": "510/51001/5100116/510011623/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011624",
+  "org_name": "凉水变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100116",
+  "id_path": "510/51001/5100116/510011624/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011625",
+  "org_name": "观摩山变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100116",
+  "id_path": "510/51001/5100116/510011625/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "5100118",
+  "org_name": "四川省平武电力(集团)有限公司",
+  "short_name": null,
+  "level": 1,
+  "parent_no": "51001",
+  "id_path": "510/51001/5100118/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011808",
+  "org_name": "市场营销部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100118",
+  "id_path": "510/51001/5100118/510011808/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011822",
+  "org_name": "龙安供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100118",
+  "id_path": "510/51001/5100118/510011822/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011823",
+  "org_name": "南坝供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100118",
+  "id_path": "510/51001/5100118/510011823/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011824",
+  "org_name": "古城供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100118",
+  "id_path": "510/51001/5100118/510011824/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011825",
+  "org_name": "平通供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100118",
+  "id_path": "510/51001/5100118/510011825/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011826",
+  "org_name": "豆叩供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100118",
+  "id_path": "510/51001/5100118/510011826/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011827",
+  "org_name": "水晶供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100118",
+  "id_path": "510/51001/5100118/510011827/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011828",
+  "org_name": "大桥供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100118",
+  "id_path": "510/51001/5100118/510011828/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011829",
+  "org_name": "响岩供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100118",
+  "id_path": "510/51001/5100118/510011829/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011830",
+  "org_name": "坝子供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100118",
+  "id_path": "510/51001/5100118/510011830/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011831",
+  "org_name": "大印供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100118",
+  "id_path": "510/51001/5100118/510011831/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011832",
+  "org_name": "白马供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100118",
+  "id_path": "510/51001/5100118/510011832/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011833",
+  "org_name": "木座供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100118",
+  "id_path": "510/51001/5100118/510011833/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011834",
+  "org_name": "木皮供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100118",
+  "id_path": "510/51001/5100118/510011834/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011835",
+  "org_name": "计量检定中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100118",
+  "id_path": "510/51001/5100118/510011835/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011836",
+  "org_name": "泗耳藏族乡供电班",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100118",
+  "id_path": "510/51001/5100118/510011836/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510011899",
+  "org_name": "客服中心",
+  "short_name": null,
+  "level": 2,
+  "parent_no": "5100118",
+  "id_path": "510/51001/5100118/510011899/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "5100120",
+  "org_name": "开江明月电力有限公司",
+  "short_name": null,
+  "level": 1,
+  "parent_no": "51001",
+  "id_path": "510/51001/5100120/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012001",
+  "org_name": "城区供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100120",
+  "id_path": "510/51001/5100120/510012001/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012002",
+  "org_name": "城北供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100120",
+  "id_path": "510/51001/5100120/510012002/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012003",
+  "org_name": "普安供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100120",
+  "id_path": "510/51001/5100120/510012003/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012004",
+  "org_name": "回龙供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100120",
+  "id_path": "510/51001/5100120/510012004/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012005",
+  "org_name": "天师供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100120",
+  "id_path": "510/51001/5100120/510012005/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012006",
+  "org_name": "永兴供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100120",
+  "id_path": "510/51001/5100120/510012006/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012007",
+  "org_name": "灵岩供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100120",
+  "id_path": "510/51001/5100120/510012007/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012008",
+  "org_name": "梅家供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100120",
+  "id_path": "510/51001/5100120/510012008/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012009",
+  "org_name": "讲治供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100120",
+  "id_path": "510/51001/5100120/510012009/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012010",
+  "org_name": "甘棠供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100120",
+  "id_path": "510/51001/5100120/510012010/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012011",
+  "org_name": "任市供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100120",
+  "id_path": "510/51001/5100120/510012011/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012012",
+  "org_name": "长岭供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100120",
+  "id_path": "510/51001/5100120/510012012/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012013",
+  "org_name": "办公室",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100120",
+  "id_path": "510/51001/5100120/510012013/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012014",
+  "org_name": "财务资产部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100120",
+  "id_path": "510/51001/5100120/510012014/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012015",
+  "org_name": "市场营销部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100120",
+  "id_path": "510/51001/5100120/510012015/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012025",
+  "org_name": "用电检查",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510012015",
+  "id_path": "510/51001/5100120/510012015/510012025/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012016",
+  "org_name": "计量检定中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100120",
+  "id_path": "510/51001/5100120/510012016/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012017",
+  "org_name": "人力资源部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100120",
+  "id_path": "510/51001/5100120/510012017/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012018",
+  "org_name": "生产技术部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100120",
+  "id_path": "510/51001/5100120/510012018/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012019",
+  "org_name": "规划建设部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100120",
+  "id_path": "510/51001/5100120/510012019/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012020",
+  "org_name": "电力调度中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100120",
+  "id_path": "510/51001/5100120/510012020/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012021",
+  "org_name": "安装调试中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100120",
+  "id_path": "510/51001/5100120/510012021/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012022",
+  "org_name": "党群工作部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100120",
+  "id_path": "510/51001/5100120/510012022/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012023",
+  "org_name": "纪检监察部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100120",
+  "id_path": "510/51001/5100120/510012023/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012024",
+  "org_name": "安全监察部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100120",
+  "id_path": "510/51001/5100120/510012024/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012026",
+  "org_name": "公司领导",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100120",
+  "id_path": "510/51001/5100120/510012026/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012027",
+  "org_name": "客户服务中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100120",
+  "id_path": "510/51001/5100120/510012027/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "kfzx",
+  "org_name": "客服中心",
+  "short_name": null,
+  "level": null,
+  "parent_no": "5100120",
+  "id_path": "510/51001/5100120/kfzx/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "5100121",
+  "org_name": "万源市龙源电力有限责任公司",
+  "short_name": null,
+  "level": 1,
+  "parent_no": "51001",
+  "id_path": "510/51001/5100121/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012101",
+  "org_name": "公司领导",
+  "short_name": null,
+  "level": 2,
+  "parent_no": "5100121",
+  "id_path": "510/51001/5100121/510012101/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012102",
+  "org_name": "办公室",
+  "short_name": null,
+  "level": 1,
+  "parent_no": "5100121",
+  "id_path": "510/51001/5100121/510012102/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012103",
+  "org_name": "规划建设部",
+  "short_name": null,
+  "level": 2,
+  "parent_no": "5100121",
+  "id_path": "510/51001/5100121/510012103/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012104",
+  "org_name": "生产技术部",
+  "short_name": null,
+  "level": 2,
+  "parent_no": "5100121",
+  "id_path": "510/51001/5100121/510012104/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012105",
+  "org_name": "安全环保部",
+  "short_name": null,
+  "level": 1,
+  "parent_no": "5100121",
+  "id_path": "510/51001/5100121/510012105/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012106",
+  "org_name": "市场营销部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100121",
+  "id_path": "510/51001/5100121/510012106/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012107",
+  "org_name": "财务资产部",
+  "short_name": null,
+  "level": 2,
+  "parent_no": "5100121",
+  "id_path": "510/51001/5100121/510012107/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012108",
+  "org_name": "电力调度中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100121",
+  "id_path": "510/51001/5100121/510012108/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012109",
+  "org_name": "水电安装队",
+  "short_name": null,
+  "level": 2,
+  "parent_no": "5100121",
+  "id_path": "510/51001/5100121/510012109/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012110",
+  "org_name": "龙潭电站",
+  "short_name": null,
+  "level": 2,
+  "parent_no": "5100121",
+  "id_path": "510/51001/5100121/510012110/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012111",
+  "org_name": "城东变电站",
+  "short_name": null,
+  "level": 2,
+  "parent_no": "5100121",
+  "id_path": "510/51001/5100121/510012111/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012112",
+  "org_name": "罗文变电站",
+  "short_name": null,
+  "level": 2,
+  "parent_no": "5100121",
+  "id_path": "510/51001/5100121/510012112/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012113",
+  "org_name": "城区供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100121",
+  "id_path": "510/51001/5100121/510012113/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012114",
+  "org_name": "旧院供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100121",
+  "id_path": "510/51001/5100121/510012114/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012115",
+  "org_name": "黄钟供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100121",
+  "id_path": "510/51001/5100121/510012115/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012116",
+  "org_name": "竹峪供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100121",
+  "id_path": "510/51001/5100121/510012116/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012117",
+  "org_name": "长坝供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100121",
+  "id_path": "510/51001/5100121/510012117/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012118",
+  "org_name": "草坝供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100121",
+  "id_path": "510/51001/5100121/510012118/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012119",
+  "org_name": "石窝供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100121",
+  "id_path": "510/51001/5100121/510012119/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012120",
+  "org_name": "河口供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100121",
+  "id_path": "510/51001/5100121/510012120/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012121",
+  "org_name": "罗文供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100121",
+  "id_path": "510/51001/5100121/510012121/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012122",
+  "org_name": "党群工作部",
+  "short_name": null,
+  "level": 1,
+  "parent_no": "5100121",
+  "id_path": "510/51001/5100121/510012122/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012123",
+  "org_name": "纪检监察部",
+  "short_name": null,
+  "level": 2,
+  "parent_no": "5100121",
+  "id_path": "510/51001/5100121/510012123/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012124",
+  "org_name": "竹峪变电站",
+  "short_name": null,
+  "level": 2,
+  "parent_no": "5100121",
+  "id_path": "510/51001/5100121/510012124/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012125",
+  "org_name": "客户服务中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100121",
+  "id_path": "510/51001/5100121/510012125/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "5100122",
+  "org_name": "渠县电力有限责任公司",
+  "short_name": null,
+  "level": 1,
+  "parent_no": "51001",
+  "id_path": "510/51001/5100122/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012201",
+  "org_name": "西城供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100122",
+  "id_path": "510/51001/5100122/510012201/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012202",
+  "org_name": "东城供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100122",
+  "id_path": "510/51001/5100122/510012202/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012203",
+  "org_name": "三汇供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100122",
+  "id_path": "510/51001/5100122/510012203/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012204",
+  "org_name": "有庆供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100122",
+  "id_path": "510/51001/5100122/510012204/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012205",
+  "org_name": "静边供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100122",
+  "id_path": "510/51001/5100122/510012205/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012206",
+  "org_name": "临巴供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100122",
+  "id_path": "510/51001/5100122/510012206/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012207",
+  "org_name": "岩峰供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100122",
+  "id_path": "510/51001/5100122/510012207/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012208",
+  "org_name": "琅琊供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100122",
+  "id_path": "510/51001/5100122/510012208/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012209",
+  "org_name": "涌兴供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100122",
+  "id_path": "510/51001/5100122/510012209/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012210",
+  "org_name": "清溪供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100122",
+  "id_path": "510/51001/5100122/510012210/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012211",
+  "org_name": "宝城供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100122",
+  "id_path": "510/51001/5100122/510012211/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012212",
+  "org_name": "土溪供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100122",
+  "id_path": "510/51001/5100122/510012212/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012213",
+  "org_name": "贵福供电所",
+  "short_name": null,
+  "level": null,
+  "parent_no": "5100122",
+  "id_path": "510/51001/5100122/510012213/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012214",
+  "org_name": "办公室",
+  "short_name": null,
+  "level": null,
+  "parent_no": "5100122",
+  "id_path": "510/51001/5100122/510012214/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012215",
+  "org_name": "财务资产部",
+  "short_name": null,
+  "level": null,
+  "parent_no": "5100122",
+  "id_path": "510/51001/5100122/510012215/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012216",
+  "org_name": "市场营销部",
+  "short_name": null,
+  "level": null,
+  "parent_no": "5100122",
+  "id_path": "510/51001/5100122/510012216/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012217",
+  "org_name": "计量检定中心",
+  "short_name": null,
+  "level": null,
+  "parent_no": "5100122",
+  "id_path": "510/51001/5100122/510012217/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012218",
+  "org_name": "人力资源部",
+  "short_name": null,
+  "level": null,
+  "parent_no": "5100122",
+  "id_path": "510/51001/5100122/510012218/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012219",
+  "org_name": "生产技术部",
+  "short_name": null,
+  "level": null,
+  "parent_no": "5100122",
+  "id_path": "510/51001/5100122/510012219/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012220",
+  "org_name": "规划建设部",
+  "short_name": null,
+  "level": null,
+  "parent_no": "5100122",
+  "id_path": "510/51001/5100122/510012220/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012221",
+  "org_name": "电力调度中心",
+  "short_name": null,
+  "level": null,
+  "parent_no": "5100122",
+  "id_path": "510/51001/5100122/510012221/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012222",
+  "org_name": "安装调试中心",
+  "short_name": null,
+  "level": null,
+  "parent_no": "5100122",
+  "id_path": "510/51001/5100122/510012222/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012223",
+  "org_name": "党群工作部",
+  "short_name": null,
+  "level": null,
+  "parent_no": "5100122",
+  "id_path": "510/51001/5100122/510012223/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012224",
+  "org_name": "纪检监察部",
+  "short_name": null,
+  "level": null,
+  "parent_no": "5100122",
+  "id_path": "510/51001/5100122/510012224/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012225",
+  "org_name": "安全监察部",
+  "short_name": null,
+  "level": null,
+  "parent_no": "5100122",
+  "id_path": "510/51001/5100122/510012225/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012226",
+  "org_name": "北城供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100122",
+  "id_path": "510/51001/5100122/510012226/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012233",
+  "org_name": "变电站管理单位（虚拟）",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100122",
+  "id_path": "510/51001/5100122/510012233/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012234",
+  "org_name": "客户服务中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100122",
+  "id_path": "510/51001/5100122/510012234/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "5100123",
+  "org_name": "大竹电力有限公司",
+  "short_name": null,
+  "level": 1,
+  "parent_no": "51001",
+  "id_path": "510/51001/5100123/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012301",
+  "org_name": "企业负责人",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012301/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012302",
+  "org_name": "办公室",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012302/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012305",
+  "org_name": "党群工作部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012305/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012306",
+  "org_name": "纪检监察部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012306/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012308",
+  "org_name": "规划建设部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012308/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012310",
+  "org_name": "生产技术部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012310/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012311",
+  "org_name": "安全环保部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012311/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012312",
+  "org_name": "经营管理部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012312/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012313",
+  "org_name": "人力资源部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012313/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012314",
+  "org_name": "财务资产部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012314/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012316",
+  "org_name": "物资管理部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012316/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012317",
+  "org_name": "电力调度中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012317/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012318",
+  "org_name": "计量检定中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012318/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012321",
+  "org_name": "变电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012321/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012322",
+  "org_name": "变电所检修队",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012322/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012323",
+  "org_name": "竹阳变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012323/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012324",
+  "org_name": "西城变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012324/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012325",
+  "org_name": "云东变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012325/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012326",
+  "org_name": "清河变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012326/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012327",
+  "org_name": "110KV石河变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012327/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012328",
+  "org_name": "110KV庙坝变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012328/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012329",
+  "org_name": "沙湾变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012329/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012330",
+  "org_name": "110KV石桥变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012330/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012331",
+  "org_name": "石子变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012331/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012332",
+  "org_name": "高穴变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012332/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012333",
+  "org_name": "南城变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012333/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012334",
+  "org_name": "110KV乌木变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012334/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012338",
+  "org_name": "东城供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012338/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012339",
+  "org_name": "北城供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012339/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012340",
+  "org_name": "电力报修服务中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012340/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012342",
+  "org_name": "城郊供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012342/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012343",
+  "org_name": "东柳供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012343/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012344",
+  "org_name": "乌木供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012344/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012345",
+  "org_name": "清水供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012345/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012346",
+  "org_name": "杨家供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012346/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012347",
+  "org_name": "石河供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012347/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012348",
+  "org_name": "双拱供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012348/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012349",
+  "org_name": "月华供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012349/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012350",
+  "org_name": "清河供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012350/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012351",
+  "org_name": "柏林供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012351/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012352",
+  "org_name": "石桥供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012352/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012353",
+  "org_name": "观音供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012353/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012354",
+  "org_name": "周家供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012354/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012355",
+  "org_name": "高明供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012355/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012356",
+  "org_name": "石子供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012356/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012357",
+  "org_name": "文星供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012357/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012358",
+  "org_name": "庙坝供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012358/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012359",
+  "org_name": "高穴供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012359/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012360",
+  "org_name": "金鸡供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012360/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012361",
+  "org_name": "水电厂",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012361/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012362",
+  "org_name": "水电厂检修队",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012362/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012363",
+  "org_name": "踏水桥电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012363/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012364",
+  "org_name": "柏林电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012364/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012365",
+  "org_name": "响滩坡电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012365/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012366",
+  "org_name": "高洞电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012366/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012367",
+  "org_name": "青滩子电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012367/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012370",
+  "org_name": "变电所集控站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012370/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012371",
+  "org_name": "110KV双碑变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012371/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012372",
+  "org_name": "110KV茶园变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012372/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012373",
+  "org_name": "中华变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012373/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012375",
+  "org_name": "蒲苞变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012375/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012376",
+  "org_name": "110KV童家变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012376/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012377",
+  "org_name": "观音变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012377/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012378",
+  "org_name": "民主变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012378/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012379",
+  "org_name": "变电所所部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012379/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012381",
+  "org_name": "水电厂厂部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012381/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012382",
+  "org_name": "竹阳供电分公司",
+  "short_name": null,
+  "level": 2,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012382/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012385",
+  "org_name": "竹阳分公司司部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510012382",
+  "id_path": "510/51001/5100123/510012382/510012385/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012386",
+  "org_name": "竹阳分公司客服中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510012382",
+  "id_path": "510/51001/5100123/510012382/510012386/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012383",
+  "org_name": "北塔供电分公司",
+  "short_name": null,
+  "level": 2,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012383/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012387",
+  "org_name": "北塔分公司司部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510012383",
+  "id_path": "510/51001/5100123/510012383/510012387/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012388",
+  "org_name": "北塔分公司客服中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510012383",
+  "id_path": "510/51001/5100123/510012383/510012388/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012384",
+  "org_name": "东湖供电分公司",
+  "short_name": null,
+  "level": 2,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012384/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012389",
+  "org_name": "东湖分公司司部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510012384",
+  "id_path": "510/51001/5100123/510012384/510012389/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012390",
+  "org_name": "东湖分公司客服中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510012384",
+  "id_path": "510/51001/5100123/510012384/510012390/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012391",
+  "org_name": "客户服务中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100123",
+  "id_path": "510/51001/5100123/510012391/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "5100125",
+  "org_name": "华蓥市地方电力有限责任公司",
+  "short_name": null,
+  "level": 1,
+  "parent_no": "51001",
+  "id_path": "510/51001/5100125/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012504",
+  "org_name": "市场营销部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100125",
+  "id_path": "510/51001/5100125/510012504/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012507",
+  "org_name": "庆华供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100125",
+  "id_path": "510/51001/5100125/510012507/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012508",
+  "org_name": "火烧滩电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100125",
+  "id_path": "510/51001/5100125/510012508/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012509",
+  "org_name": "35kv梅子塘变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100125",
+  "id_path": "510/51001/5100125/510012509/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510012510",
+  "org_name": "客户服务中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100125",
+  "id_path": "510/51001/5100125/510012510/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "5100150",
+  "org_name": "达州电力集团有限公司",
+  "short_name": null,
+  "level": 1,
+  "parent_no": "51001",
+  "id_path": "510/51001/5100150/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510015001",
+  "org_name": "市中区供电分公司",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100150",
+  "id_path": "510/51001/5100150/510015001/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510015002",
+  "org_name": "通川区供电分公司",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100150",
+  "id_path": "510/51001/5100150/510015002/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510015003",
+  "org_name": "达川区供电分公司",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100150",
+  "id_path": "510/51001/5100150/510015003/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510015004",
+  "org_name": "高新区供电分公司",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100150",
+  "id_path": "510/51001/5100150/510015004/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510015005",
+  "org_name": "赵家供电分公司",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100150",
+  "id_path": "510/51001/5100150/510015005/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510015007",
+  "org_name": "营销部(公司)",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100150",
+  "id_path": "510/51001/5100150/510015007/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510015008",
+  "org_name": "石梯电力有限公司",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100150",
+  "id_path": "510/51001/5100150/510015008/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510015009",
+  "org_name": "西区供电分公司",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100150",
+  "id_path": "510/51001/5100150/510015009/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "5100151",
+  "org_name": "乐山市金洋电力开发有限责任公司",
+  "short_name": null,
+  "level": 1,
+  "parent_no": "51001",
+  "id_path": "510/51001/5100151/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510015101",
+  "org_name": "经营管理部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100151",
+  "id_path": "510/51001/5100151/510015101/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510015102",
+  "org_name": "永和供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100151",
+  "id_path": "510/51001/5100151/510015102/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510015103",
+  "org_name": "永乐供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100151",
+  "id_path": "510/51001/5100151/510015103/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510015104",
+  "org_name": "金河供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100151",
+  "id_path": "510/51001/5100151/510015104/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510015105",
+  "org_name": "共安供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100151",
+  "id_path": "510/51001/5100151/510015105/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "5100423",
+  "org_name": "四川省水电集团金堂电力有限公司",
+  "short_name": null,
+  "level": 1,
+  "parent_no": "51001",
+  "id_path": "510/51001/5100423/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510042300",
+  "org_name": "公司领导",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100423",
+  "id_path": "510/51001/5100423/510042300/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510042301",
+  "org_name": "转龙供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100423",
+  "id_path": "510/51001/5100423/510042301/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510042302",
+  "org_name": "竹篙供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100423",
+  "id_path": "510/51001/5100423/510042302/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510042303",
+  "org_name": "土桥供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100423",
+  "id_path": "510/51001/5100423/510042303/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510042304",
+  "org_name": "黄桷桠变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100423",
+  "id_path": "510/51001/5100423/510042304/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510042305",
+  "org_name": "竹篙变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100423",
+  "id_path": "510/51001/5100423/510042305/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510042306",
+  "org_name": "土桥变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100423",
+  "id_path": "510/51001/5100423/510042306/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510042307",
+  "org_name": "转龙变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100423",
+  "id_path": "510/51001/5100423/510042307/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510042308",
+  "org_name": "九龙供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100423",
+  "id_path": "510/51001/5100423/510042308/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510042309",
+  "org_name": "经营管理部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100423",
+  "id_path": "510/51001/5100423/510042309/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510042310",
+  "org_name": "生产技术部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100423",
+  "id_path": "510/51001/5100423/510042310/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510042311",
+  "org_name": "安全监察部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100423",
+  "id_path": "510/51001/5100423/510042311/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510042312",
+  "org_name": "财务资产部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100423",
+  "id_path": "510/51001/5100423/510042312/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510042313",
+  "org_name": "党群部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100423",
+  "id_path": "510/51001/5100423/510042313/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510042314",
+  "org_name": "行政事务部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100423",
+  "id_path": "510/51001/5100423/510042314/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510042315",
+  "org_name": "工程建设部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100423",
+  "id_path": "510/51001/5100423/510042315/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510042316",
+  "org_name": "用电监察队",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100423",
+  "id_path": "510/51001/5100423/510042316/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510042317",
+  "org_name": "农网指挥部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100423",
+  "id_path": "510/51001/5100423/510042317/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510042318",
+  "org_name": "九龙滩电厂",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100423",
+  "id_path": "510/51001/5100423/510042318/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510042319",
+  "org_name": "顽石电厂",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100423",
+  "id_path": "510/51001/5100423/510042319/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510042320",
+  "org_name": "调度控制中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100423",
+  "id_path": "510/51001/5100423/510042320/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "5100434",
+  "org_name": "四川能投长宁电力有限公司",
+  "short_name": null,
+  "level": 1,
+  "parent_no": "51001",
+  "id_path": "510/51001/5100434/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510043401",
+  "org_name": "营销部（客服服务中心）",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100434",
+  "id_path": "510/51001/5100434/510043401/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510043402",
+  "org_name": "城区供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100434",
+  "id_path": "510/51001/5100434/510043402/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510043403",
+  "org_name": "下长供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100434",
+  "id_path": "510/51001/5100434/510043403/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510043404",
+  "org_name": "开佛供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100434",
+  "id_path": "510/51001/5100434/510043404/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510043405",
+  "org_name": "老翁供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100434",
+  "id_path": "510/51001/5100434/510043405/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510043406",
+  "org_name": "竹海供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100434",
+  "id_path": "510/51001/5100434/510043406/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510043407",
+  "org_name": "龙头供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100434",
+  "id_path": "510/51001/5100434/510043407/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510043408",
+  "org_name": "双河供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100434",
+  "id_path": "510/51001/5100434/510043408/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510043409",
+  "org_name": "梅硐供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100434",
+  "id_path": "510/51001/5100434/510043409/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510043410",
+  "org_name": "铜鼓供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100434",
+  "id_path": "510/51001/5100434/510043410/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510043411",
+  "org_name": "硐底供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100434",
+  "id_path": "510/51001/5100434/510043411/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510043412",
+  "org_name": "井江供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100434",
+  "id_path": "510/51001/5100434/510043412/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510043413",
+  "org_name": "公司领导",
+  "short_name": null,
+  "level": null,
+  "parent_no": "5100434",
+  "id_path": "510/51001/5100434/510043413/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510043414",
+  "org_name": "行政办",
+  "short_name": null,
+  "level": null,
+  "parent_no": "5100434",
+  "id_path": "510/51001/5100434/510043414/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510043415",
+  "org_name": "党委组织部",
+  "short_name": null,
+  "level": null,
+  "parent_no": "5100434",
+  "id_path": "510/51001/5100434/510043415/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510043416",
+  "org_name": "财务资产部",
+  "short_name": null,
+  "level": null,
+  "parent_no": "5100434",
+  "id_path": "510/51001/5100434/510043416/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510043417",
+  "org_name": "党委党建部",
+  "short_name": null,
+  "level": null,
+  "parent_no": "5100434",
+  "id_path": "510/51001/5100434/510043417/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510043418",
+  "org_name": "纪委办公室",
+  "short_name": null,
+  "level": null,
+  "parent_no": "5100434",
+  "id_path": "510/51001/5100434/510043418/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510043419",
+  "org_name": "发展建设部",
+  "short_name": null,
+  "level": null,
+  "parent_no": "5100434",
+  "id_path": "510/51001/5100434/510043419/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510043420",
+  "org_name": "安全监察部",
+  "short_name": null,
+  "level": null,
+  "parent_no": "5100434",
+  "id_path": "510/51001/5100434/510043420/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510043421",
+  "org_name": "电力调控中心",
+  "short_name": null,
+  "level": null,
+  "parent_no": "5100434",
+  "id_path": "510/51001/5100434/510043421/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510043422",
+  "org_name": "运维检修部",
+  "short_name": null,
+  "level": null,
+  "parent_no": "5100434",
+  "id_path": "510/51001/5100434/510043422/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510043423",
+  "org_name": "检修建设工区",
+  "short_name": null,
+  "level": null,
+  "parent_no": "5100434",
+  "id_path": "510/51001/5100434/510043423/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510043424",
+  "org_name": "综合服务中心",
+  "short_name": null,
+  "level": null,
+  "parent_no": "5100434",
+  "id_path": "510/51001/5100434/510043424/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "5106666",
+  "org_name": "成都太阳高科技有限责任公司",
+  "short_name": null,
+  "level": null,
+  "parent_no": "51001",
+  "id_path": "510/51001/5106666/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510666601",
+  "org_name": "软件研发部",
+  "short_name": null,
+  "level": null,
+  "parent_no": "5106666",
+  "id_path": "510/51001/5106666/510666601/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510666602",
+  "org_name": "售后服务中心",
+  "short_name": null,
+  "level": null,
+  "parent_no": "5106666",
+  "id_path": "510/51001/5106666/510666602/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "51004",
+  "org_name": "四川能投发展股份有限公司",
+  "short_name": null,
+  "level": 0,
+  "parent_no": "510",
+  "id_path": "510/51004/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "5100401",
+  "org_name": "四川能投发展股份有限公司本部",
+  "short_name": null,
+  "level": 1,
+  "parent_no": "51004",
+  "id_path": "510/51004/5100401/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040101",
+  "org_name": "公司领导",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100401",
+  "id_path": "510/51004/5100401/510040101/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040102",
+  "org_name": "董事会办公室",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100401",
+  "id_path": "510/51004/5100401/510040102/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040103",
+  "org_name": "财务资产部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100401",
+  "id_path": "510/51004/5100401/510040103/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040104",
+  "org_name": "人力资源部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100401",
+  "id_path": "510/51004/5100401/510040104/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040105",
+  "org_name": "纪检监察部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100401",
+  "id_path": "510/51004/5100401/510040105/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040106",
+  "org_name": "综合管理部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100401",
+  "id_path": "510/51004/5100401/510040106/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040107",
+  "org_name": "审计部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100401",
+  "id_path": "510/51004/5100401/510040107/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040108",
+  "org_name": "建设管理部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100401",
+  "id_path": "510/51004/5100401/510040108/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040109",
+  "org_name": "投资发展部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100401",
+  "id_path": "510/51004/5100401/510040109/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040110",
+  "org_name": "市场营销部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100401",
+  "id_path": "510/51004/5100401/510040110/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040111",
+  "org_name": "生产技术部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100401",
+  "id_path": "510/51004/5100401/510040111/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040112",
+  "org_name": "安全监察部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100401",
+  "id_path": "510/51004/5100401/510040112/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040113",
+  "org_name": "综合信息调度中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100401",
+  "id_path": "510/51004/5100401/510040113/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040114",
+  "org_name": "售电公司筹备组",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100401",
+  "id_path": "510/51004/5100401/510040114/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040115",
+  "org_name": "党委组织部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100401",
+  "id_path": "510/51004/5100401/510040115/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "5100402",
+  "org_name": "四川能投宜宾电力有限公司",
+  "short_name": null,
+  "level": 1,
+  "parent_no": "51004",
+  "id_path": "510/51004/5100402/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040201",
+  "org_name": "公司领导",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100402",
+  "id_path": "510/51004/5100402/510040201/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040202",
+  "org_name": "综合管理部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100402",
+  "id_path": "510/51004/5100402/510040202/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040203",
+  "org_name": "人力资源部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100402",
+  "id_path": "510/51004/5100402/510040203/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040204",
+  "org_name": "保留关系组",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510040203",
+  "id_path": "510/51004/5100402/510040203/510040204/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040239",
+  "org_name": "退休组",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510040203",
+  "id_path": "510/51004/5100402/510040203/510040239/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040205",
+  "org_name": "党群纪检部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100402",
+  "id_path": "510/51004/5100402/510040205/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040206",
+  "org_name": "财务资产部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100402",
+  "id_path": "510/51004/5100402/510040206/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040207",
+  "org_name": "安全监察部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100402",
+  "id_path": "510/51004/5100402/510040207/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040208",
+  "org_name": "规划建设部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100402",
+  "id_path": "510/51004/5100402/510040208/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040209",
+  "org_name": "生产技术部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100402",
+  "id_path": "510/51004/5100402/510040209/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040210",
+  "org_name": "市场营销部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100402",
+  "id_path": "510/51004/5100402/510040210/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040211",
+  "org_name": "综合信息调度中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100402",
+  "id_path": "510/51004/5100402/510040211/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040212",
+  "org_name": "二类电站总站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100402",
+  "id_path": "510/51004/5100402/510040212/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040213",
+  "org_name": "柏溪供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100402",
+  "id_path": "510/51004/5100402/510040213/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040214",
+  "org_name": "永兴供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100402",
+  "id_path": "510/51004/5100402/510040214/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040215",
+  "org_name": "白花供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100402",
+  "id_path": "510/51004/5100402/510040215/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040216",
+  "org_name": "观音供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100402",
+  "id_path": "510/51004/5100402/510040216/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040217",
+  "org_name": "泥溪供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100402",
+  "id_path": "510/51004/5100402/510040217/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040218",
+  "org_name": "蕨溪供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100402",
+  "id_path": "510/51004/5100402/510040218/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040219",
+  "org_name": "商州供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100402",
+  "id_path": "510/51004/5100402/510040219/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040220",
+  "org_name": "高场供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100402",
+  "id_path": "510/51004/5100402/510040220/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040221",
+  "org_name": "喜捷供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100402",
+  "id_path": "510/51004/5100402/510040221/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040222",
+  "org_name": "李场供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100402",
+  "id_path": "510/51004/5100402/510040222/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040223",
+  "org_name": "复龙供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100402",
+  "id_path": "510/51004/5100402/510040223/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040224",
+  "org_name": "双龙供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100402",
+  "id_path": "510/51004/5100402/510040224/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040225",
+  "org_name": "观音110KV变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100402",
+  "id_path": "510/51004/5100402/510040225/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040226",
+  "org_name": "城北110KV变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100402",
+  "id_path": "510/51004/5100402/510040226/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040227",
+  "org_name": "柏溪110KV变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100402",
+  "id_path": "510/51004/5100402/510040227/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040228",
+  "org_name": "高场110KV变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100402",
+  "id_path": "510/51004/5100402/510040228/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040229",
+  "org_name": "双龙110KV变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100402",
+  "id_path": "510/51004/5100402/510040229/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040230",
+  "org_name": "大塔电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100402",
+  "id_path": "510/51004/5100402/510040230/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040231",
+  "org_name": "观音电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100402",
+  "id_path": "510/51004/5100402/510040231/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040232",
+  "org_name": "坪桥电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100402",
+  "id_path": "510/51004/5100402/510040232/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040233",
+  "org_name": "邓头溪电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100402",
+  "id_path": "510/51004/5100402/510040233/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040234",
+  "org_name": "三娘母电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100402",
+  "id_path": "510/51004/5100402/510040234/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040235",
+  "org_name": "三股水电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100402",
+  "id_path": "510/51004/5100402/510040235/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040236",
+  "org_name": "田坝电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100402",
+  "id_path": "510/51004/5100402/510040236/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040237",
+  "org_name": "义兴电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100402",
+  "id_path": "510/51004/5100402/510040237/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040238",
+  "org_name": "泥溪电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100402",
+  "id_path": "510/51004/5100402/510040238/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040255",
+  "org_name": "园区服务中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100402",
+  "id_path": "510/51004/5100402/510040255/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040299",
+  "org_name": "测试电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100402",
+  "id_path": "510/51004/5100402/510040299/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "5100403",
+  "org_name": "宜宾县长源实业有限公司",
+  "short_name": null,
+  "level": 1,
+  "parent_no": "5100402",
+  "id_path": "510/51004/5100402/5100403/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040301",
+  "org_name": "公司领导",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100403",
+  "id_path": "510/51004/5100402/5100403/510040301/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040302",
+  "org_name": "综合管理科",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100403",
+  "id_path": "510/51004/5100402/5100403/510040302/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040303",
+  "org_name": "人力资源科",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100403",
+  "id_path": "510/51004/5100402/5100403/510040303/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040304",
+  "org_name": "保留关系组",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510040303",
+  "id_path": "510/51004/5100402/5100403/510040303/510040304/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040324",
+  "org_name": "退休组",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510040303",
+  "id_path": "510/51004/5100402/5100403/510040303/510040324/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040305",
+  "org_name": "财务资产科",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100403",
+  "id_path": "510/51004/5100402/5100403/510040305/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040306",
+  "org_name": "物资供应科",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100403",
+  "id_path": "510/51004/5100402/5100403/510040306/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040307",
+  "org_name": "安全监察科",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100403",
+  "id_path": "510/51004/5100402/5100403/510040307/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040308",
+  "org_name": "建设管理科",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100403",
+  "id_path": "510/51004/5100402/5100403/510040308/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040309",
+  "org_name": "市场拓展科",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100403",
+  "id_path": "510/51004/5100402/5100403/510040309/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040310",
+  "org_name": "党群纪检科",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100403",
+  "id_path": "510/51004/5100402/5100403/510040310/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040311",
+  "org_name": "调试检测所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100403",
+  "id_path": "510/51004/5100402/5100403/510040311/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040312",
+  "org_name": "柏溪多种经营部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100403",
+  "id_path": "510/51004/5100402/5100403/510040312/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040313",
+  "org_name": "永兴多种经营部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100403",
+  "id_path": "510/51004/5100402/5100403/510040313/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040314",
+  "org_name": "白花多种经营部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100403",
+  "id_path": "510/51004/5100402/5100403/510040314/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040315",
+  "org_name": "观音多种经营部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100403",
+  "id_path": "510/51004/5100402/5100403/510040315/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040316",
+  "org_name": "泥溪多种经营部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100403",
+  "id_path": "510/51004/5100402/5100403/510040316/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040317",
+  "org_name": "蕨溪多种经营部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100403",
+  "id_path": "510/51004/5100402/5100403/510040317/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040318",
+  "org_name": "高场多种经营部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100403",
+  "id_path": "510/51004/5100402/5100403/510040318/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040319",
+  "org_name": "喜捷多种经营部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100403",
+  "id_path": "510/51004/5100402/5100403/510040319/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040320",
+  "org_name": "商州多种经营部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100403",
+  "id_path": "510/51004/5100402/5100403/510040320/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040321",
+  "org_name": "李场多种经营部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100403",
+  "id_path": "510/51004/5100402/5100403/510040321/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040322",
+  "org_name": "双龙多种经营部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100403",
+  "id_path": "510/51004/5100402/5100403/510040322/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040323",
+  "org_name": "复龙多种经营部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100403",
+  "id_path": "510/51004/5100402/5100403/510040323/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "5100404",
+  "org_name": "四川能投高县电力有限公司",
+  "short_name": null,
+  "level": 1,
+  "parent_no": "51004",
+  "id_path": "510/51004/5100404/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040401",
+  "org_name": "公司领导",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100404",
+  "id_path": "510/51004/5100404/510040401/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040402",
+  "org_name": "综合管理部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100404",
+  "id_path": "510/51004/5100404/510040402/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040403",
+  "org_name": "党群纪检部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100404",
+  "id_path": "510/51004/5100404/510040403/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040404",
+  "org_name": "人力资源部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100404",
+  "id_path": "510/51004/5100404/510040404/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040405",
+  "org_name": "保留关系组",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510040404",
+  "id_path": "510/51004/5100404/510040404/510040405/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040436",
+  "org_name": "退休组",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510040404",
+  "id_path": "510/51004/5100404/510040404/510040436/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040406",
+  "org_name": "财务资产部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100404",
+  "id_path": "510/51004/5100404/510040406/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040407",
+  "org_name": "安全监察部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100404",
+  "id_path": "510/51004/5100404/510040407/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040408",
+  "org_name": "规划建设部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100404",
+  "id_path": "510/51004/5100404/510040408/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040409",
+  "org_name": "生产技术部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100404",
+  "id_path": "510/51004/5100404/510040409/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040410",
+  "org_name": "综合信息调度中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100404",
+  "id_path": "510/51004/5100404/510040410/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040411",
+  "org_name": "调度运行班",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100404",
+  "id_path": "510/51004/5100404/510040411/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040412",
+  "org_name": "操作维护队",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100404",
+  "id_path": "510/51004/5100404/510040412/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040413",
+  "org_name": "市场营销部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100404",
+  "id_path": "510/51004/5100404/510040413/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040414",
+  "org_name": "110KV庆符站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100404",
+  "id_path": "510/51004/5100404/510040414/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040415",
+  "org_name": "怀远变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100404",
+  "id_path": "510/51004/5100404/510040415/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040416",
+  "org_name": "罗场变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100404",
+  "id_path": "510/51004/5100404/510040416/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040417",
+  "org_name": "复兴变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100404",
+  "id_path": "510/51004/5100404/510040417/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040418",
+  "org_name": "蕉村变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100404",
+  "id_path": "510/51004/5100404/510040418/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040419",
+  "org_name": "贡溪变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100404",
+  "id_path": "510/51004/5100404/510040419/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040420",
+  "org_name": "汉王变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100404",
+  "id_path": "510/51004/5100404/510040420/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040421",
+  "org_name": "沙河变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100404",
+  "id_path": "510/51004/5100404/510040421/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040422",
+  "org_name": "110KV月江站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100404",
+  "id_path": "510/51004/5100404/510040422/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040423",
+  "org_name": "文江供电服务中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100404",
+  "id_path": "510/51004/5100404/510040423/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040424",
+  "org_name": "庆符供电服务中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100404",
+  "id_path": "510/51004/5100404/510040424/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040425",
+  "org_name": "罗场供电服务中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100404",
+  "id_path": "510/51004/5100404/510040425/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040426",
+  "org_name": "沙河供电服务中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100404",
+  "id_path": "510/51004/5100404/510040426/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040427",
+  "org_name": "月江供电服务中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100404",
+  "id_path": "510/51004/5100404/510040427/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040428",
+  "org_name": "怀远供电服务中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100404",
+  "id_path": "510/51004/5100404/510040428/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040429",
+  "org_name": "落润供电服务中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100404",
+  "id_path": "510/51004/5100404/510040429/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040430",
+  "org_name": "贾村供电服务中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100404",
+  "id_path": "510/51004/5100404/510040430/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040431",
+  "org_name": "来复供电服务中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100404",
+  "id_path": "510/51004/5100404/510040431/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040432",
+  "org_name": "油罐口电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100404",
+  "id_path": "510/51004/5100404/510040432/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040433",
+  "org_name": "来复电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100404",
+  "id_path": "510/51004/5100404/510040433/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040434",
+  "org_name": "月江电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100404",
+  "id_path": "510/51004/5100404/510040434/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040435",
+  "org_name": "小水电总站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100404",
+  "id_path": "510/51004/5100404/510040435/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040437",
+  "org_name": "客户服务中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100404",
+  "id_path": "510/51004/5100404/510040437/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040438",
+  "org_name": "高县园区供电服务中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100404",
+  "id_path": "510/51004/5100404/510040438/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "5100405",
+  "org_name": "四川能投屏山电力有限公司",
+  "short_name": null,
+  "level": 1,
+  "parent_no": "51004",
+  "id_path": "510/51004/5100405/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040501",
+  "org_name": "公司领导",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100405",
+  "id_path": "510/51004/5100405/510040501/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040502",
+  "org_name": "综合管理部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100405",
+  "id_path": "510/51004/5100405/510040502/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040503",
+  "org_name": "党群纪检部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100405",
+  "id_path": "510/51004/5100405/510040503/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040504",
+  "org_name": "人力资源部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100405",
+  "id_path": "510/51004/5100405/510040504/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040505",
+  "org_name": "保留关系组",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510040504",
+  "id_path": "510/51004/5100405/510040504/510040505/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040523",
+  "org_name": "退休组",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510040504",
+  "id_path": "510/51004/5100405/510040504/510040523/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040506",
+  "org_name": "财务资产部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100405",
+  "id_path": "510/51004/5100405/510040506/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040507",
+  "org_name": "市场营销部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100405",
+  "id_path": "510/51004/5100405/510040507/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040508",
+  "org_name": "综合信息调度中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100405",
+  "id_path": "510/51004/5100405/510040508/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040509",
+  "org_name": "安全监察部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100405",
+  "id_path": "510/51004/5100405/510040509/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040510",
+  "org_name": "生产技术部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100405",
+  "id_path": "510/51004/5100405/510040510/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040511",
+  "org_name": "规划建设部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100405",
+  "id_path": "510/51004/5100405/510040511/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040512",
+  "org_name": "雪沱电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100405",
+  "id_path": "510/51004/5100405/510040512/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040513",
+  "org_name": "城关供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100405",
+  "id_path": "510/51004/5100405/510040513/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040514",
+  "org_name": "锦屏供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100405",
+  "id_path": "510/51004/5100405/510040514/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040515",
+  "org_name": "大乘供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100405",
+  "id_path": "510/51004/5100405/510040515/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040516",
+  "org_name": "鸭池供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100405",
+  "id_path": "510/51004/5100405/510040516/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040517",
+  "org_name": "书楼供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100405",
+  "id_path": "510/51004/5100405/510040517/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040518",
+  "org_name": "中都供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100405",
+  "id_path": "510/51004/5100405/510040518/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040519",
+  "org_name": "新市供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100405",
+  "id_path": "510/51004/5100405/510040519/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040520",
+  "org_name": "新安供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100405",
+  "id_path": "510/51004/5100405/510040520/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040521",
+  "org_name": "龙华供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100405",
+  "id_path": "510/51004/5100405/510040521/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040522",
+  "org_name": "小水电部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100405",
+  "id_path": "510/51004/5100405/510040522/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040524",
+  "org_name": "党委组织部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100405",
+  "id_path": "510/51004/5100405/510040524/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040525",
+  "org_name": "纪检监察部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100405",
+  "id_path": "510/51004/5100405/510040525/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "5100406",
+  "org_name": "四川能投兴文电力有限公司",
+  "short_name": null,
+  "level": 1,
+  "parent_no": "51004",
+  "id_path": "510/51004/5100406/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040601",
+  "org_name": "公司领导",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100406",
+  "id_path": "510/51004/5100406/510040601/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040602",
+  "org_name": "综合管理部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100406",
+  "id_path": "510/51004/5100406/510040602/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040603",
+  "org_name": "人力资源部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100406",
+  "id_path": "510/51004/5100406/510040603/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040604",
+  "org_name": "保留关系组",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510040603",
+  "id_path": "510/51004/5100406/510040603/510040604/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040626",
+  "org_name": "退休组",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510040603",
+  "id_path": "510/51004/5100406/510040603/510040626/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040605",
+  "org_name": "党群纪检部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100406",
+  "id_path": "510/51004/5100406/510040605/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040606",
+  "org_name": "财务资产部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100406",
+  "id_path": "510/51004/5100406/510040606/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040607",
+  "org_name": "安全监察部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100406",
+  "id_path": "510/51004/5100406/510040607/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040608",
+  "org_name": "规划建设部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100406",
+  "id_path": "510/51004/5100406/510040608/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040609",
+  "org_name": "生产技术部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100406",
+  "id_path": "510/51004/5100406/510040609/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040610",
+  "org_name": "市场营销部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100406",
+  "id_path": "510/51004/5100406/510040610/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040611",
+  "org_name": "综合信息调度中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100406",
+  "id_path": "510/51004/5100406/510040611/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040612",
+  "org_name": "物资供应部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100406",
+  "id_path": "510/51004/5100406/510040612/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040613",
+  "org_name": "计量检定中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100406",
+  "id_path": "510/51004/5100406/510040613/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040614",
+  "org_name": "电力工程安装队",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100406",
+  "id_path": "510/51004/5100406/510040614/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040615",
+  "org_name": "安装修试所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100406",
+  "id_path": "510/51004/5100406/510040615/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040616",
+  "org_name": "古宋供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100406",
+  "id_path": "510/51004/5100406/510040616/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040617",
+  "org_name": "久庆供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100406",
+  "id_path": "510/51004/5100406/510040617/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040618",
+  "org_name": "共乐供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100406",
+  "id_path": "510/51004/5100406/510040618/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040619",
+  "org_name": "僰王山供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100406",
+  "id_path": "510/51004/5100406/510040619/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040620",
+  "org_name": "大河供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100406",
+  "id_path": "510/51004/5100406/510040620/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040621",
+  "org_name": "太平供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100406",
+  "id_path": "510/51004/5100406/510040621/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040622",
+  "org_name": "石海供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100406",
+  "id_path": "510/51004/5100406/510040622/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040623",
+  "org_name": "大坝供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100406",
+  "id_path": "510/51004/5100406/510040623/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040624",
+  "org_name": "仙峰供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100406",
+  "id_path": "510/51004/5100406/510040624/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040625",
+  "org_name": "九丝供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100406",
+  "id_path": "510/51004/5100406/510040625/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040627",
+  "org_name": "党委组织部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100406",
+  "id_path": "510/51004/5100406/510040627/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "5100407",
+  "org_name": "四川能投筠连电力有限公司",
+  "short_name": null,
+  "level": 1,
+  "parent_no": "51004",
+  "id_path": "510/51004/5100407/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040701",
+  "org_name": "公司领导",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100407",
+  "id_path": "510/51004/5100407/510040701/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040702",
+  "org_name": "总经理助理",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100407",
+  "id_path": "510/51004/5100407/510040702/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040703",
+  "org_name": "党群纪检部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100407",
+  "id_path": "510/51004/5100407/510040703/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040704",
+  "org_name": "综合管理部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100407",
+  "id_path": "510/51004/5100407/510040704/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040705",
+  "org_name": "财资部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100407",
+  "id_path": "510/51004/5100407/510040705/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040706",
+  "org_name": "人力资源部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100407",
+  "id_path": "510/51004/5100407/510040706/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040707",
+  "org_name": "保留关系组",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510040706",
+  "id_path": "510/51004/5100407/510040706/510040707/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040732",
+  "org_name": "退休组",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510040706",
+  "id_path": "510/51004/5100407/510040706/510040732/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040708",
+  "org_name": "安全监察部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100407",
+  "id_path": "510/51004/5100407/510040708/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040709",
+  "org_name": "市场营销部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100407",
+  "id_path": "510/51004/5100407/510040709/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040710",
+  "org_name": "生产技术部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100407",
+  "id_path": "510/51004/5100407/510040710/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040711",
+  "org_name": "规划建设部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100407",
+  "id_path": "510/51004/5100407/510040711/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040712",
+  "org_name": "综合信息调度中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100407",
+  "id_path": "510/51004/5100407/510040712/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040713",
+  "org_name": "物资部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100407",
+  "id_path": "510/51004/5100407/510040713/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040714",
+  "org_name": "电力工程安装队",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100407",
+  "id_path": "510/51004/5100407/510040714/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040715",
+  "org_name": "修试所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100407",
+  "id_path": "510/51004/5100407/510040715/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040716",
+  "org_name": "计量检定站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100407",
+  "id_path": "510/51004/5100407/510040716/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040717",
+  "org_name": "城区供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100407",
+  "id_path": "510/51004/5100407/510040717/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040718",
+  "org_name": "景阳供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100407",
+  "id_path": "510/51004/5100407/510040718/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040719",
+  "org_name": "双腾供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100407",
+  "id_path": "510/51004/5100407/510040719/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040720",
+  "org_name": "腾达供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100407",
+  "id_path": "510/51004/5100407/510040720/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040721",
+  "org_name": "巡司供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100407",
+  "id_path": "510/51004/5100407/510040721/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040722",
+  "org_name": "武德供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100407",
+  "id_path": "510/51004/5100407/510040722/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040723",
+  "org_name": "镇舟供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100407",
+  "id_path": "510/51004/5100407/510040723/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040724",
+  "org_name": "大雪山供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100407",
+  "id_path": "510/51004/5100407/510040724/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040725",
+  "org_name": "沐爱供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100407",
+  "id_path": "510/51004/5100407/510040725/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040726",
+  "org_name": "110KV变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100407",
+  "id_path": "510/51004/5100407/510040726/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040727",
+  "org_name": "廉溪变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100407",
+  "id_path": "510/51004/5100407/510040727/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040728",
+  "org_name": "小寨变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100407",
+  "id_path": "510/51004/5100407/510040728/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040729",
+  "org_name": "维新变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100407",
+  "id_path": "510/51004/5100407/510040729/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040730",
+  "org_name": "云龙寺变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100407",
+  "id_path": "510/51004/5100407/510040730/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040731",
+  "org_name": "220kV及以上变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100407",
+  "id_path": "510/51004/5100407/510040731/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "5100408",
+  "org_name": "四川能投珙县电力有限公司",
+  "short_name": null,
+  "level": 1,
+  "parent_no": "51004",
+  "id_path": "510/51004/5100408/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040810",
+  "org_name": "综合信息调度中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100408",
+  "id_path": "510/51004/5100408/510040810/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040822",
+  "org_name": "110KV珙县变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510040810",
+  "id_path": "510/51004/5100408/510040810/510040822/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040823",
+  "org_name": "110kv上罗变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510040810",
+  "id_path": "510/51004/5100408/510040810/510040823/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040824",
+  "org_name": "观音岩变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510040810",
+  "id_path": "510/51004/5100408/510040810/510040824/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040825",
+  "org_name": "底洞变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510040810",
+  "id_path": "510/51004/5100408/510040810/510040825/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040826",
+  "org_name": "洛亥变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510040810",
+  "id_path": "510/51004/5100408/510040810/510040826/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040827",
+  "org_name": "余箐变电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510040810",
+  "id_path": "510/51004/5100408/510040810/510040827/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040811",
+  "org_name": "市场营销部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100408",
+  "id_path": "510/51004/5100408/510040811/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040812",
+  "org_name": "巡场供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100408",
+  "id_path": "510/51004/5100408/510040812/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040813",
+  "org_name": "珙泉供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100408",
+  "id_path": "510/51004/5100408/510040813/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040814",
+  "org_name": "洛表供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100408",
+  "id_path": "510/51004/5100408/510040814/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040815",
+  "org_name": "孝儿供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100408",
+  "id_path": "510/51004/5100408/510040815/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040816",
+  "org_name": "底洞供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100408",
+  "id_path": "510/51004/5100408/510040816/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040817",
+  "org_name": "上罗供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100408",
+  "id_path": "510/51004/5100408/510040817/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040818",
+  "org_name": "洛亥供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100408",
+  "id_path": "510/51004/5100408/510040818/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040819",
+  "org_name": "沐滩供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100408",
+  "id_path": "510/51004/5100408/510040819/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040820",
+  "org_name": "石碑供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100408",
+  "id_path": "510/51004/5100408/510040820/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040821",
+  "org_name": "王家供电所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100408",
+  "id_path": "510/51004/5100408/510040821/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040828",
+  "org_name": "两河口电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100408",
+  "id_path": "510/51004/5100408/510040828/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040829",
+  "org_name": "孔花电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100408",
+  "id_path": "510/51004/5100408/510040829/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040830",
+  "org_name": "门坎滩电站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100408",
+  "id_path": "510/51004/5100408/510040830/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "5100409",
+  "org_name": "水富杨柳滩发电有限公司",
+  "short_name": null,
+  "level": 1,
+  "parent_no": "51004",
+  "id_path": "510/51004/5100409/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040901",
+  "org_name": "公司领导",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100409",
+  "id_path": "510/51004/5100409/510040901/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040902",
+  "org_name": "综合管理部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510040901",
+  "id_path": "510/51004/5100409/510040901/510040902/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510040903",
+  "org_name": "生产运行部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510040901",
+  "id_path": "510/51004/5100409/510040901/510040903/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "5100410",
+  "org_name": "四川能投宜宾电力工程建设有限公司",
+  "short_name": null,
+  "level": 1,
+  "parent_no": "51004",
+  "id_path": "510/51004/5100410/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "5100411",
+  "org_name": "四川能投宜宾电力工程建设有限公司本部",
+  "short_name": null,
+  "level": 1,
+  "parent_no": "5100410",
+  "id_path": "510/51004/5100410/5100411/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041101",
+  "org_name": "公司领导",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100411",
+  "id_path": "510/51004/5100410/5100411/510041101/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041102",
+  "org_name": "人力资源部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100411",
+  "id_path": "510/51004/5100410/5100411/510041102/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041103",
+  "org_name": "保留关系组",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510041102",
+  "id_path": "510/51004/5100410/5100411/510041102/510041103/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041104",
+  "org_name": "综合管理部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100411",
+  "id_path": "510/51004/5100410/5100411/510041104/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041105",
+  "org_name": "财务资产部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100411",
+  "id_path": "510/51004/5100410/5100411/510041105/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041106",
+  "org_name": "建设管理部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100411",
+  "id_path": "510/51004/5100410/5100411/510041106/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041107",
+  "org_name": "物资管理部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100411",
+  "id_path": "510/51004/5100410/5100411/510041107/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041108",
+  "org_name": "市场拓展部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100411",
+  "id_path": "510/51004/5100410/5100411/510041108/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041109",
+  "org_name": "咨询设计所",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100411",
+  "id_path": "510/51004/5100410/5100411/510041109/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041110",
+  "org_name": "计量检定中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100411",
+  "id_path": "510/51004/5100410/5100411/510041110/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041111",
+  "org_name": "安装修试中心",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100411",
+  "id_path": "510/51004/5100410/5100411/510041111/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041112",
+  "org_name": "党群纪检部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100411",
+  "id_path": "510/51004/5100410/5100411/510041112/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041113",
+  "org_name": "安全监察部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100411",
+  "id_path": "510/51004/5100410/5100411/510041113/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "5100412",
+  "org_name": "四川能投宜宾电力工程建设有限公司珙县分公司",
+  "short_name": null,
+  "level": 1,
+  "parent_no": "5100410",
+  "id_path": "510/51004/5100410/5100412/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041201",
+  "org_name": "公司领导",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100412",
+  "id_path": "510/51004/5100410/5100412/510041201/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041202",
+  "org_name": "综合管理部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100412",
+  "id_path": "510/51004/5100410/5100412/510041202/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041203",
+  "org_name": "财务资产部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100412",
+  "id_path": "510/51004/5100410/5100412/510041203/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041204",
+  "org_name": "物资管理部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100412",
+  "id_path": "510/51004/5100410/5100412/510041204/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041205",
+  "org_name": "建设管理部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100412",
+  "id_path": "510/51004/5100410/5100412/510041205/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041206",
+  "org_name": "工程部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100412",
+  "id_path": "510/51004/5100410/5100412/510041206/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041207",
+  "org_name": "安装修试队",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510041206",
+  "id_path": "510/51004/5100410/5100412/510041206/510041207/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041208",
+  "org_name": "线路维护队",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510041206",
+  "id_path": "510/51004/5100410/5100412/510041206/510041208/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041209",
+  "org_name": "计量检定站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510041206",
+  "id_path": "510/51004/5100410/5100412/510041206/510041209/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "5100413",
+  "org_name": "四川能投宜宾电力工程建设有限公司屏山分公司",
+  "short_name": null,
+  "level": 1,
+  "parent_no": "5100410",
+  "id_path": "510/51004/5100410/5100413/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041301",
+  "org_name": "公司领导",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100413",
+  "id_path": "510/51004/5100410/5100413/510041301/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041302",
+  "org_name": "综合管理部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100413",
+  "id_path": "510/51004/5100410/5100413/510041302/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041303",
+  "org_name": "财务资产部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100413",
+  "id_path": "510/51004/5100410/5100413/510041303/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041304",
+  "org_name": "物资管理部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100413",
+  "id_path": "510/51004/5100410/5100413/510041304/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041305",
+  "org_name": "建设管理部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100413",
+  "id_path": "510/51004/5100410/5100413/510041305/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041306",
+  "org_name": "工程部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100413",
+  "id_path": "510/51004/5100410/5100413/510041306/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041307",
+  "org_name": "安装修试队",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510041306",
+  "id_path": "510/51004/5100410/5100413/510041306/510041307/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041308",
+  "org_name": "线路维护队",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510041306",
+  "id_path": "510/51004/5100410/5100413/510041306/510041308/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041309",
+  "org_name": "计量检定站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510041306",
+  "id_path": "510/51004/5100410/5100413/510041306/510041309/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "5100414",
+  "org_name": "四川能投宜宾电力工程建设有限公司高县分公司",
+  "short_name": null,
+  "level": 1,
+  "parent_no": "5100410",
+  "id_path": "510/51004/5100410/5100414/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041401",
+  "org_name": "公司领导",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100414",
+  "id_path": "510/51004/5100410/5100414/510041401/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041402",
+  "org_name": "综合管理部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100414",
+  "id_path": "510/51004/5100410/5100414/510041402/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041403",
+  "org_name": "财务资产部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100414",
+  "id_path": "510/51004/5100410/5100414/510041403/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041404",
+  "org_name": "物资管理部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100414",
+  "id_path": "510/51004/5100410/5100414/510041404/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041405",
+  "org_name": "建设管理部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100414",
+  "id_path": "510/51004/5100410/5100414/510041405/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041406",
+  "org_name": "工程部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100414",
+  "id_path": "510/51004/5100410/5100414/510041406/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041407",
+  "org_name": "安装修试队",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510041406",
+  "id_path": "510/51004/5100410/5100414/510041406/510041407/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041408",
+  "org_name": "线路维护队",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510041406",
+  "id_path": "510/51004/5100410/5100414/510041406/510041408/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041409",
+  "org_name": "计量检定站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510041406",
+  "id_path": "510/51004/5100410/5100414/510041406/510041409/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "5100415",
+  "org_name": "四川能投宜宾电力工程建设有限公司筠连分公司",
+  "short_name": null,
+  "level": 1,
+  "parent_no": "5100410",
+  "id_path": "510/51004/5100410/5100415/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041501",
+  "org_name": "公司领导",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100415",
+  "id_path": "510/51004/5100410/5100415/510041501/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041502",
+  "org_name": "综合管理部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100415",
+  "id_path": "510/51004/5100410/5100415/510041502/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041503",
+  "org_name": "物资管理部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100415",
+  "id_path": "510/51004/5100410/5100415/510041503/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041504",
+  "org_name": "建设管理部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100415",
+  "id_path": "510/51004/5100410/5100415/510041504/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041505",
+  "org_name": "工程部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100415",
+  "id_path": "510/51004/5100410/5100415/510041505/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041508",
+  "org_name": "计量检定站",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "510041505",
+  "id_path": "510/51004/5100410/5100415/510041505/510041508/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "5100416",
+  "org_name": "四川能投宜宾市售电有限公司",
+  "short_name": null,
+  "level": 1,
+  "parent_no": "51004",
+  "id_path": "510/51004/5100416/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041601",
+  "org_name": "公司领导",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100416",
+  "id_path": "510/51004/5100416/510041601/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041602",
+  "org_name": "综合管理部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100416",
+  "id_path": "510/51004/5100416/510041602/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041603",
+  "org_name": "市场营销部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100416",
+  "id_path": "510/51004/5100416/510041603/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041604",
+  "org_name": "财务资产部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100416",
+  "id_path": "510/51004/5100416/510041604/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041605",
+  "org_name": "技术服务部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100416",
+  "id_path": "510/51004/5100416/510041605/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041606",
+  "org_name": "党群纪检部",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100416",
+  "id_path": "510/51004/5100416/510041606/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041697",
+  "org_name": "西南水泥厂",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100416",
+  "id_path": "510/51004/5100416/510041697/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041698",
+  "org_name": "四川页岩气勘探开采有限公司",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100416",
+  "id_path": "510/51004/5100416/510041698/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "510041699",
+  "org_name": "长江源工业园区",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "5100416",
+  "id_path": "510/51004/5100416/510041699/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "51005",
+  "org_name": "客服中心",
+  "short_name": null,
+  "level": 0,
+  "parent_no": "510",
+  "id_path": "510/51005/",
+  "name_path": null,
+  "enabled": 1
+ },
+ {
+  "org_no": "cs_kf0001",
+  "org_name": "客服一班",
+  "short_name": null,
+  "level": 3,
+  "parent_no": "51005",
+  "id_path": "510/51005/cs_kf0001/",
+  "name_path": null,
+  "enabled": 1
+ }
+]

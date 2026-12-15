@@ -1,0 +1,478 @@
+{
+  "label": "v1（旧 GENERATE 提示词）",
+  "generatedAt": "2026-11-12 09:59:32",
+  "sourceFile": "eval-questions.jsonl",
+  "overall": {
+    "total": 30,
+    "first_pass": 30,
+    "correct": 30,
+    "executable": 30,
+    "table_hit": 30,
+    "field_hit": 30,
+    "contain_hit": 30,
+    "avg_elapsed_ms": 1552,
+    "avg_tokens": 2072,
+    "total_cost": 0.15509,
+    "prompt_tokens": 57037,
+    "completion_tokens": 5127
+  },
+  "levels": {
+    "EASY": {
+      "total": 12,
+      "first_pass": 12,
+      "correct": 12,
+      "executable": 12,
+      "table_hit": 12,
+      "field_hit": 12,
+      "contain_hit": 12,
+      "avg_elapsed_ms": 1476,
+      "avg_tokens": 1984,
+      "total_cost": 0.057214,
+      "prompt_tokens": 22223,
+      "completion_tokens": 1596
+    },
+    "MEDIUM": {
+      "total": 12,
+      "first_pass": 12,
+      "correct": 12,
+      "executable": 12,
+      "table_hit": 12,
+      "field_hit": 12,
+      "contain_hit": 12,
+      "avg_elapsed_ms": 1529,
+      "avg_tokens": 2099,
+      "total_cost": 0.062744,
+      "prompt_tokens": 23128,
+      "completion_tokens": 2061
+    },
+    "HARD": {
+      "total": 6,
+      "first_pass": 6,
+      "correct": 6,
+      "executable": 6,
+      "table_hit": 6,
+      "field_hit": 6,
+      "contain_hit": 6,
+      "avg_elapsed_ms": 1750,
+      "avg_tokens": 2192,
+      "total_cost": 0.035132,
+      "prompt_tokens": 11686,
+      "completion_tokens": 1470
+    }
+  },
+  "results": [
+    {
+      "id": 1,
+      "difficulty": "EASY",
+      "question": "上个月所有欠费客户的清单",
+      "execStatus": "OK",
+      "repairRounds": 0,
+      "sql": "SELECT k.khbh AS 客户编号, k.khmc AS 客户名称, k.gds AS 供电所, f.ym AS 账期, f.qfje AS 欠费金额 FROM c_khxx k JOIN c_ysdf f ON k.khbh = f.khbh WHERE f.ym = '202610' AND f.qfje > 0 ORDER BY f.qfje DESC",
+      "tables": [
+        "c_khxx",
+        "c_ysdf"
+      ],
+      "firstPass": true,
+      "correct": true
+    },
+    {
+      "id": 2,
+      "difficulty": "EASY",
+      "question": "2026年10月应收电费总额是多少",
+      "execStatus": "OK",
+      "repairRounds": 0,
+      "sql": "SELECT SUM(b.ysje) AS 应收电费总额 FROM c_ysdf b WHERE b.ym = '202610'",
+      "tables": [
+        "c_ysdf"
+      ],
+      "firstPass": true,
+      "correct": true
+    },
+    {
+      "id": 3,
+      "difficulty": "EASY",
+      "question": "城东供电所有多少客户",
+      "execStatus": "OK",
+      "repairRounds": 0,
+      "sql": "SELECT COUNT(*) AS 客户数 FROM c_khxx WHERE gds = 'YC'",
+      "tables": [
+        "c_khxx"
+      ],
+      "firstPass": true,
+      "correct": true
+    },
+    {
+      "id": 4,
+      "difficulty": "EASY",
+      "question": "各供电所的客户数量分别多少",
+      "execStatus": "OK",
+      "repairRounds": 0,
+      "sql": "SELECT gds AS 供电所代码, COUNT(*) AS 客户数量 FROM c_khxx GROUP BY gds ORDER BY 客户数量 DESC",
+      "tables": [
+        "c_khxx"
+      ],
+      "firstPass": true,
+      "correct": true
+    },
+    {
+      "id": 5,
+      "difficulty": "EASY",
+      "question": "列出所有台区的名称",
+      "execStatus": "OK",
+      "repairRounds": 0,
+      "sql": "SELECT tqmc AS 台区名称 FROM c_tq",
+      "tables": [
+        "c_tq"
+      ],
+      "firstPass": true,
+      "correct": true
+    },
+    {
+      "id": 6,
+      "difficulty": "EASY",
+      "question": "客户名称里包含化工的客户有哪些",
+      "execStatus": "OK",
+      "repairRounds": 0,
+      "sql": "SELECT khbh AS 客户编号, khmc AS 客户名称, gds AS 供电所 FROM c_khxx WHERE khmc LIKE '%化工%'",
+      "tables": [
+        "c_khxx"
+      ],
+      "firstPass": true,
+      "correct": true
+    },
+    {
+      "id": 7,
+      "difficulty": "EASY",
+      "question": "2026年10月欠费金额大于1000的客户清单",
+      "execStatus": "OK",
+      "repairRounds": 0,
+      "sql": "SELECT a.khbh AS 客户编号, a.khmc AS 客户名称, a.gds AS 供电所, a.yhlx AS 用户类型, SUM(b.qfje) AS 欠费金额 FROM c_khxx a JOIN c_ysdf b ON a.khbh = b.khbh WHERE b.ym = '202610' AND b.qfje > 0 GROUP BY a.khbh, a.khmc, a.gds, a.yhlx HAVING SUM(b.qfje) > 1000 ORDER BY 欠费金额 DESC",
+      "tables": [
+        "c_khxx",
+        "c_ysdf"
+      ],
+      "firstPass": true,
+      "correct": true
+    },
+    {
+      "id": 8,
+      "difficulty": "EASY",
+      "question": "正常状态的客户有多少个",
+      "execStatus": "OK",
+      "repairRounds": 0,
+      "sql": "SELECT COUNT(*) AS 正常客户数 FROM c_khxx WHERE khzt = '01'",
+      "tables": [
+        "c_khxx"
+      ],
+      "firstPass": true,
+      "correct": true
+    },
+    {
+      "id": 9,
+      "difficulty": "EASY",
+      "question": "电能表一共有多少块",
+      "execStatus": "OK",
+      "repairRounds": 0,
+      "sql": "SELECT COUNT(*) AS 电能表数量 FROM c_dlsb",
+      "tables": [
+        "c_dlsb"
+      ],
+      "firstPass": true,
+      "correct": true
+    },
+    {
+      "id": 10,
+      "difficulty": "EASY",
+      "question": "2026年9月所有台区的售电量合计是多少",
+      "execStatus": "OK",
+      "repairRounds": 0,
+      "sql": "SELECT SUM(sdl) AS 售电量合计 FROM c_tqxs WHERE ym = '202609'",
+      "tables": [
+        "c_tqxs"
+      ],
+      "firstPass": true,
+      "correct": true
+    },
+    {
+      "id": 11,
+      "difficulty": "EASY",
+      "question": "列出所有居民类型的客户",
+      "execStatus": "OK",
+      "repairRounds": 0,
+      "sql": "SELECT khbh AS 客户编号, khmc AS 客户名称, gds AS 供电所代码, khzt AS 客户状态, lxdh AS 联系电话, dz AS 客户地址, lrrq AS 立户日期 FROM c_khxx WHERE yhlx = '01'",
+      "tables": [
+        "c_khxx"
+      ],
+      "firstPass": true,
+      "correct": true
+    },
+    {
+      "id": 12,
+      "difficulty": "EASY",
+      "question": "2026年10月应收电费最高的前10个用户",
+      "execStatus": "OK",
+      "repairRounds": 0,
+      "sql": "SELECT b.yhbh AS 用户编号, b.yhmc AS 用户名称, SUM(a.ysje) AS 应收电费 FROM c_ysdf a JOIN c_yhxx b ON a.yhbh = b.yhbh WHERE a.ym = '202610' GROUP BY b.yhbh, b.yhmc ORDER BY 应收电费 DESC",
+      "tables": [
+        "c_ysdf",
+        "c_yhxx"
+      ],
+      "firstPass": true,
+      "correct": true
+    },
+    {
+      "id": 13,
+      "difficulty": "MEDIUM",
+      "question": "2026年10月各供电所的欠费总额",
+      "execStatus": "OK",
+      "repairRounds": 0,
+      "sql": "SELECT a.gds AS 供电所, SUM(b.qfje) AS 欠费总额 FROM c_khxx a JOIN c_ysdf b ON a.khbh = b.khbh WHERE b.ym = '202610' AND b.qfje > 0 GROUP BY a.gds ORDER BY 欠费总额 DESC",
+      "tables": [
+        "c_khxx",
+        "c_ysdf"
+      ],
+      "firstPass": true,
+      "correct": true
+    },
+    {
+      "id": 14,
+      "difficulty": "MEDIUM",
+      "question": "城东供电所上个月欠费客户的客户名称和欠费金额",
+      "execStatus": "OK",
+      "repairRounds": 0,
+      "sql": "SELECT a.khbh AS 客户编号, a.khmc AS 客户名称, b.ym AS 账期, b.qfje AS 欠费金额 FROM c_khxx a JOIN c_ysdf b ON a.khbh = b.khbh WHERE a.gds = 'YC' AND b.ym = '202610' AND b.qfje > 0 ORDER BY b.qfje DESC",
+      "tables": [
+        "c_khxx",
+        "c_ysdf"
+      ],
+      "firstPass": true,
+      "correct": true
+    },
+    {
+      "id": 15,
+      "difficulty": "MEDIUM",
+      "question": "2026年10月违约金总额是多少",
+      "execStatus": "OK",
+      "repairRounds": 0,
+      "sql": "SELECT SUM(yjje) AS 违约金总额 FROM c_ysdf WHERE ym = '202610'",
+      "tables": [
+        "c_ysdf"
+      ],
+      "firstPass": true,
+      "correct": true
+    },
+    {
+      "id": 16,
+      "difficulty": "MEDIUM",
+      "question": "城南供电所各台区2026年10月的售电量",
+      "execStatus": "OK",
+      "repairRounds": 0,
+      "sql": "SELECT t.tqmc AS 台区名称, t.tqbh AS 台区编号, x.sdl AS 售电量 FROM c_tqxs x JOIN c_tq t ON x.tqbh = t.tqbh WHERE t.gds = 'CN' AND x.ym = '202610' ORDER BY x.sdl DESC",
+      "tables": [
+        "c_tqxs",
+        "c_tq"
+      ],
+      "firstPass": true,
+      "correct": true
+    },
+    {
+      "id": 17,
+      "difficulty": "MEDIUM",
+      "question": "2026年10月各台区的线损率是多少",
+      "execStatus": "OK",
+      "repairRounds": 0,
+      "sql": "SELECT b.tqmc AS 台区名称, b.gds AS 供电所代码, ROUND((a.gdl - a.sdl) / a.gdl * 100, 2) AS 线损率 FROM c_tqxs a JOIN c_tq b ON a.tqbh = b.tqbh WHERE a.ym = '202610' ORDER BY 线损率 DESC",
+      "tables": [
+        "c_tqxs",
+        "c_tq"
+      ],
+      "firstPass": true,
+      "correct": true
+    },
+    {
+      "id": 18,
+      "difficulty": "MEDIUM",
+      "question": "2026年10月每个供电所的实收电费合计",
+      "execStatus": "OK",
+      "repairRounds": 0,
+      "sql": "SELECT a.gds AS 供电所, SUM(b.sjje) AS 实收电费合计 FROM c_khxx a JOIN c_ysdf b ON a.khbh = b.khbh WHERE b.ym = '202610' GROUP BY a.gds ORDER BY 实收电费合计 DESC",
+      "tables": [
+        "c_khxx",
+        "c_ysdf"
+      ],
+      "firstPass": true,
+      "correct": true
+    },
+    {
+      "id": 19,
+      "difficulty": "MEDIUM",
+      "question": "安装了电能表的计量点清单",
+      "execStatus": "OK",
+      "repairRounds": 0,
+      "sql": "SELECT j.jldbh AS 计量点编号, j.yhbh AS 用户编号, j.bdzzh AS 表计装置编号, d.dbbh AS 电能表编号, d.bl AS 倍率, d.zt AS 电能表状态 FROM c_jld j JOIN c_dlsb d ON j.bdzzh = d.bdzzh ORDER BY j.jldbh",
+      "tables": [
+        "c_jld",
+        "c_dlsb"
+      ],
+      "firstPass": true,
+      "correct": true
+    },
+    {
+      "id": 20,
+      "difficulty": "MEDIUM",
+      "question": "2026年10月用电量最大的前10个用户",
+      "execStatus": "OK",
+      "repairRounds": 0,
+      "sql": "SELECT d.yhbh AS 用户编号, y.yhmc AS 用户名称, d.ydl AS 用电量 FROM c_ydl d LEFT JOIN c_yhxx y ON d.yhbh = y.yhbh WHERE d.ym = '202610' ORDER BY d.ydl DESC",
+      "tables": [
+        "c_ydl",
+        "c_yhxx"
+      ],
+      "firstPass": true,
+      "correct": true
+    },
+    {
+      "id": 21,
+      "difficulty": "MEDIUM",
+      "question": "各用户类型的客户数量分布",
+      "execStatus": "OK",
+      "repairRounds": 0,
+      "sql": "SELECT yhlx AS 用户类型, COUNT(*) AS 客户数量 FROM c_khxx GROUP BY yhlx ORDER BY 客户数量 DESC",
+      "tables": [
+        "c_khxx"
+      ],
+      "firstPass": true,
+      "correct": true
+    },
+    {
+      "id": 22,
+      "difficulty": "MEDIUM",
+      "question": "2026年10月有欠费的用户数量按供电所统计",
+      "execStatus": "OK",
+      "repairRounds": 0,
+      "sql": "SELECT k.gds AS 供电所, COUNT(DISTINCT k.khbh) AS 欠费用户数 FROM c_khxx k JOIN c_ysdf f ON k.khbh = f.khbh WHERE f.ym = '202610' AND f.qfje > 0 GROUP BY k.gds ORDER BY 欠费用户数 DESC",
+      "tables": [
+        "c_khxx",
+        "c_ysdf"
+      ],
+      "firstPass": true,
+      "correct": true
+    },
+    {
+      "id": 23,
+      "difficulty": "MEDIUM",
+      "question": "台区容量大于400的台区清单",
+      "execStatus": "OK",
+      "repairRounds": 0,
+      "sql": "SELECT tqbh AS 台区编号, tqmc AS 台区名称, gds AS 供电所代码, tqrl AS 台区容量, tqzt AS 台区状态 FROM c_tq WHERE tqrl > 400 ORDER BY tqrl DESC",
+      "tables": [
+        "c_tq"
+      ],
+      "firstPass": true,
+      "correct": true
+    },
+    {
+      "id": 24,
+      "difficulty": "MEDIUM",
+      "question": "2026年10月大工业用户的用电量明细",
+      "execStatus": "OK",
+      "repairRounds": 0,
+      "sql": "SELECT k.khbh AS 客户编号, k.khmc AS 客户名称, y.yhbh AS 用户编号, y.yhmc AS 用户名称, d.ym AS 账期, d.ydl AS 用电量, d.dj AS 电价 FROM c_khxx k JOIN c_yhxx y ON k.khbh = y.khbh JOIN c_ydl d ON y.yhbh = d.yhbh WHERE k.yhlx = '03' AND d.ym = '202610'",
+      "tables": [
+        "c_khxx",
+        "c_yhxx",
+        "c_ydl"
+      ],
+      "firstPass": true,
+      "correct": true
+    },
+    {
+      "id": 25,
+      "difficulty": "HARD",
+      "question": "2026年10月各供电所的电费回收率是多少",
+      "execStatus": "OK",
+      "repairRounds": 0,
+      "sql": "SELECT a.gds AS 供电所, SUM(b.ysje) AS 应收电费, SUM(b.sjje) AS 实收电费, ROUND(SUM(b.sjje) / SUM(b.ysje) * 100, 2) AS 回收率 FROM c_khxx a JOIN c_ysdf b ON a.khbh = b.khbh WHERE b.ym = '202610' GROUP BY a.gds ORDER BY 回收率 DESC",
+      "tables": [
+        "c_khxx",
+        "c_ysdf"
+      ],
+      "firstPass": true,
+      "correct": true
+    },
+    {
+      "id": 26,
+      "difficulty": "HARD",
+      "question": "2026年10月线损率最高的5个台区名称和所属供电所",
+      "execStatus": "OK",
+      "repairRounds": 0,
+      "sql": "SELECT t.tqmc AS 台区名称, t.gds AS 供电所代码, ROUND((x.gdl - x.sdl) / x.gdl * 100, 2) AS 线损率 FROM c_tqxs x JOIN c_tq t ON x.tqbh = t.tqbh WHERE x.ym = '202610' AND x.gdl > 0 ORDER BY 线损率 DESC",
+      "tables": [
+        "c_tqxs",
+        "c_tq"
+      ],
+      "firstPass": true,
+      "correct": true
+    },
+    {
+      "id": 27,
+      "difficulty": "HARD",
+      "question": "2026年8月到10月大工业用户每个月的用电量趋势",
+      "execStatus": "OK",
+      "repairRounds": 0,
+      "sql": "SELECT d.ym AS 账期, SUM(d.ydl) AS 用电量合计 FROM c_khxx k JOIN c_yhxx y ON k.khbh = y.khbh JOIN c_ydl d ON y.yhbh = d.yhbh WHERE k.yhlx = '03' AND d.ym IN ('202608','202609','202610') GROUP BY d.ym ORDER BY d.ym",
+      "tables": [
+        "c_khxx",
+        "c_yhxx",
+        "c_ydl"
+      ],
+      "firstPass": true,
+      "correct": true
+    },
+    {
+      "id": 28,
+      "difficulty": "HARD",
+      "question": "2026年10月既欠费又用电量超过10000的用户清单，要显示所属台区名称",
+      "execStatus": "OK",
+      "repairRounds": 0,
+      "sql": "SELECT k.khbh AS 客户编号, k.khmc AS 客户名称, y.yhbh AS 用户编号, y.yhmc AS 用户名称, t.tqmc AS 台区名称, d.ydl AS 用电量, f.qfje AS 欠费金额 FROM c_khxx k JOIN c_yhxx y ON k.khbh = y.khbh JOIN c_ydl d ON y.yhbh = d.yhbh JOIN c_ysdf f ON y.yhbh = f.yhbh AND f.ym = '202610' LEFT JOIN c_tq t ON y.tqbh = t.tqbh WHERE d.ym = '202610' AND d.ydl > 10000 AND f.qfje > 0 ORDER BY f.qfje DESC",
+      "tables": [
+        "c_khxx",
+        "c_yhxx",
+        "c_ydl",
+        "c_ysdf",
+        "c_tq"
+      ],
+      "firstPass": true,
+      "correct": true
+    },
+    {
+      "id": 29,
+      "difficulty": "HARD",
+      "question": "各供电所居民用户数量和有欠费的居民用户数量对比",
+      "execStatus": "OK",
+      "repairRounds": 0,
+      "sql": "SELECT a.gds AS 供电所, COUNT(DISTINCT a.khbh) AS 居民用户数, COUNT(DISTINCT CASE WHEN b.qfje > 0 THEN a.khbh END) AS 欠费居民用户数 FROM c_khxx a LEFT JOIN c_ysdf b ON a.khbh = b.khbh AND b.ym = '202610' WHERE a.yhlx = '01' GROUP BY a.gds ORDER BY 居民用户数 DESC",
+      "tables": [
+        "c_khxx",
+        "c_ysdf"
+      ],
+      "firstPass": true,
+      "correct": true
+    },
+    {
+      "id": 30,
+      "difficulty": "HARD",
+      "question": "2026年8月到10月按供电所汇总应收电费、实收电费和欠费金额",
+      "execStatus": "OK",
+      "repairRounds": 0,
+      "sql": "SELECT a.gds AS 供电所, SUM(b.ysje) AS 应收电费, SUM(b.sjje) AS 实收电费, SUM(b.qfje) AS 欠费金额 FROM c_khxx a JOIN c_ysdf b ON a.khbh = b.khbh WHERE b.ym BETWEEN '202608' AND '202610' GROUP BY a.gds ORDER BY 应收电费 DESC",
+      "tables": [
+        "c_khxx",
+        "c_ysdf"
+      ],
+      "firstPass": true,
+      "correct": true
+    }
+  ]
+}

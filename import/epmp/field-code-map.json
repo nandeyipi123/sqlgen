@@ -1,0 +1,2838 @@
+{
+  "meta": {
+    "generatedAt": "2026-11-13 09:21:37",
+    "dsId": 2,
+    "source": "import/epmp/sql-candidates.json（真实 SQL 的 m_p_code join）",
+    "rule": "同一 SQL scope 内：m_p_code 别名 → code_type='X' → 别名的 value = 表.字段 → 反查表名",
+    "evidenceCount": "同一 (表,字段,code_type) 在全部 SQL 语句中出现的次数（每处 join 条件计 1 次）"
+  },
+  "summary": {
+    "enumFieldCount": 166,
+    "baselineCamelMapped": 62,
+    "sqlMappedTotal": 141,
+    "sqlMappedHigh": 50,
+    "sqlMappedMedium": 91,
+    "sqlMappedInferred": 67,
+    "sqlMappedHighEnumFields": 47,
+    "sqlMappedMediumEnumFields": 20,
+    "explicitCoveredEnumFields": 134,
+    "explicitCoveredRate": 0.8072,
+    "fallbackCoveredEnumFields": 14,
+    "effectiveCoveredEnumFields": 148,
+    "hardUnmappedEnumFields": 18,
+    "enableEnumCount": 7,
+    "conflictCount": 0,
+    "excludedCodeTypes": [
+      "tranModelNo"
+    ],
+    "evidenceOccurrences": 206
+  },
+  "mappings": [
+    {
+      "tableName": "m_a_fs_pay_info",
+      "columnName": "settle_flag",
+      "codeType": "settleFlag",
+      "evidenceCount": 1,
+      "columnEvidenceTotal": 1,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_a_inv",
+      "columnName": "note_use_state",
+      "codeType": "noteUseState",
+      "evidenceCount": 2,
+      "columnEvidenceTotal": 2,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "HIGH",
+      "method": "JOIN",
+      "isEnumNow": false
+    },
+    {
+      "tableName": "m_a_inv_ver",
+      "columnName": "note_type_code",
+      "codeType": "noteTypeCode",
+      "evidenceCount": 2,
+      "columnEvidenceTotal": 6,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "HIGH",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_a_note_info",
+      "columnName": "note_type_code",
+      "codeType": "noteTypeCode",
+      "evidenceCount": 1,
+      "columnEvidenceTotal": 6,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_a_pay_flow",
+      "columnName": "pay_mode",
+      "codeType": "payMode",
+      "evidenceCount": 1,
+      "columnEvidenceTotal": 1,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_a_pay_flow",
+      "columnName": "settle_mode",
+      "codeType": "settleMode",
+      "evidenceCount": 1,
+      "columnEvidenceTotal": 1,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_a_pay_flow",
+      "columnName": "type_code",
+      "codeType": "chargeType",
+      "evidenceCount": 1,
+      "columnEvidenceTotal": 13,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_c_cert",
+      "columnName": "cert_type_code",
+      "codeType": "certType",
+      "evidenceCount": 2,
+      "columnEvidenceTotal": 2,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "HIGH",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_c_cons",
+      "columnName": "cons_sort_code",
+      "codeType": "custSortCode",
+      "evidenceCount": 5,
+      "columnEvidenceTotal": 7,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "HIGH",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_c_cons",
+      "columnName": "ctl_mode",
+      "codeType": "ctlMode",
+      "evidenceCount": 5,
+      "columnEvidenceTotal": 6,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "HIGH",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_c_cons",
+      "columnName": "elec_type_code",
+      "codeType": "elecTypeCode",
+      "evidenceCount": 13,
+      "columnEvidenceTotal": 22,
+      "sourceFiles": [
+        "常用sql.sql",
+        "开江导出近期用户用电金额.sql",
+        "达州欠费报表.sql"
+      ],
+      "confidence": "HIGH",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_c_cons",
+      "columnName": "note_type_code",
+      "codeType": "noteTypeCode",
+      "evidenceCount": 3,
+      "columnEvidenceTotal": 6,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "HIGH",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_c_cons",
+      "columnName": "rural_cons_code",
+      "codeType": "ruralConsCode",
+      "evidenceCount": 1,
+      "columnEvidenceTotal": 2,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_c_cons",
+      "columnName": "status_code",
+      "codeType": "statusCode",
+      "evidenceCount": 11,
+      "columnEvidenceTotal": 18,
+      "sourceFiles": [
+        "常用sql.sql",
+        "开江导出近期用户用电金额.sql",
+        "达州欠费报表.sql"
+      ],
+      "confidence": "HIGH",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_c_cons",
+      "columnName": "trade_code",
+      "codeType": "tradeCode",
+      "evidenceCount": 5,
+      "columnEvidenceTotal": 11,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "HIGH",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_c_cons",
+      "columnName": "volt_code",
+      "codeType": "psVoltCode",
+      "evidenceCount": 7,
+      "columnEvidenceTotal": 12,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "HIGH",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_c_cons_prc",
+      "columnName": "elec_type_code",
+      "codeType": "elecTypeCode",
+      "evidenceCount": 4,
+      "columnEvidenceTotal": 22,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "HIGH",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_c_cons_prc",
+      "columnName": "fe_flag",
+      "codeType": "ynJudgeFlag",
+      "evidenceCount": 3,
+      "columnEvidenceTotal": 3,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "HIGH",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_c_cons_prc",
+      "columnName": "pf_std_code",
+      "codeType": "pfStdCode",
+      "evidenceCount": 3,
+      "columnEvidenceTotal": 3,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "HIGH",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_c_cons_prc",
+      "columnName": "trade_code",
+      "codeType": "tradeCode",
+      "evidenceCount": 4,
+      "columnEvidenceTotal": 11,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "HIGH",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_c_cons_prc",
+      "columnName": "ts_flag",
+      "codeType": "ynJudgeFlag",
+      "evidenceCount": 4,
+      "columnEvidenceTotal": 4,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "HIGH",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_c_cons_prc_tactic",
+      "columnName": "ba_calc_mode",
+      "codeType": "baCalcMode",
+      "evidenceCount": 4,
+      "columnEvidenceTotal": 4,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "HIGH",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_c_cons_prc_tactic",
+      "columnName": "pf_eval_mode",
+      "codeType": "pfEvalMode",
+      "evidenceCount": 4,
+      "columnEvidenceTotal": 4,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "HIGH",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_c_cons_prc_tactic",
+      "columnName": "type_code",
+      "codeType": "prcTacticType",
+      "evidenceCount": 5,
+      "columnEvidenceTotal": 13,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "HIGH",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_c_fc_gc",
+      "columnName": "abso_mode",
+      "codeType": "absoMode",
+      "evidenceCount": 3,
+      "columnEvidenceTotal": 4,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "HIGH",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_c_fc_gc",
+      "columnName": "elec_gener_type",
+      "codeType": "gcTypeCode",
+      "evidenceCount": 2,
+      "columnEvidenceTotal": 2,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "HIGH",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_c_fc_gc",
+      "columnName": "gc_sort_code",
+      "codeType": "gcSortCodeType",
+      "evidenceCount": 2,
+      "columnEvidenceTotal": 2,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "HIGH",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_c_fc_gc",
+      "columnName": "gc_type",
+      "codeType": "gcType",
+      "evidenceCount": 2,
+      "columnEvidenceTotal": 2,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "HIGH",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_c_fc_gc",
+      "columnName": "owner_classify",
+      "codeType": "ownerClassify",
+      "evidenceCount": 2,
+      "columnEvidenceTotal": 2,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "HIGH",
+      "method": "JOIN",
+      "isEnumNow": false
+    },
+    {
+      "tableName": "m_c_fc_gc",
+      "columnName": "status_code",
+      "codeType": "gcStatusCode",
+      "evidenceCount": 3,
+      "columnEvidenceTotal": 18,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "HIGH",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_c_fc_gc",
+      "columnName": "trade_code",
+      "codeType": "tradeCode",
+      "evidenceCount": 2,
+      "columnEvidenceTotal": 11,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "HIGH",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_c_fc_gc",
+      "columnName": "volt_code",
+      "codeType": "psVoltCode",
+      "evidenceCount": 2,
+      "columnEvidenceTotal": 12,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "HIGH",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_c_fc_mechanism",
+      "columnName": "end_time_type",
+      "codeType": "endTimeType",
+      "evidenceCount": 1,
+      "columnEvidenceTotal": 1,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_c_fc_mechanism",
+      "columnName": "pro_sort",
+      "codeType": "proSort",
+      "evidenceCount": 1,
+      "columnEvidenceTotal": 1,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "JOIN",
+      "isEnumNow": false
+    },
+    {
+      "tableName": "m_c_fc_mechanism",
+      "columnName": "start_time_type",
+      "codeType": "startTimeType",
+      "evidenceCount": 1,
+      "columnEvidenceTotal": 1,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_c_meter",
+      "columnName": "ref_meter_flag",
+      "codeType": "ynJudgeFlag",
+      "evidenceCount": 4,
+      "columnEvidenceTotal": 4,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "HIGH",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_c_meter",
+      "columnName": "wiring_mode",
+      "codeType": "wiringMode",
+      "evidenceCount": 1,
+      "columnEvidenceTotal": 1,
+      "sourceFiles": [
+        "导出曲线数据-10kv专变用户.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_c_meter_read",
+      "columnName": "read_type_code",
+      "codeType": "readTypeCode",
+      "evidenceCount": 2,
+      "columnEvidenceTotal": 5,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "HIGH",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_c_mp",
+      "columnName": "calc_mode",
+      "codeType": "calcMode",
+      "evidenceCount": 6,
+      "columnEvidenceTotal": 6,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "HIGH",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_c_mp",
+      "columnName": "ll_bill_flag",
+      "codeType": "ynJudgeFlag",
+      "evidenceCount": 3,
+      "columnEvidenceTotal": 3,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "HIGH",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_c_mp",
+      "columnName": "ll_calc_mode",
+      "codeType": "llCalcMode",
+      "evidenceCount": 3,
+      "columnEvidenceTotal": 3,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "HIGH",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_c_mp",
+      "columnName": "ll_share_flag",
+      "codeType": "ynJudgeFlag",
+      "evidenceCount": 3,
+      "columnEvidenceTotal": 3,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "HIGH",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_c_mp",
+      "columnName": "meas_mode",
+      "codeType": "measMode",
+      "evidenceCount": 4,
+      "columnEvidenceTotal": 4,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "HIGH",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_c_mp",
+      "columnName": "mp_attr_code",
+      "codeType": "mpAttrCode",
+      "evidenceCount": 3,
+      "columnEvidenceTotal": 3,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "HIGH",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_c_mp",
+      "columnName": "status_code",
+      "codeType": "mpStatus",
+      "evidenceCount": 4,
+      "columnEvidenceTotal": 18,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "HIGH",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_c_mp",
+      "columnName": "tl_bill_flag",
+      "codeType": "ynJudgeFlag",
+      "evidenceCount": 3,
+      "columnEvidenceTotal": 3,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "HIGH",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_c_mp",
+      "columnName": "tl_share_flag",
+      "codeType": "ynJudgeFlag",
+      "evidenceCount": 3,
+      "columnEvidenceTotal": 3,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "HIGH",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_c_mp",
+      "columnName": "type_code",
+      "codeType": "mpSortCode",
+      "evidenceCount": 5,
+      "columnEvidenceTotal": 13,
+      "sourceFiles": [
+        "导出曲线数据-10kv专变用户.sql",
+        "导出曲线数据-按用户.sql",
+        "常用sql.sql"
+      ],
+      "confidence": "HIGH",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_c_mp",
+      "columnName": "usage_type_code",
+      "codeType": "usageTypeCode",
+      "evidenceCount": 3,
+      "columnEvidenceTotal": 3,
+      "sourceFiles": [
+        "导出曲线数据-10kv专变用户.sql",
+        "导出曲线数据-按关口.sql",
+        "导出曲线数据-按用户.sql"
+      ],
+      "confidence": "HIGH",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_d_meter",
+      "columnName": "cpu_type",
+      "codeType": "cpuType",
+      "evidenceCount": 1,
+      "columnEvidenceTotal": 1,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_d_meter",
+      "columnName": "cur_status_code",
+      "codeType": "meterStatus",
+      "evidenceCount": 1,
+      "columnEvidenceTotal": 1,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_d_meter",
+      "columnName": "model_code",
+      "codeType": "meterModelNo",
+      "evidenceCount": 1,
+      "columnEvidenceTotal": 1,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "JOIN",
+      "isEnumNow": false
+    },
+    {
+      "tableName": "m_d_meter",
+      "columnName": "type_code",
+      "codeType": "meterTypeCode",
+      "evidenceCount": 2,
+      "columnEvidenceTotal": 13,
+      "sourceFiles": [
+        "导出曲线数据-10kv专变用户.sql",
+        "导出曲线数据-按用户.sql"
+      ],
+      "confidence": "HIGH",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_e_cons_prc_amt_arc",
+      "columnName": "elec_type_code",
+      "codeType": "elecTypeCode",
+      "evidenceCount": 4,
+      "columnEvidenceTotal": 22,
+      "sourceFiles": [
+        "常用sql.sql",
+        "达州用电类别.sql"
+      ],
+      "confidence": "HIGH",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_e_cons_snap_arc",
+      "columnName": "cons_sort_code",
+      "codeType": "custSortCode",
+      "evidenceCount": 2,
+      "columnEvidenceTotal": 7,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "HIGH",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_e_cons_snap_arc",
+      "columnName": "ctl_mode",
+      "codeType": "ctlMode",
+      "evidenceCount": 1,
+      "columnEvidenceTotal": 6,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_e_cons_snap_arc",
+      "columnName": "rural_cons_code",
+      "codeType": "ruralConsCode",
+      "evidenceCount": 1,
+      "columnEvidenceTotal": 2,
+      "sourceFiles": [
+        "达州用电类别.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_e_cons_snap_arc",
+      "columnName": "trade_type_code",
+      "codeType": "tradeCode",
+      "evidenceCount": 4,
+      "columnEvidenceTotal": 4,
+      "sourceFiles": [
+        "常用sql.sql",
+        "达州用电类别.sql",
+        "达州行业类别.sql"
+      ],
+      "confidence": "HIGH",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_e_cons_snap_arc",
+      "columnName": "volt_code",
+      "codeType": "psVoltCode",
+      "evidenceCount": 1,
+      "columnEvidenceTotal": 12,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_e_gc_snap_arc",
+      "columnName": "abso_mode",
+      "codeType": "absoMode",
+      "evidenceCount": 1,
+      "columnEvidenceTotal": 4,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_e_kwh_amt_arc",
+      "columnName": "prc_ts_code",
+      "codeType": "prcTsCode",
+      "evidenceCount": 3,
+      "columnEvidenceTotal": 3,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "HIGH",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_g_chkunit",
+      "columnName": "chkunit_type_code",
+      "codeType": "chkunitSort",
+      "evidenceCount": 1,
+      "columnEvidenceTotal": 1,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_g_line",
+      "columnName": "volt_code",
+      "codeType": "psVoltCode",
+      "evidenceCount": 1,
+      "columnEvidenceTotal": 12,
+      "sourceFiles": [
+        "导出曲线数据-按关口.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_g_tg",
+      "columnName": "pub_priv_flag",
+      "codeType": "pubPrivFlag",
+      "evidenceCount": 4,
+      "columnEvidenceTotal": 4,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "HIGH",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_g_tran",
+      "columnName": "run_status_code",
+      "codeType": "runStatusCode",
+      "evidenceCount": 1,
+      "columnEvidenceTotal": 1,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_g_tran",
+      "columnName": "ts_alg_flag",
+      "codeType": "tlAlgCode",
+      "evidenceCount": 3,
+      "columnEvidenceTotal": 3,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "HIGH",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_r_data_arc",
+      "columnName": "actual_mode",
+      "codeType": "mrModeCode",
+      "evidenceCount": 2,
+      "columnEvidenceTotal": 2,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "HIGH",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_r_data_arc",
+      "columnName": "mr_status_code",
+      "codeType": "mrStatusCode",
+      "evidenceCount": 2,
+      "columnEvidenceTotal": 2,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "HIGH",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_r_data_arc",
+      "columnName": "read_type_code",
+      "codeType": "readTypeCode",
+      "evidenceCount": 3,
+      "columnEvidenceTotal": 5,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "HIGH",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_r_sect",
+      "columnName": "attr",
+      "codeType": "mrSectAttr",
+      "evidenceCount": 2,
+      "columnEvidenceTotal": 2,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "HIGH",
+      "method": "JOIN",
+      "isEnumNow": false
+    },
+    {
+      "tableName": "m_rt_time_sharing_statistics",
+      "columnName": "elec_price_model",
+      "codeType": "elePriceModel",
+      "evidenceCount": 1,
+      "columnEvidenceTotal": 1,
+      "sourceFiles": [
+        "分时损益导出-按用户.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "JOIN",
+      "isEnumNow": false
+    },
+    {
+      "tableName": "m_rt_time_sharing_statistics",
+      "columnName": "elec_type_code",
+      "codeType": "elecTypeCode",
+      "evidenceCount": 1,
+      "columnEvidenceTotal": 22,
+      "sourceFiles": [
+        "分时损益导出-按用户.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_rt_time_sharing_statistics",
+      "columnName": "volt_code",
+      "codeType": "prcVoltCode",
+      "evidenceCount": 1,
+      "columnEvidenceTotal": 12,
+      "sourceFiles": [
+        "分时损益导出-按用户.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "JOIN",
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_s_app_arc",
+      "columnName": "app_type_code",
+      "codeType": "meterIrProcess",
+      "evidenceCount": 1,
+      "columnEvidenceTotal": 1,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "JOIN",
+      "isEnumNow": false
+    },
+    {
+      "tableName": "m_a_inv",
+      "columnName": "note_type_code",
+      "codeType": "noteTypeCode",
+      "evidenceCount": 6,
+      "columnEvidenceTotal": 6,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_c_cons",
+          "columnName": "note_type_code",
+          "codeType": "noteTypeCode"
+        },
+        {
+          "tableName": "m_a_inv_ver",
+          "columnName": "note_type_code",
+          "codeType": "noteTypeCode"
+        },
+        {
+          "tableName": "m_a_note_info",
+          "columnName": "note_type_code",
+          "codeType": "noteTypeCode"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_a_pay_flow",
+      "columnName": "ctl_mode",
+      "codeType": "ctlMode",
+      "evidenceCount": 6,
+      "columnEvidenceTotal": 6,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_c_cons",
+          "columnName": "ctl_mode",
+          "codeType": "ctlMode"
+        },
+        {
+          "tableName": "m_e_cons_snap_arc",
+          "columnName": "ctl_mode",
+          "codeType": "ctlMode"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_a_pc_tran",
+      "columnName": "settle_mode",
+      "codeType": "settleMode",
+      "evidenceCount": 1,
+      "columnEvidenceTotal": 1,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_a_pay_flow",
+          "columnName": "settle_mode",
+          "codeType": "settleMode"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_a_rcvbl_flow",
+      "columnName": "cons_sort_code",
+      "codeType": "custSortCode",
+      "evidenceCount": 7,
+      "columnEvidenceTotal": 7,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_c_cons",
+          "columnName": "cons_sort_code",
+          "codeType": "custSortCode"
+        },
+        {
+          "tableName": "m_e_cons_snap_arc",
+          "columnName": "cons_sort_code",
+          "codeType": "custSortCode"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_a_rcvbl_flow",
+      "columnName": "ctl_mode",
+      "codeType": "ctlMode",
+      "evidenceCount": 6,
+      "columnEvidenceTotal": 6,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_c_cons",
+          "columnName": "ctl_mode",
+          "codeType": "ctlMode"
+        },
+        {
+          "tableName": "m_e_cons_snap_arc",
+          "columnName": "ctl_mode",
+          "codeType": "ctlMode"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_a_rcvbl_flow",
+      "columnName": "elec_type_code",
+      "codeType": "elecTypeCode",
+      "evidenceCount": 22,
+      "columnEvidenceTotal": 22,
+      "sourceFiles": [
+        "分时损益导出-按用户.sql",
+        "常用sql.sql",
+        "开江导出近期用户用电金额.sql",
+        "达州欠费报表.sql",
+        "达州用电类别.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_rt_time_sharing_statistics",
+          "columnName": "elec_type_code",
+          "codeType": "elecTypeCode"
+        },
+        {
+          "tableName": "m_c_cons",
+          "columnName": "elec_type_code",
+          "codeType": "elecTypeCode"
+        },
+        {
+          "tableName": "m_c_cons_prc",
+          "columnName": "elec_type_code",
+          "codeType": "elecTypeCode"
+        },
+        {
+          "tableName": "m_e_cons_prc_amt_arc",
+          "columnName": "elec_type_code",
+          "codeType": "elecTypeCode"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_a_rcvbl_flow",
+      "columnName": "pay_mode",
+      "codeType": "payMode",
+      "evidenceCount": 1,
+      "columnEvidenceTotal": 1,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_a_pay_flow",
+          "columnName": "pay_mode",
+          "codeType": "payMode"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_a_rcvbl_flow",
+      "columnName": "settle_flag",
+      "codeType": "settleFlag",
+      "evidenceCount": 1,
+      "columnEvidenceTotal": 1,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_a_fs_pay_info",
+          "columnName": "settle_flag",
+          "codeType": "settleFlag"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_a_rcvbl_flow_arc",
+      "columnName": "cons_sort_code",
+      "codeType": "custSortCode",
+      "evidenceCount": 7,
+      "columnEvidenceTotal": 7,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_c_cons",
+          "columnName": "cons_sort_code",
+          "codeType": "custSortCode"
+        },
+        {
+          "tableName": "m_e_cons_snap_arc",
+          "columnName": "cons_sort_code",
+          "codeType": "custSortCode"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_a_rcvbl_flow_arc",
+      "columnName": "ctl_mode",
+      "codeType": "ctlMode",
+      "evidenceCount": 6,
+      "columnEvidenceTotal": 6,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_c_cons",
+          "columnName": "ctl_mode",
+          "codeType": "ctlMode"
+        },
+        {
+          "tableName": "m_e_cons_snap_arc",
+          "columnName": "ctl_mode",
+          "codeType": "ctlMode"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_a_rcvbl_flow_arc",
+      "columnName": "elec_type_code",
+      "codeType": "elecTypeCode",
+      "evidenceCount": 22,
+      "columnEvidenceTotal": 22,
+      "sourceFiles": [
+        "分时损益导出-按用户.sql",
+        "常用sql.sql",
+        "开江导出近期用户用电金额.sql",
+        "达州欠费报表.sql",
+        "达州用电类别.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_rt_time_sharing_statistics",
+          "columnName": "elec_type_code",
+          "codeType": "elecTypeCode"
+        },
+        {
+          "tableName": "m_c_cons",
+          "columnName": "elec_type_code",
+          "codeType": "elecTypeCode"
+        },
+        {
+          "tableName": "m_c_cons_prc",
+          "columnName": "elec_type_code",
+          "codeType": "elecTypeCode"
+        },
+        {
+          "tableName": "m_e_cons_prc_amt_arc",
+          "columnName": "elec_type_code",
+          "codeType": "elecTypeCode"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_a_rcvbl_flow_arc",
+      "columnName": "pay_mode",
+      "codeType": "payMode",
+      "evidenceCount": 1,
+      "columnEvidenceTotal": 1,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_a_pay_flow",
+          "columnName": "pay_mode",
+          "codeType": "payMode"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_a_rcvbl_flow_arc",
+      "columnName": "settle_flag",
+      "codeType": "settleFlag",
+      "evidenceCount": 1,
+      "columnEvidenceTotal": 1,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_a_fs_pay_info",
+          "columnName": "settle_flag",
+          "codeType": "settleFlag"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_a_rcved_flow",
+      "columnName": "settle_flag",
+      "codeType": "settleFlag",
+      "evidenceCount": 1,
+      "columnEvidenceTotal": 1,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_a_fs_pay_info",
+          "columnName": "settle_flag",
+          "codeType": "settleFlag"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_c_cons",
+      "columnName": "settle_flag",
+      "codeType": "settleFlag",
+      "evidenceCount": 1,
+      "columnEvidenceTotal": 1,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_a_fs_pay_info",
+          "columnName": "settle_flag",
+          "codeType": "settleFlag"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_c_cons",
+      "columnName": "settle_mode",
+      "codeType": "settleMode",
+      "evidenceCount": 1,
+      "columnEvidenceTotal": 1,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_a_pay_flow",
+          "columnName": "settle_mode",
+          "codeType": "settleMode"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_c_fc_gc",
+      "columnName": "elec_type_code",
+      "codeType": "elecTypeCode",
+      "evidenceCount": 22,
+      "columnEvidenceTotal": 22,
+      "sourceFiles": [
+        "分时损益导出-按用户.sql",
+        "常用sql.sql",
+        "开江导出近期用户用电金额.sql",
+        "达州欠费报表.sql",
+        "达州用电类别.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_rt_time_sharing_statistics",
+          "columnName": "elec_type_code",
+          "codeType": "elecTypeCode"
+        },
+        {
+          "tableName": "m_c_cons",
+          "columnName": "elec_type_code",
+          "codeType": "elecTypeCode"
+        },
+        {
+          "tableName": "m_c_cons_prc",
+          "columnName": "elec_type_code",
+          "codeType": "elecTypeCode"
+        },
+        {
+          "tableName": "m_e_cons_prc_amt_arc",
+          "columnName": "elec_type_code",
+          "codeType": "elecTypeCode"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_c_fc_gc",
+      "columnName": "settle_flag",
+      "codeType": "settleFlag",
+      "evidenceCount": 1,
+      "columnEvidenceTotal": 1,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_a_fs_pay_info",
+          "columnName": "settle_flag",
+          "codeType": "settleFlag"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_c_mp",
+      "columnName": "wiring_mode",
+      "codeType": "wiringMode",
+      "evidenceCount": 1,
+      "columnEvidenceTotal": 1,
+      "sourceFiles": [
+        "导出曲线数据-10kv专变用户.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_c_meter",
+          "columnName": "wiring_mode",
+          "codeType": "wiringMode"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_c_mp_info",
+      "columnName": "ts_flag",
+      "codeType": "ynJudgeFlag",
+      "evidenceCount": 4,
+      "columnEvidenceTotal": 4,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_c_cons_prc",
+          "columnName": "ts_flag",
+          "codeType": "ynJudgeFlag"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_d_lc_equip",
+      "columnName": "cur_status_code",
+      "codeType": "meterStatus",
+      "evidenceCount": 1,
+      "columnEvidenceTotal": 1,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_d_meter",
+          "columnName": "cur_status_code",
+          "codeType": "meterStatus"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_d_lc_equip",
+      "columnName": "wiring_mode",
+      "codeType": "wiringMode",
+      "evidenceCount": 1,
+      "columnEvidenceTotal": 1,
+      "sourceFiles": [
+        "导出曲线数据-10kv专变用户.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_c_meter",
+          "columnName": "wiring_mode",
+          "codeType": "wiringMode"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_d_meter",
+      "columnName": "wiring_mode",
+      "codeType": "wiringMode",
+      "evidenceCount": 1,
+      "columnEvidenceTotal": 1,
+      "sourceFiles": [
+        "导出曲线数据-10kv专变用户.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_c_meter",
+          "columnName": "wiring_mode",
+          "codeType": "wiringMode"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_e_base_amt_arc",
+      "columnName": "prc_ts_code",
+      "codeType": "prcTsCode",
+      "evidenceCount": 3,
+      "columnEvidenceTotal": 3,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_e_kwh_amt_arc",
+          "columnName": "prc_ts_code",
+          "codeType": "prcTsCode"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_e_cat_prc",
+      "columnName": "elec_type_code",
+      "codeType": "elecTypeCode",
+      "evidenceCount": 22,
+      "columnEvidenceTotal": 22,
+      "sourceFiles": [
+        "分时损益导出-按用户.sql",
+        "常用sql.sql",
+        "开江导出近期用户用电金额.sql",
+        "达州欠费报表.sql",
+        "达州用电类别.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_rt_time_sharing_statistics",
+          "columnName": "elec_type_code",
+          "codeType": "elecTypeCode"
+        },
+        {
+          "tableName": "m_c_cons",
+          "columnName": "elec_type_code",
+          "codeType": "elecTypeCode"
+        },
+        {
+          "tableName": "m_c_cons_prc",
+          "columnName": "elec_type_code",
+          "codeType": "elecTypeCode"
+        },
+        {
+          "tableName": "m_e_cons_prc_amt_arc",
+          "columnName": "elec_type_code",
+          "codeType": "elecTypeCode"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_e_cons_prc_amt_arc",
+      "columnName": "trade_type_code",
+      "codeType": "tradeCode",
+      "evidenceCount": 4,
+      "columnEvidenceTotal": 4,
+      "sourceFiles": [
+        "常用sql.sql",
+        "达州用电类别.sql",
+        "达州行业类别.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_e_cons_snap_arc",
+          "columnName": "trade_type_code",
+          "codeType": "tradeCode"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_e_cons_snap_arc",
+      "columnName": "elec_type_code",
+      "codeType": "elecTypeCode",
+      "evidenceCount": 22,
+      "columnEvidenceTotal": 22,
+      "sourceFiles": [
+        "分时损益导出-按用户.sql",
+        "常用sql.sql",
+        "开江导出近期用户用电金额.sql",
+        "达州欠费报表.sql",
+        "达州用电类别.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_rt_time_sharing_statistics",
+          "columnName": "elec_type_code",
+          "codeType": "elecTypeCode"
+        },
+        {
+          "tableName": "m_c_cons",
+          "columnName": "elec_type_code",
+          "codeType": "elecTypeCode"
+        },
+        {
+          "tableName": "m_c_cons_prc",
+          "columnName": "elec_type_code",
+          "codeType": "elecTypeCode"
+        },
+        {
+          "tableName": "m_e_cons_prc_amt_arc",
+          "columnName": "elec_type_code",
+          "codeType": "elecTypeCode"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_e_cons_snap_arc",
+      "columnName": "note_type_code",
+      "codeType": "noteTypeCode",
+      "evidenceCount": 6,
+      "columnEvidenceTotal": 6,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_c_cons",
+          "columnName": "note_type_code",
+          "codeType": "noteTypeCode"
+        },
+        {
+          "tableName": "m_a_inv_ver",
+          "columnName": "note_type_code",
+          "codeType": "noteTypeCode"
+        },
+        {
+          "tableName": "m_a_note_info",
+          "columnName": "note_type_code",
+          "codeType": "noteTypeCode"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_e_consprc_snap_arc",
+      "columnName": "elec_type_code",
+      "codeType": "elecTypeCode",
+      "evidenceCount": 22,
+      "columnEvidenceTotal": 22,
+      "sourceFiles": [
+        "分时损益导出-按用户.sql",
+        "常用sql.sql",
+        "开江导出近期用户用电金额.sql",
+        "达州欠费报表.sql",
+        "达州用电类别.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_rt_time_sharing_statistics",
+          "columnName": "elec_type_code",
+          "codeType": "elecTypeCode"
+        },
+        {
+          "tableName": "m_c_cons",
+          "columnName": "elec_type_code",
+          "codeType": "elecTypeCode"
+        },
+        {
+          "tableName": "m_c_cons_prc",
+          "columnName": "elec_type_code",
+          "codeType": "elecTypeCode"
+        },
+        {
+          "tableName": "m_e_cons_prc_amt_arc",
+          "columnName": "elec_type_code",
+          "codeType": "elecTypeCode"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_e_consprc_snap_arc",
+      "columnName": "fe_flag",
+      "codeType": "ynJudgeFlag",
+      "evidenceCount": 3,
+      "columnEvidenceTotal": 3,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_c_cons_prc",
+          "columnName": "fe_flag",
+          "codeType": "ynJudgeFlag"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_e_consprc_snap_arc",
+      "columnName": "pf_std_code",
+      "codeType": "pfStdCode",
+      "evidenceCount": 3,
+      "columnEvidenceTotal": 3,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_c_cons_prc",
+          "columnName": "pf_std_code",
+          "codeType": "pfStdCode"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_e_consprc_snap_arc",
+      "columnName": "trade_type_code",
+      "codeType": "tradeCode",
+      "evidenceCount": 4,
+      "columnEvidenceTotal": 4,
+      "sourceFiles": [
+        "常用sql.sql",
+        "达州用电类别.sql",
+        "达州行业类别.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_e_cons_snap_arc",
+          "columnName": "trade_type_code",
+          "codeType": "tradeCode"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_e_consprc_snap_arc",
+      "columnName": "ts_flag",
+      "codeType": "ynJudgeFlag",
+      "evidenceCount": 4,
+      "columnEvidenceTotal": 4,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_c_cons_prc",
+          "columnName": "ts_flag",
+          "codeType": "ynJudgeFlag"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_e_consprc_tactic_snap_arc",
+      "columnName": "ba_calc_mode",
+      "codeType": "baCalcMode",
+      "evidenceCount": 4,
+      "columnEvidenceTotal": 4,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_c_cons_prc_tactic",
+          "columnName": "ba_calc_mode",
+          "codeType": "baCalcMode"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_e_consprc_tactic_snap_arc",
+      "columnName": "pf_eval_mode",
+      "codeType": "pfEvalMode",
+      "evidenceCount": 4,
+      "columnEvidenceTotal": 4,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_c_cons_prc_tactic",
+          "columnName": "pf_eval_mode",
+          "codeType": "pfEvalMode"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_e_consprc_tactic_snap_arc",
+      "columnName": "run_status_code",
+      "codeType": "runStatusCode",
+      "evidenceCount": 1,
+      "columnEvidenceTotal": 1,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_g_tran",
+          "columnName": "run_status_code",
+          "codeType": "runStatusCode"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_e_fc_mp_pq_det_arc",
+      "columnName": "prc_ts_code",
+      "codeType": "prcTsCode",
+      "evidenceCount": 3,
+      "columnEvidenceTotal": 3,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_e_kwh_amt_arc",
+          "columnName": "prc_ts_code",
+          "codeType": "prcTsCode"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_e_gc_snap_arc",
+      "columnName": "gc_sort_code",
+      "codeType": "gcSortCodeType",
+      "evidenceCount": 2,
+      "columnEvidenceTotal": 2,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_c_fc_gc",
+          "columnName": "gc_sort_code",
+          "codeType": "gcSortCodeType"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_e_gc_snap_arc",
+      "columnName": "trade_type_code",
+      "codeType": "tradeCode",
+      "evidenceCount": 4,
+      "columnEvidenceTotal": 4,
+      "sourceFiles": [
+        "常用sql.sql",
+        "达州用电类别.sql",
+        "达州行业类别.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_e_cons_snap_arc",
+          "columnName": "trade_type_code",
+          "codeType": "tradeCode"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_e_mp_para_snap_arc",
+      "columnName": "ll_bill_flag",
+      "codeType": "ynJudgeFlag",
+      "evidenceCount": 3,
+      "columnEvidenceTotal": 3,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_c_mp",
+          "columnName": "ll_bill_flag",
+          "codeType": "ynJudgeFlag"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_e_mp_para_snap_arc",
+      "columnName": "ll_share_flag",
+      "codeType": "ynJudgeFlag",
+      "evidenceCount": 3,
+      "columnEvidenceTotal": 3,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_c_mp",
+          "columnName": "ll_share_flag",
+          "codeType": "ynJudgeFlag"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_e_mp_para_snap_arc",
+      "columnName": "meas_mode",
+      "codeType": "measMode",
+      "evidenceCount": 4,
+      "columnEvidenceTotal": 4,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_c_mp",
+          "columnName": "meas_mode",
+          "codeType": "measMode"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_e_mp_para_snap_arc",
+      "columnName": "tl_bill_flag",
+      "codeType": "ynJudgeFlag",
+      "evidenceCount": 3,
+      "columnEvidenceTotal": 3,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_c_mp",
+          "columnName": "tl_bill_flag",
+          "codeType": "ynJudgeFlag"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_e_mp_para_snap_arc",
+      "columnName": "tl_share_flag",
+      "codeType": "ynJudgeFlag",
+      "evidenceCount": 3,
+      "columnEvidenceTotal": 3,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_c_mp",
+          "columnName": "tl_share_flag",
+          "codeType": "ynJudgeFlag"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_e_mp_para_snap_arc",
+      "columnName": "ts_flag",
+      "codeType": "ynJudgeFlag",
+      "evidenceCount": 4,
+      "columnEvidenceTotal": 4,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_c_cons_prc",
+          "columnName": "ts_flag",
+          "codeType": "ynJudgeFlag"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_e_mp_para_snap_arc",
+      "columnName": "usage_type_code",
+      "codeType": "usageTypeCode",
+      "evidenceCount": 3,
+      "columnEvidenceTotal": 3,
+      "sourceFiles": [
+        "导出曲线数据-10kv专变用户.sql",
+        "导出曲线数据-按关口.sql",
+        "导出曲线数据-按用户.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_c_mp",
+          "columnName": "usage_type_code",
+          "codeType": "usageTypeCode"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_e_mp_pq_arc",
+      "columnName": "prc_ts_code",
+      "codeType": "prcTsCode",
+      "evidenceCount": 3,
+      "columnEvidenceTotal": 3,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_e_kwh_amt_arc",
+          "columnName": "prc_ts_code",
+          "codeType": "prcTsCode"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_e_pf_amt_arc",
+      "columnName": "prc_ts_code",
+      "codeType": "prcTsCode",
+      "evidenceCount": 3,
+      "columnEvidenceTotal": 3,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_e_kwh_amt_arc",
+          "columnName": "prc_ts_code",
+          "codeType": "prcTsCode"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_e_pl_amt_arc",
+      "columnName": "prc_ts_code",
+      "codeType": "prcTsCode",
+      "evidenceCount": 3,
+      "columnEvidenceTotal": 3,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_e_kwh_amt_arc",
+          "columnName": "prc_ts_code",
+          "codeType": "prcTsCode"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_g_line",
+      "columnName": "ll_calc_mode",
+      "codeType": "llCalcMode",
+      "evidenceCount": 3,
+      "columnEvidenceTotal": 3,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_c_mp",
+          "columnName": "ll_calc_mode",
+          "codeType": "llCalcMode"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_g_line",
+      "columnName": "run_status_code",
+      "codeType": "runStatusCode",
+      "evidenceCount": 1,
+      "columnEvidenceTotal": 1,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_g_tran",
+          "columnName": "run_status_code",
+          "codeType": "runStatusCode"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_g_tg",
+      "columnName": "run_status_code",
+      "codeType": "runStatusCode",
+      "evidenceCount": 1,
+      "columnEvidenceTotal": 1,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_g_tran",
+          "columnName": "run_status_code",
+          "codeType": "runStatusCode"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_g_tg",
+      "columnName": "rural_cons_code",
+      "codeType": "ruralConsCode",
+      "evidenceCount": 2,
+      "columnEvidenceTotal": 2,
+      "sourceFiles": [
+        "常用sql.sql",
+        "达州用电类别.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_c_cons",
+          "columnName": "rural_cons_code",
+          "codeType": "ruralConsCode"
+        },
+        {
+          "tableName": "m_e_cons_snap_arc",
+          "columnName": "rural_cons_code",
+          "codeType": "ruralConsCode"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_g_tran",
+      "columnName": "pub_priv_flag",
+      "codeType": "pubPrivFlag",
+      "evidenceCount": 4,
+      "columnEvidenceTotal": 4,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_g_tg",
+          "columnName": "pub_priv_flag",
+          "codeType": "pubPrivFlag"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_r_data_arc",
+      "columnName": "ref_meter_flag",
+      "codeType": "ynJudgeFlag",
+      "evidenceCount": 4,
+      "columnEvidenceTotal": 4,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_c_meter",
+          "columnName": "ref_meter_flag",
+          "codeType": "ynJudgeFlag"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_r_plan_arc",
+      "columnName": "usage_type_code",
+      "codeType": "usageTypeCode",
+      "evidenceCount": 3,
+      "columnEvidenceTotal": 3,
+      "sourceFiles": [
+        "导出曲线数据-10kv专变用户.sql",
+        "导出曲线数据-按关口.sql",
+        "导出曲线数据-按用户.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_c_mp",
+          "columnName": "usage_type_code",
+          "codeType": "usageTypeCode"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_r_tmnl_run",
+      "columnName": "wiring_mode",
+      "codeType": "wiringMode",
+      "evidenceCount": 1,
+      "columnEvidenceTotal": 1,
+      "sourceFiles": [
+        "导出曲线数据-10kv专变用户.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_c_meter",
+          "columnName": "wiring_mode",
+          "codeType": "wiringMode"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_s_app_arc",
+      "columnName": "abso_mode",
+      "codeType": "absoMode",
+      "evidenceCount": 4,
+      "columnEvidenceTotal": 4,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_c_fc_gc",
+          "columnName": "abso_mode",
+          "codeType": "absoMode"
+        },
+        {
+          "tableName": "m_e_gc_snap_arc",
+          "columnName": "abso_mode",
+          "codeType": "absoMode"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_s_app_arc",
+      "columnName": "cons_sort_code",
+      "codeType": "custSortCode",
+      "evidenceCount": 7,
+      "columnEvidenceTotal": 7,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_c_cons",
+          "columnName": "cons_sort_code",
+          "codeType": "custSortCode"
+        },
+        {
+          "tableName": "m_e_cons_snap_arc",
+          "columnName": "cons_sort_code",
+          "codeType": "custSortCode"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_s_app_arc",
+      "columnName": "ctl_mode",
+      "codeType": "ctlMode",
+      "evidenceCount": 6,
+      "columnEvidenceTotal": 6,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_c_cons",
+          "columnName": "ctl_mode",
+          "codeType": "ctlMode"
+        },
+        {
+          "tableName": "m_e_cons_snap_arc",
+          "columnName": "ctl_mode",
+          "codeType": "ctlMode"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_s_app_arc",
+      "columnName": "elec_gener_type",
+      "codeType": "gcTypeCode",
+      "evidenceCount": 2,
+      "columnEvidenceTotal": 2,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_c_fc_gc",
+          "columnName": "elec_gener_type",
+          "codeType": "gcTypeCode"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_s_app_arc",
+      "columnName": "elec_type_code",
+      "codeType": "elecTypeCode",
+      "evidenceCount": 22,
+      "columnEvidenceTotal": 22,
+      "sourceFiles": [
+        "分时损益导出-按用户.sql",
+        "常用sql.sql",
+        "开江导出近期用户用电金额.sql",
+        "达州欠费报表.sql",
+        "达州用电类别.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_rt_time_sharing_statistics",
+          "columnName": "elec_type_code",
+          "codeType": "elecTypeCode"
+        },
+        {
+          "tableName": "m_c_cons",
+          "columnName": "elec_type_code",
+          "codeType": "elecTypeCode"
+        },
+        {
+          "tableName": "m_c_cons_prc",
+          "columnName": "elec_type_code",
+          "codeType": "elecTypeCode"
+        },
+        {
+          "tableName": "m_e_cons_prc_amt_arc",
+          "columnName": "elec_type_code",
+          "codeType": "elecTypeCode"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_s_app_arc",
+      "columnName": "gc_type",
+      "codeType": "gcType",
+      "evidenceCount": 2,
+      "columnEvidenceTotal": 2,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_c_fc_gc",
+          "columnName": "gc_type",
+          "codeType": "gcType"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_s_app_arc",
+      "columnName": "note_type_code",
+      "codeType": "noteTypeCode",
+      "evidenceCount": 6,
+      "columnEvidenceTotal": 6,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_c_cons",
+          "columnName": "note_type_code",
+          "codeType": "noteTypeCode"
+        },
+        {
+          "tableName": "m_a_inv_ver",
+          "columnName": "note_type_code",
+          "codeType": "noteTypeCode"
+        },
+        {
+          "tableName": "m_a_note_info",
+          "columnName": "note_type_code",
+          "codeType": "noteTypeCode"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_s_app_arc",
+      "columnName": "rural_cons_code",
+      "codeType": "ruralConsCode",
+      "evidenceCount": 2,
+      "columnEvidenceTotal": 2,
+      "sourceFiles": [
+        "常用sql.sql",
+        "达州用电类别.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_c_cons",
+          "columnName": "rural_cons_code",
+          "codeType": "ruralConsCode"
+        },
+        {
+          "tableName": "m_e_cons_snap_arc",
+          "columnName": "rural_cons_code",
+          "codeType": "ruralConsCode"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_s_app_arc",
+      "columnName": "settle_mode",
+      "codeType": "settleMode",
+      "evidenceCount": 1,
+      "columnEvidenceTotal": 1,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_a_pay_flow",
+          "columnName": "settle_mode",
+          "codeType": "settleMode"
+        }
+      ],
+      "isEnumNow": true
+    },
+    {
+      "tableName": "m_s_app_arc",
+      "columnName": "trade_code",
+      "codeType": "tradeCode",
+      "evidenceCount": 11,
+      "columnEvidenceTotal": 11,
+      "sourceFiles": [
+        "常用sql.sql"
+      ],
+      "confidence": "MEDIUM",
+      "method": "COLUMN_NAME",
+      "inferred": true,
+      "inferredFrom": [
+        {
+          "tableName": "m_c_cons",
+          "columnName": "trade_code",
+          "codeType": "tradeCode"
+        },
+        {
+          "tableName": "m_c_cons_prc",
+          "columnName": "trade_code",
+          "codeType": "tradeCode"
+        },
+        {
+          "tableName": "m_c_fc_gc",
+          "columnName": "trade_code",
+          "codeType": "tradeCode"
+        }
+      ],
+      "isEnumNow": true
+    }
+  ],
+  "enableEnumFields": [
+    {
+      "tableName": "m_a_inv",
+      "columnName": "note_use_state",
+      "codeType": "noteUseState",
+      "evidenceCount": 2
+    },
+    {
+      "tableName": "m_c_fc_gc",
+      "columnName": "owner_classify",
+      "codeType": "ownerClassify",
+      "evidenceCount": 2
+    },
+    {
+      "tableName": "m_c_fc_mechanism",
+      "columnName": "pro_sort",
+      "codeType": "proSort",
+      "evidenceCount": 1
+    },
+    {
+      "tableName": "m_d_meter",
+      "columnName": "model_code",
+      "codeType": "meterModelNo",
+      "evidenceCount": 1
+    },
+    {
+      "tableName": "m_r_sect",
+      "columnName": "attr",
+      "codeType": "mrSectAttr",
+      "evidenceCount": 2
+    },
+    {
+      "tableName": "m_rt_time_sharing_statistics",
+      "columnName": "elec_price_model",
+      "codeType": "elePriceModel",
+      "evidenceCount": 1
+    },
+    {
+      "tableName": "m_s_app_arc",
+      "columnName": "app_type_code",
+      "codeType": "meterIrProcess",
+      "evidenceCount": 1
+    }
+  ],
+  "unmapped": [
+    {
+      "tableName": "m_a_inv_print_flow",
+      "columnName": "type_code",
+      "comment": "打印类别",
+      "hasCamelFallback": false,
+      "fallbackCodeType": null,
+      "reason": "打印类别；t_code_dict 无对应类型"
+    },
+    {
+      "tableName": "m_c_fc_gn",
+      "columnName": "type_code",
+      "comment": "公共连接点的类型",
+      "hasCamelFallback": false,
+      "fallbackCodeType": null,
+      "reason": "公共连接点类型；t_code_dict 无对应类型"
+    },
+    {
+      "tableName": "m_c_market_userinfo",
+      "columnName": "type_code",
+      "comment": "注册类型",
+      "hasCamelFallback": false,
+      "fallbackCodeType": null,
+      "reason": "注册类型 1主体/2自然人；t_code_dict 无对应类型，建议补采或人工确认"
+    },
+    {
+      "tableName": "m_c_market_userinfo",
+      "columnName": "volt_code",
+      "comment": "用电客户的供电电压等级代码",
+      "hasCamelFallback": false,
+      "fallbackCodeType": null,
+      "reason": "用电客户供电电压等级，psVoltCode 语义匹配；需确认是否与 m_c_cons.volt_code 同口径（建议 code_type=psVoltCode）"
+    },
+    {
+      "tableName": "m_c_meter",
+      "columnName": "type_code",
+      "comment": "电能表类型",
+      "hasCamelFallback": false,
+      "fallbackCodeType": null,
+      "reason": "电能表类型；m_d_meter.type_code 有 SQL 证据 mapping=meterTypeCode，可人工确认后补（建议 code_type=meterTypeCode）"
+    },
+    {
+      "tableName": "m_c_meter",
+      "columnName": "volt_code",
+      "comment": "电压",
+      "hasCamelFallback": false,
+      "fallbackCodeType": null,
+      "reason": "电能表电压；m_p_code 可能有 meterVolt 类，需要补采后映射"
+    },
+    {
+      "tableName": "m_c_mp",
+      "columnName": "volt_code",
+      "comment": "标明计量点的电压等级",
+      "hasCamelFallback": false,
+      "fallbackCodeType": null,
+      "reason": "计量点电压等级；psVoltCode 语义匹配，需人工确认（建议 code_type=psVoltCode）"
+    },
+    {
+      "tableName": "m_c_sp",
+      "columnName": "type_code",
+      "comment": "受电点的类型 引用国家电网公司营销管理代码类集",
+      "hasCamelFallback": false,
+      "fallbackCodeType": null,
+      "reason": "受电点类型；t_code_dict 无对应类型"
+    },
+    {
+      "tableName": "m_d_lc_equip",
+      "columnName": "type_code",
+      "comment": "负控设备类型",
+      "hasCamelFallback": false,
+      "fallbackCodeType": null,
+      "reason": "负控设备类型；t_code_dict 无对应类型"
+    },
+    {
+      "tableName": "m_d_meter",
+      "columnName": "volt_code",
+      "comment": "01",
+      "hasCamelFallback": false,
+      "fallbackCodeType": null,
+      "reason": "电能表电压；psVoltCode 语义匹配，需人工确认（建议 code_type=psVoltCode）"
+    },
+    {
+      "tableName": "m_e_bulkpur_pq",
+      "columnName": "volt_code",
+      "comment": "电压等级 对应码表 psVoltCode",
+      "hasCamelFallback": false,
+      "fallbackCodeType": null,
+      "reason": "字段注释明确写“对应码表 psVoltCode”，可直接补（建议 code_type=psVoltCode）"
+    },
+    {
+      "tableName": "m_e_consprc_tactic_snap_arc",
+      "columnName": "type_code",
+      "comment": "描述用电客户受电点的定价策略",
+      "hasCamelFallback": false,
+      "fallbackCodeType": null,
+      "reason": "定价策略类型；m_c_cons_prc_tactic.type_code 有 SQL 证据=prcTacticType，可人工确认（建议 code_type=prcTacticType）"
+    },
+    {
+      "tableName": "m_e_gc_snap_arc",
+      "columnName": "volt_code",
+      "comment": "发电客户的并网电压等级代码",
+      "hasCamelFallback": false,
+      "fallbackCodeType": null,
+      "reason": "发电客户并网电压等级；psVoltCode 语义匹配，需人工确认（建议 code_type=psVoltCode）"
+    },
+    {
+      "tableName": "m_g_tran",
+      "columnName": "type_code",
+      "comment": "区分是变压器还是高压电动机",
+      "hasCamelFallback": false,
+      "fallbackCodeType": null,
+      "reason": "区分变压器/高压电动机；t_code_dict 无对应类型"
+    },
+    {
+      "tableName": "m_p_syspara",
+      "columnName": "type_code",
+      "comment": "参数值类型",
+      "hasCamelFallback": false,
+      "fallbackCodeType": null,
+      "reason": "系统参数值类型，属于系统内部字段，可考虑取消 is_enum"
+    },
+    {
+      "tableName": "m_rt_time_sharing_statistics",
+      "columnName": "prc_tactic_type",
+      "comment": "单一制两部制",
+      "hasCamelFallback": false,
+      "fallbackCodeType": null,
+      "reason": "单一制/两部制，prcTacticType 语义完全匹配，建议直接补（建议 code_type=prcTacticType）"
+    },
+    {
+      "tableName": "m_s_app_arc",
+      "columnName": "volt_code",
+      "comment": "供电电压",
+      "hasCamelFallback": false,
+      "fallbackCodeType": null,
+      "reason": "供电电压；psVoltCode 语义匹配，需人工确认（建议 code_type=psVoltCode）"
+    },
+    {
+      "tableName": "m_st_message_template",
+      "columnName": "type_code",
+      "comment": "分类标识",
+      "hasCamelFallback": false,
+      "fallbackCodeType": null,
+      "reason": "短信模板分类标识，属于系统内部字段，可考虑取消 is_enum"
+    }
+  ]
+}

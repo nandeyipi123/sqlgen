@@ -1,0 +1,33 @@
+{
+  "generatedAt": "2026-11-13 09:21:37",
+  "dsId": 2,
+  "summary": {
+    "enumFieldCount": 166,
+    "baselineCamelMapped": 62,
+    "sqlMappedTotal": 141,
+    "sqlMappedHigh": 50,
+    "sqlMappedMedium": 91,
+    "sqlMappedInferred": 67,
+    "sqlMappedHighEnumFields": 47,
+    "sqlMappedMediumEnumFields": 20,
+    "explicitCoveredEnumFields": 134,
+    "explicitCoveredRate": 0.8072,
+    "fallbackCoveredEnumFields": 14,
+    "effectiveCoveredEnumFields": 148,
+    "hardUnmappedEnumFields": 18,
+    "enableEnumCount": 7,
+    "conflictCount": 0,
+    "excludedCodeTypes": [
+      "tranModelNo"
+    ],
+    "evidenceOccurrences": 206
+  },
+  "selfCheck": {
+    "errors": []
+  },
+  "files": {
+    "json": "D:\\临时文件夹\\sqlgen\\import\\epmp\\field-code-map.json",
+    "sql": "D:\\临时文件夹\\sqlgen\\seed\\epmp\\field-code-map.sql",
+    "report": "D:\\临时文件夹\\sqlgen\\import\\epmp\\M4-字段代码映射.md"
+  }
+}

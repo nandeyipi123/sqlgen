@@ -1,0 +1,1359 @@
+{
+  "availableTables": [
+    "ac_org",
+    "m_a_acct_bal",
+    "m_a_pay_flow",
+    "m_a_prepay_flow",
+    "m_a_rcvbl_flow",
+    "m_a_rcvbl_flow_arc",
+    "m_a_rcved_flow",
+    "m_c_cons",
+    "m_c_meter",
+    "m_c_meter_read",
+    "m_c_mp",
+    "m_c_sp",
+    "m_e_base_amt_arc",
+    "m_e_cat_prc",
+    "m_e_cat_prc_det",
+    "m_e_cons_prc_amt_arc",
+    "m_e_cons_snap_arc",
+    "m_e_kwh_amt_arc",
+    "m_e_pf_amt_arc",
+    "m_e_pl_amt_arc",
+    "m_g_line",
+    "m_g_tg",
+    "m_g_tran",
+    "m_p_code",
+    "m_r_data_arc",
+    "m_r_sect"
+  ],
+  "referencedTableCount": 99,
+  "referencedBaseTableCount": 88,
+  "tableRefOccurrences": 520,
+  "missingTableCount": 65,
+  "sqlUsedEpmpTableCount": 81,
+  "sqlUsedExternalTableCount": 7,
+  "missingCategories": {
+    "SYNC_FROM_DB": 58,
+    "UNKNOWN": 1,
+    "OTHER_SCHEMA": 1,
+    "IGNORE_TMP_PR": 5
+  },
+  "missingTables": [
+    {
+      "table": "m_c_meter_mp_rela",
+      "refCount": 11,
+      "units": [
+        "导出曲线数据-10kv专变用户.sql:1",
+        "导出曲线数据-按用户.sql:1",
+        "常用sql.sql:4",
+        "常用sql.sql:16",
+        "常用sql.sql:25",
+        "常用sql.sql:40",
+        "常用sql.sql:79",
+        "常用sql.sql:85",
+        "常用sql.sql:118",
+        "常用sql.sql:142",
+        "常用sql.sql:160"
+      ],
+      "files": [
+        "导出曲线数据-10kv专变用户.sql",
+        "导出曲线数据-按用户.sql",
+        "常用sql.sql"
+      ],
+      "schemas": [
+        "wj_pro_epmp"
+      ],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "电能表计量点关系",
+      "columnCount": 7,
+      "commentRate": 1.0
+    },
+    {
+      "table": "m_c_cons_prc_tactic",
+      "refCount": 8,
+      "units": [
+        "常用sql.sql:16",
+        "常用sql.sql:40",
+        "常用sql.sql:58",
+        "常用sql.sql:85",
+        "常用sql.sql:115",
+        "常用sql.sql:142",
+        "常用sql.sql:148",
+        "常用sql.sql:166"
+      ],
+      "files": [
+        "常用sql.sql"
+      ],
+      "schemas": [],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "用户定价策略",
+      "columnCount": 19,
+      "commentRate": 0.9474
+    },
+    {
+      "table": "m_c_cons_prc",
+      "refCount": 7,
+      "units": [
+        "常用sql.sql:4",
+        "常用sql.sql:16",
+        "常用sql.sql:40",
+        "常用sql.sql:58",
+        "常用sql.sql:85",
+        "常用sql.sql:115",
+        "常用sql.sql:142"
+      ],
+      "files": [
+        "常用sql.sql"
+      ],
+      "schemas": [],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "用户电价",
+      "columnCount": 19,
+      "commentRate": 1.0
+    },
+    {
+      "table": "m_c_fc_gc",
+      "refCount": 7,
+      "units": [
+        "常用sql.sql:25",
+        "常用sql.sql:28",
+        "常用sql.sql:79",
+        "常用sql.sql:82",
+        "常用sql.sql:178"
+      ],
+      "files": [
+        "常用sql.sql"
+      ],
+      "schemas": [],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "发电客户",
+      "columnCount": 48,
+      "commentRate": 0.9167
+    },
+    {
+      "table": "m_d_meter",
+      "refCount": 6,
+      "units": [
+        "导出曲线数据-10kv专变用户.sql:1",
+        "导出曲线数据-按关口.sql:1",
+        "导出曲线数据-按用户.sql:1",
+        "常用sql.sql:4",
+        "常用sql.sql:85",
+        "常用sql.sql:118"
+      ],
+      "files": [
+        "导出曲线数据-10kv专变用户.sql",
+        "导出曲线数据-按关口.sql",
+        "导出曲线数据-按用户.sql",
+        "常用sql.sql"
+      ],
+      "schemas": [
+        "wj_pro_epmp"
+      ],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "电能表信息",
+      "columnCount": 106,
+      "commentRate": 1.0
+    },
+    {
+      "table": "m_r_coll_obj",
+      "refCount": 6,
+      "units": [
+        "导出曲线数据-10kv专变用户.sql:1",
+        "导出曲线数据-按关口.sql:1",
+        "导出曲线数据-按用户.sql:1",
+        "常用sql.sql:16",
+        "常用sql.sql:40",
+        "常用sql.sql:142"
+      ],
+      "files": [
+        "导出曲线数据-10kv专变用户.sql",
+        "导出曲线数据-按关口.sql",
+        "导出曲线数据-按用户.sql",
+        "常用sql.sql"
+      ],
+      "schemas": [
+        "wj_pro_epmp"
+      ],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "采集对象",
+      "columnCount": 61,
+      "commentRate": 0.9344
+    },
+    {
+      "table": "m_a_inv",
+      "refCount": 5,
+      "units": [
+        "常用sql.sql:46",
+        "常用sql.sql:157"
+      ],
+      "files": [
+        "常用sql.sql"
+      ],
+      "schemas": [],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "票据",
+      "columnCount": 33,
+      "commentRate": 0.9394
+    },
+    {
+      "table": "m_e_gc_snap_arc",
+      "refCount": 5,
+      "units": [
+        "常用sql.sql:28",
+        "常用sql.sql:31",
+        "常用sql.sql:178"
+      ],
+      "files": [
+        "常用sql.sql"
+      ],
+      "schemas": [],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "1)数据准备时对发电客户实体中影响计费的和统计的属性做的快照,主要属性有：客户编",
+      "columnCount": 37,
+      "commentRate": 0.8919
+    },
+    {
+      "table": "m_e_mp_para_snap_arc",
+      "refCount": 5,
+      "units": [
+        "常用sql.sql:28",
+        "常用sql.sql:31",
+        "常用sql.sql:160",
+        "常用sql.sql:178"
+      ],
+      "files": [
+        "常用sql.sql"
+      ],
+      "schemas": [],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "1)数据准备时对用户计量点计费参数和变更实体中影响计费的参数做的快照,主要属性有",
+      "columnCount": 45,
+      "commentRate": 0.9778
+    },
+    {
+      "table": "m_c_cons_contact_rela",
+      "refCount": 4,
+      "units": [
+        "常用sql.sql:121",
+        "常用sql.sql:169",
+        "常用sql.sql:172"
+      ],
+      "files": [
+        "常用sql.sql"
+      ],
+      "schemas": [],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "用电客户联系信息关系",
+      "columnCount": 7,
+      "commentRate": 1.0
+    },
+    {
+      "table": "m_c_contact",
+      "refCount": 4,
+      "units": [
+        "常用sql.sql:121",
+        "常用sql.sql:169",
+        "常用sql.sql:172"
+      ],
+      "files": [
+        "常用sql.sql"
+      ],
+      "schemas": [],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "联系信息",
+      "columnCount": 29,
+      "commentRate": 1.0
+    },
+    {
+      "table": "m_e_mp_pq_arc",
+      "refCount": 4,
+      "units": [
+        "常用sql.sql:28",
+        "常用sql.sql:160",
+        "常用sql.sql:178"
+      ],
+      "files": [
+        "常用sql.sql"
+      ],
+      "schemas": [],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "1) 描述电量计算的电量过程数据，记录根据计费规则由计量点抄见电量最终计算出计费",
+      "columnCount": 33,
+      "commentRate": 1.0
+    },
+    {
+      "table": "ac_user",
+      "refCount": 3,
+      "units": [
+        "常用sql.sql:76",
+        "常用sql.sql:88",
+        "常用sql.sql:154"
+      ],
+      "files": [
+        "常用sql.sql"
+      ],
+      "schemas": [],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "用户表",
+      "columnCount": 35,
+      "commentRate": 1.0
+    },
+    {
+      "table": "col_curve_count",
+      "refCount": 3,
+      "units": [
+        "导出曲线数据-10kv专变用户.sql:1",
+        "导出曲线数据-按关口.sql:1",
+        "导出曲线数据-按用户.sql:1"
+      ],
+      "files": [
+        "导出曲线数据-10kv专变用户.sql",
+        "导出曲线数据-按关口.sql",
+        "导出曲线数据-按用户.sql"
+      ],
+      "schemas": [
+        "wj_pro_hbase"
+      ],
+      "inEpmpDump": false,
+      "category": "UNKNOWN",
+      "location": "wj_pro_hbase（生产 epmp 中不存在）",
+      "tableCn": null,
+      "columnCount": null,
+      "commentRate": null
+    },
+    {
+      "table": "m_c_cert",
+      "refCount": 3,
+      "units": [
+        "常用sql.sql:169",
+        "常用sql.sql:172",
+        "开江导出近期用户用电金额.sql:1"
+      ],
+      "files": [
+        "常用sql.sql",
+        "开江导出近期用户用电金额.sql"
+      ],
+      "schemas": [],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "证件",
+      "columnCount": 16,
+      "commentRate": 1.0
+    },
+    {
+      "table": "m_c_cons_cert_rela",
+      "refCount": 3,
+      "units": [
+        "常用sql.sql:169",
+        "常用sql.sql:172",
+        "开江导出近期用户用电金额.sql:1"
+      ],
+      "files": [
+        "常用sql.sql",
+        "开江导出近期用户用电金额.sql"
+      ],
+      "schemas": [],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "用电客户证件关系",
+      "columnCount": 7,
+      "commentRate": 1.0
+    },
+    {
+      "table": "m_c_fc_proinfo",
+      "refCount": 3,
+      "units": [
+        "常用sql.sql:25",
+        "常用sql.sql:79",
+        "常用sql.sql:82"
+      ],
+      "files": [
+        "常用sql.sql"
+      ],
+      "schemas": [],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "1)项目归档信息，用于记录项目编号批复文号、项目金额等归档信息。 2)通过信息归",
+      "columnCount": 42,
+      "commentRate": 0.9048
+    },
+    {
+      "table": "m_c_fc_proinfo_gc_rela",
+      "refCount": 3,
+      "units": [
+        "常用sql.sql:25",
+        "常用sql.sql:79",
+        "常用sql.sql:82"
+      ],
+      "files": [
+        "常用sql.sql"
+      ],
+      "schemas": [],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "1)项目与发电客户信息关系表 多个项目可对应多个发电客户 2)通过业务受理产生记",
+      "columnCount": 7,
+      "commentRate": 0.4286
+    },
+    {
+      "table": "m_r_cp",
+      "refCount": 3,
+      "units": [
+        "导出曲线数据-10kv专变用户.sql:1",
+        "导出曲线数据-按关口.sql:1",
+        "导出曲线数据-按用户.sql:1"
+      ],
+      "files": [
+        "导出曲线数据-10kv专变用户.sql",
+        "导出曲线数据-按关口.sql",
+        "导出曲线数据-按用户.sql"
+      ],
+      "schemas": [
+        "wj_pro_epmp"
+      ],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "采集点",
+      "columnCount": 20,
+      "commentRate": 1.0
+    },
+    {
+      "table": "m_r_cp_comm_para",
+      "refCount": 3,
+      "units": [
+        "导出曲线数据-10kv专变用户.sql:1",
+        "导出曲线数据-按关口.sql:1",
+        "导出曲线数据-按用户.sql:1"
+      ],
+      "files": [
+        "导出曲线数据-10kv专变用户.sql",
+        "导出曲线数据-按关口.sql",
+        "导出曲线数据-按用户.sql"
+      ],
+      "schemas": [
+        "wj_pro_epmp"
+      ],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "采集点通信参数",
+      "columnCount": 49,
+      "commentRate": 1.0
+    },
+    {
+      "table": "m_r_plan_arc",
+      "refCount": 3,
+      "units": [
+        "常用sql.sql:73",
+        "常用sql.sql:133",
+        "常用sql.sql:178"
+      ],
+      "files": [
+        "常用sql.sql"
+      ],
+      "schemas": [],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "抄表计划归档",
+      "columnCount": 33,
+      "commentRate": 0.9697
+    },
+    {
+      "table": "m_r_tmnl_run",
+      "refCount": 3,
+      "units": [
+        "导出曲线数据-10kv专变用户.sql:1",
+        "导出曲线数据-按关口.sql:1",
+        "导出曲线数据-按用户.sql:1"
+      ],
+      "files": [
+        "导出曲线数据-10kv专变用户.sql",
+        "导出曲线数据-按关口.sql",
+        "导出曲线数据-按用户.sql"
+      ],
+      "schemas": [
+        "wj_pro_epmp"
+      ],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "运行终端",
+      "columnCount": 76,
+      "commentRate": 1.0
+    },
+    {
+      "table": "cmo_todo_task",
+      "refCount": 2,
+      "units": [
+        "常用sql.sql:100",
+        "常用sql.sql:127"
+      ],
+      "files": [
+        "常用sql.sql"
+      ],
+      "schemas": [],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": null,
+      "columnCount": 41,
+      "commentRate": 0.5854
+    },
+    {
+      "table": "m_a_inv_print_flow",
+      "refCount": 2,
+      "units": [
+        "常用sql.sql:157"
+      ],
+      "files": [
+        "常用sql.sql"
+      ],
+      "schemas": [],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "票据打印记录",
+      "columnCount": 17,
+      "commentRate": 0.9412
+    },
+    {
+      "table": "m_a_inv_ver",
+      "refCount": 2,
+      "units": [
+        "常用sql.sql:157"
+      ],
+      "files": [
+        "常用sql.sql"
+      ],
+      "schemas": [],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "票据版本",
+      "columnCount": 9,
+      "commentRate": 1.0
+    },
+    {
+      "table": "m_c_cust",
+      "refCount": 2,
+      "units": [
+        "开江导出近期用户用电金额.sql:1",
+        "达州欠费报表.sql:1"
+      ],
+      "files": [
+        "开江导出近期用户用电金额.sql",
+        "达州欠费报表.sql"
+      ],
+      "schemas": [],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "客户",
+      "columnCount": 35,
+      "commentRate": 1.0
+    },
+    {
+      "table": "ac_resource",
+      "refCount": 1,
+      "units": [
+        "常用sql.sql:88"
+      ],
+      "files": [
+        "常用sql.sql"
+      ],
+      "schemas": [],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "资源表",
+      "columnCount": 22,
+      "commentRate": 0.7273
+    },
+    {
+      "table": "ac_role",
+      "refCount": 1,
+      "units": [
+        "常用sql.sql:88"
+      ],
+      "files": [
+        "常用sql.sql"
+      ],
+      "schemas": [],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "角色表",
+      "columnCount": 15,
+      "commentRate": 0.6
+    },
+    {
+      "table": "ac_role_resource",
+      "refCount": 1,
+      "units": [
+        "常用sql.sql:88"
+      ],
+      "files": [
+        "常用sql.sql"
+      ],
+      "schemas": [],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "角色与资源关系表",
+      "columnCount": 8,
+      "commentRate": 0.5
+    },
+    {
+      "table": "m_a_fs_pay_info",
+      "refCount": 1,
+      "units": [
+        "常用sql.sql:31"
+      ],
+      "files": [
+        "常用sql.sql"
+      ],
+      "schemas": [],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "应付信息",
+      "columnCount": 44,
+      "commentRate": 0.9091
+    },
+    {
+      "table": "m_a_note_info",
+      "refCount": 1,
+      "units": [
+        "常用sql.sql:157"
+      ],
+      "files": [
+        "常用sql.sql"
+      ],
+      "schemas": [],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "发票开具记录信息",
+      "columnCount": 36,
+      "commentRate": 0.9722
+    },
+    {
+      "table": "m_a_pc_tran",
+      "refCount": 1,
+      "units": [
+        "常用sql.sql:76"
+      ],
+      "files": [
+        "常用sql.sql"
+      ],
+      "schemas": [],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": null,
+      "columnCount": 39,
+      "commentRate": 1.0
+    },
+    {
+      "table": "m_c_fc_geg",
+      "refCount": 1,
+      "units": [
+        "常用sql.sql:178"
+      ],
+      "files": [
+        "常用sql.sql"
+      ],
+      "schemas": [],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "发电企业(集团)信息",
+      "columnCount": 11,
+      "commentRate": 0.9091
+    },
+    {
+      "table": "m_c_fc_geg_gc_rela",
+      "refCount": 1,
+      "units": [
+        "常用sql.sql:178"
+      ],
+      "files": [
+        "常用sql.sql"
+      ],
+      "schemas": [],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "发电企业（集团）与电厂关系",
+      "columnCount": 14,
+      "commentRate": 0.6429
+    },
+    {
+      "table": "m_c_fc_gn",
+      "refCount": 1,
+      "units": [
+        "常用sql.sql:25"
+      ],
+      "files": [
+        "常用sql.sql"
+      ],
+      "schemas": [],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "1)并网点的发电公共连接点信息，描述发电公共连接点的多条接入路径。 发电公共连接",
+      "columnCount": 22,
+      "commentRate": 0.8182
+    },
+    {
+      "table": "m_c_fc_gn_mp_rela",
+      "refCount": 1,
+      "units": [
+        "常用sql.sql:25"
+      ],
+      "files": [
+        "常用sql.sql"
+      ],
+      "schemas": [],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "公共连接点计量点关系",
+      "columnCount": 8,
+      "commentRate": 0.5
+    },
+    {
+      "table": "m_c_fc_mechanism",
+      "refCount": 1,
+      "units": [
+        "常用sql.sql:82"
+      ],
+      "files": [
+        "常用sql.sql"
+      ],
+      "schemas": [],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "发电用户机制信息",
+      "columnCount": 17,
+      "commentRate": 0.7647
+    },
+    {
+      "table": "m_c_fc_mechanism_det",
+      "refCount": 1,
+      "units": [
+        "常用sql.sql:82"
+      ],
+      "files": [
+        "常用sql.sql"
+      ],
+      "schemas": [],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "发电用户机制信息明细",
+      "columnCount": 8,
+      "commentRate": 0.5
+    },
+    {
+      "table": "m_c_market_actual_variety",
+      "refCount": 1,
+      "units": [
+        "常用sql.sql:163"
+      ],
+      "files": [
+        "常用sql.sql"
+      ],
+      "schemas": [],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "用户实际交易品种",
+      "columnCount": 20,
+      "commentRate": 0.8
+    },
+    {
+      "table": "m_c_market_userinfo",
+      "refCount": 1,
+      "units": [
+        "常用sql.sql:163"
+      ],
+      "files": [
+        "常用sql.sql"
+      ],
+      "schemas": [],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "1) 主要描述市场化用户的信息，对应交易中心以及售电公司。包含业务类型、交易类型",
+      "columnCount": 27,
+      "commentRate": 0.7778
+    },
+    {
+      "table": "m_c_mp_info",
+      "refCount": 1,
+      "units": [
+        "常用sql.sql:163"
+      ],
+      "files": [
+        "常用sql.sql"
+      ],
+      "schemas": [],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "1) 主要描述市场化用户的计量点和输配电价的关联信息。包含目录电价、执行输配电价",
+      "columnCount": 20,
+      "commentRate": 0.8
+    },
+    {
+      "table": "m_d_lc_equip",
+      "refCount": 1,
+      "units": [
+        "导出曲线数据-按关口.sql:1"
+      ],
+      "files": [
+        "导出曲线数据-按关口.sql"
+      ],
+      "schemas": [
+        "wj_pro_epmp"
+      ],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "1）记录负控设备的基本信息，本实体包括：批次、类型、型号等属性。 2）通过新购设",
+      "columnCount": 59,
+      "commentRate": 1.0
+    },
+    {
+      "table": "m_e_bill_para_ver",
+      "refCount": 1,
+      "units": [
+        "常用sql.sql:4"
+      ],
+      "files": [
+        "常用sql.sql"
+      ],
+      "schemas": [],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "电费计算参数版本",
+      "columnCount": 17,
+      "commentRate": 1.0
+    },
+    {
+      "table": "m_e_bulkpur_pq",
+      "refCount": 1,
+      "units": [
+        "常用sql.sql:28"
+      ],
+      "files": [
+        "常用sql.sql"
+      ],
+      "schemas": [],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "趸购电量(每月录入）",
+      "columnCount": 18,
+      "commentRate": 0.7222
+    },
+    {
+      "table": "m_e_consprc_snap_arc",
+      "refCount": 1,
+      "units": [
+        "常用sql.sql:160"
+      ],
+      "files": [
+        "常用sql.sql"
+      ],
+      "schemas": [],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "用户电价快照归档",
+      "columnCount": 27,
+      "commentRate": 1.0
+    },
+    {
+      "table": "m_e_consprc_tactic_snap_arc",
+      "refCount": 1,
+      "units": [
+        "常用sql.sql:31"
+      ],
+      "files": [
+        "常用sql.sql"
+      ],
+      "schemas": [],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "用户定价策略快照归档",
+      "columnCount": 22,
+      "commentRate": 1.0
+    },
+    {
+      "table": "m_e_fc_mp_pq_det_arc",
+      "refCount": 1,
+      "units": [
+        "常用sql.sql:178"
+      ],
+      "files": [
+        "常用sql.sql"
+      ],
+      "schemas": [],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "购电侧计量点电量",
+      "columnCount": 41,
+      "commentRate": 1.0
+    },
+    {
+      "table": "m_g_chkunit",
+      "refCount": 1,
+      "units": [
+        "常用sql.sql:1"
+      ],
+      "files": [
+        "常用sql.sql"
+      ],
+      "schemas": [],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "考核单元",
+      "columnCount": 13,
+      "commentRate": 1.0
+    },
+    {
+      "table": "m_g_io_mp",
+      "refCount": 1,
+      "units": [
+        "常用sql.sql:1"
+      ],
+      "files": [
+        "常用sql.sql"
+      ],
+      "schemas": [],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "流入流出计量点",
+      "columnCount": 11,
+      "commentRate": 1.0
+    },
+    {
+      "table": "m_g_line_tg_rela",
+      "refCount": 1,
+      "units": [
+        "导出曲线数据-按关口.sql:1"
+      ],
+      "files": [
+        "导出曲线数据-按关口.sql"
+      ],
+      "schemas": [
+        "wj_pro_epmp"
+      ],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "1) 当前线路与台区间是多对多关系，此实体是多对多关系的转化，但当前生效的只有一",
+      "columnCount": 8,
+      "commentRate": 0.5
+    },
+    {
+      "table": "m_p_syspara",
+      "refCount": 1,
+      "units": [
+        "常用sql.sql:175"
+      ],
+      "files": [
+        "常用sql.sql"
+      ],
+      "schemas": [],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "系统参数信息",
+      "columnCount": 22,
+      "commentRate": 0.9545
+    },
+    {
+      "table": "m_p_syspara_value",
+      "refCount": 1,
+      "units": [
+        "常用sql.sql:175"
+      ],
+      "files": [
+        "常用sql.sql"
+      ],
+      "schemas": [],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "系统参数值信息",
+      "columnCount": 12,
+      "commentRate": 1.0
+    },
+    {
+      "table": "m_ps_purchase",
+      "refCount": 1,
+      "units": [
+        "常用sql.sql:76"
+      ],
+      "files": [
+        "常用sql.sql"
+      ],
+      "schemas": [],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "购电记录信息",
+      "columnCount": 38,
+      "commentRate": 1.0
+    },
+    {
+      "table": "m_r_oper_activity",
+      "refCount": 1,
+      "units": [
+        "常用sql.sql:121"
+      ],
+      "files": [
+        "常用sql.sql"
+      ],
+      "schemas": [],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "抄表操作环节",
+      "columnCount": 10,
+      "commentRate": 1.0
+    },
+    {
+      "table": "m_rt_time_sharing_statistics",
+      "refCount": 1,
+      "units": [
+        "分时损益导出-按用户.sql:1"
+      ],
+      "files": [
+        "分时损益导出-按用户.sql"
+      ],
+      "schemas": [],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "分时电价损益分析报表",
+      "columnCount": 45,
+      "commentRate": 0.9778
+    },
+    {
+      "table": "m_s_app_arc",
+      "refCount": 1,
+      "units": [
+        "常用sql.sql:49"
+      ],
+      "files": [
+        "常用sql.sql"
+      ],
+      "schemas": [],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "1) 客户的申请用电信息，包含用电地址，用电类别，受理部门，受理时间，用户编号等",
+      "columnCount": 117,
+      "commentRate": 1.0
+    },
+    {
+      "table": "m_s_market_push_log",
+      "refCount": 1,
+      "units": [
+        "常用sql.sql:49"
+      ],
+      "files": [
+        "常用sql.sql"
+      ],
+      "schemas": [],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "市场化用户业扩推送表",
+      "columnCount": 10,
+      "commentRate": 0.6
+    },
+    {
+      "table": "m_st_message_template",
+      "refCount": 1,
+      "units": [
+        "常用sql.sql:154"
+      ],
+      "files": [
+        "常用sql.sql"
+      ],
+      "schemas": [],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "短消息模板表",
+      "columnCount": 14,
+      "commentRate": 1.0
+    },
+    {
+      "table": "m_st_sms_send_record",
+      "refCount": 1,
+      "units": [
+        "常用sql.sql:154"
+      ],
+      "files": [
+        "常用sql.sql"
+      ],
+      "schemas": [],
+      "inEpmpDump": true,
+      "category": "SYNC_FROM_DB",
+      "location": "epmp（生产库存在，缺 DDL）",
+      "tableCn": "发送短信记录表",
+      "columnCount": 18,
+      "commentRate": 1.0
+    },
+    {
+      "table": "p_a09_f001",
+      "refCount": 1,
+      "units": [
+        "导出曲线数据-按关口.sql:1"
+      ],
+      "files": [
+        "导出曲线数据-按关口.sql"
+      ],
+      "schemas": [
+        "wj_pro_collect_data"
+      ],
+      "inEpmpDump": false,
+      "category": "OTHER_SCHEMA",
+      "location": "collect_data（其他 schema）",
+      "tableCn": null,
+      "columnCount": null,
+      "commentRate": null
+    },
+    {
+      "table": "xls_cons_cap315",
+      "refCount": 1,
+      "units": [
+        "常用sql.sql:4"
+      ],
+      "files": [
+        "常用sql.sql"
+      ],
+      "schemas": [
+        "tmp_prc"
+      ],
+      "inEpmpDump": false,
+      "category": "IGNORE_TMP_PR",
+      "location": "tmp_prc（甲方确认外部临时库，忽略）",
+      "tableCn": null,
+      "columnCount": null,
+      "commentRate": null
+    },
+    {
+      "table": "xls_cons_cap315_df",
+      "refCount": 1,
+      "units": [
+        "常用sql.sql:4"
+      ],
+      "files": [
+        "常用sql.sql"
+      ],
+      "schemas": [
+        "tmp_prc"
+      ],
+      "inEpmpDump": false,
+      "category": "IGNORE_TMP_PR",
+      "location": "tmp_prc（甲方确认外部临时库，忽略）",
+      "tableCn": null,
+      "columnCount": null,
+      "commentRate": null
+    },
+    {
+      "table": "xls_cons_cap315_lsdh",
+      "refCount": 1,
+      "units": [
+        "常用sql.sql:4"
+      ],
+      "files": [
+        "常用sql.sql"
+      ],
+      "schemas": [
+        "tmp_prc"
+      ],
+      "inEpmpDump": false,
+      "category": "IGNORE_TMP_PR",
+      "location": "tmp_prc（甲方确认外部临时库，忽略）",
+      "tableCn": null,
+      "columnCount": null,
+      "commentRate": null
+    },
+    {
+      "table": "xls_cons_cap315_xbs",
+      "refCount": 1,
+      "units": [
+        "常用sql.sql:4"
+      ],
+      "files": [
+        "常用sql.sql"
+      ],
+      "schemas": [
+        "tmp_prc"
+      ],
+      "inEpmpDump": false,
+      "category": "IGNORE_TMP_PR",
+      "location": "tmp_prc（甲方确认外部临时库，忽略）",
+      "tableCn": null,
+      "columnCount": null,
+      "commentRate": null
+    },
+    {
+      "table": "xls_org",
+      "refCount": 1,
+      "units": [
+        "常用sql.sql:4"
+      ],
+      "files": [
+        "常用sql.sql"
+      ],
+      "schemas": [
+        "tmp_prc"
+      ],
+      "inEpmpDump": false,
+      "category": "IGNORE_TMP_PR",
+      "location": "tmp_prc（甲方确认外部临时库，忽略）",
+      "tableCn": null,
+      "columnCount": null,
+      "commentRate": null
+    }
+  ],
+  "referencedTables": [
+    "ac_org",
+    "ac_resource",
+    "ac_role",
+    "ac_role_resource",
+    "ac_user",
+    "cmo_todo_task",
+    "col_curve_count",
+    "m_a_acct_bal",
+    "m_a_fs_pay_info",
+    "m_a_inv",
+    "m_a_inv_print_flow",
+    "m_a_inv_ver",
+    "m_a_note_info",
+    "m_a_pay_flow",
+    "m_a_pc_tran",
+    "m_a_prepay_flow",
+    "m_a_rcvbl_flow",
+    "m_a_rcvbl_flow_arc",
+    "m_a_rcved_flow",
+    "m_c_cert",
+    "m_c_cons",
+    "m_c_cons_cert_rela",
+    "m_c_cons_contact_rela",
+    "m_c_cons_prc",
+    "m_c_cons_prc_tactic",
+    "m_c_contact",
+    "m_c_cust",
+    "m_c_fc_gc",
+    "m_c_fc_geg",
+    "m_c_fc_geg_gc_rela",
+    "m_c_fc_gn",
+    "m_c_fc_gn_mp_rela",
+    "m_c_fc_mechanism",
+    "m_c_fc_mechanism_det",
+    "m_c_fc_proinfo",
+    "m_c_fc_proinfo_gc_rela",
+    "m_c_market_actual_variety",
+    "m_c_market_userinfo",
+    "m_c_meter",
+    "m_c_meter_mp_rela",
+    "m_c_meter_read",
+    "m_c_mp",
+    "m_c_mp_info",
+    "m_c_sp",
+    "m_d_lc_equip",
+    "m_d_meter",
+    "m_e_bill_para_ver",
+    "m_e_bulkpur_pq",
+    "m_e_cat_prc",
+    "m_e_cat_prc_det",
+    "m_e_cons_prc_amt_arc",
+    "m_e_cons_snap_arc",
+    "m_e_consprc_snap_arc",
+    "m_e_consprc_tactic_snap_arc",
+    "m_e_fc_mp_pq_det_arc",
+    "m_e_gc_snap_arc",
+    "m_e_kwh_amt_arc",
+    "m_e_mp_para_snap_arc",
+    "m_e_mp_pq_arc",
+    "m_g_chkunit",
+    "m_g_io_mp",
+    "m_g_line",
+    "m_g_line_tg_rela",
+    "m_g_tg",
+    "m_g_tran",
+    "m_p_code",
+    "m_p_syspara",
+    "m_p_syspara_value",
+    "m_ps_purchase",
+    "m_r_coll_obj",
+    "m_r_cp",
+    "m_r_cp_comm_para",
+    "m_r_data_arc",
+    "m_r_oper_activity",
+    "m_r_plan_arc",
+    "m_r_sect",
+    "m_r_tmnl_run",
+    "m_rt_time_sharing_statistics",
+    "m_s_app_arc",
+    "m_s_market_push_log",
+    "m_st_message_template",
+    "m_st_sms_send_record",
+    "p_a09_f001",
+    "xls_cons_cap315",
+    "xls_cons_cap315_df",
+    "xls_cons_cap315_lsdh",
+    "xls_cons_cap315_xbs",
+    "xls_org"
+  ]
+}
