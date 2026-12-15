@@ -19,6 +19,7 @@ from app.api import (
     admin_example,
     admin_knowledge,
     admin_org,
+    admin_review,
     admin_system,
     auth,
     chat,
@@ -131,6 +132,7 @@ def create_app() -> FastAPI:
     app.include_router(admin_knowledge.router, prefix="/api")
     app.include_router(admin_org.router, prefix="/api")
     app.include_router(admin_example.router, prefix="/api")
+    app.include_router(admin_review.router, prefix="/api")
     app.include_router(admin_system.router, prefix="/api")
     # 前台只读字典（需要 userToken）
     app.include_router(dict_router.router, prefix="/api")

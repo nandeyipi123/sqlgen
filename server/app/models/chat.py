@@ -7,7 +7,18 @@
 from datetime import datetime
 from decimal import Decimal
 
-from sqlalchemy import JSON, BigInteger, DateTime, Index, Integer, Numeric, String, Text, text
+from sqlalchemy import (
+    JSON,
+    BigInteger,
+    DateTime,
+    Index,
+    Integer,
+    Numeric,
+    String,
+    Text,
+    UniqueConstraint,
+    text,
+)
 from sqlalchemy.dialects.mysql import MEDIUMTEXT, TINYINT
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -91,4 +102,75 @@ class ChatMessage(Base):
     )
     created_at: Mapped[datetime] = mapped_column(
         DateTime, server_default=text("CURRENT_TIMESTAMP"), comment="创建时间"
+    )
+
+
+class SqlReview(Base):
+    """SQL 问题审查：用户标记错误/不满意回答，管理员处理并沉淀范例。"""
+
+    __tablename__ = "t_sql_review"
+    __table_args__ = (
+        UniqueConstraint("message_id", name="uk_sql_review_message_id"),
+        Index("idx_sql_review_ds_status_created", "ds_id", "status", "created_at"),
+        {"comment": "SQL 问题审查"},
+    )
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    ds_id: Mapped[int] = mapped_column(BigInteger, nullable=False, comment="归属知识库 id")
+    session_id: Mapped[int | None] = mapped_column(BigInteger, default=None, comment="会话 id")
+    message_id: Mapped[int] = mapped_column(BigInteger, nullable=False, comment="助手消息 id（唯一）")
+    question: Mapped[str] = mapped_column(
+        String(2048), nullable=False, comment="用户原问题快照"
+    )
+    generated_sql: Mapped[str | None] = mapped_column(
+        MEDIUMTEXT, default=None, comment="当时生成的 SQL 快照"
+    )
+    tables_used: Mapped[list | None] = mapped_column(
+        JSON, default=None, comment="当时用到的表快照"
+    )
+    exec_status: Mapped[str | None] = mapped_column(
+        String(16), default=None, comment="当时试跑状态快照"
+    )
+    exec_error: Mapped[str | None] = mapped_column(
+        String(1024), default=None, comment="当时试跑报错快照"
+    )
+    issue_types: Mapped[list | None] = mapped_column(
+        JSON, default=None, comment="问题类型标签数组"
+    )
+    user_note: Mapped[str] = mapped_column(
+        Text, nullable=False, comment="必填：具体错在哪里/期望结果"
+    )
+    reporter_name: Mapped[str] = mapped_column(String(64), nullable=False, comment="提交人")
+    status: Mapped[str] = mapped_column(
+        String(16),
+        nullable=False,
+        server_default=text("'PENDING'"),
+        comment="PENDING/RESOLVED/IGNORED",
+    )
+    resolution_types: Mapped[list | None] = mapped_column(
+        JSON, default=None, comment="处理方式标签数组"
+    )
+    resolution_note: Mapped[str | None] = mapped_column(
+        Text, default=None, comment="管理员处理备注"
+    )
+    corrected_sql: Mapped[str | None] = mapped_column(
+        MEDIUMTEXT, default=None, comment="管理员修正后的正确 SQL"
+    )
+    example_id: Mapped[int | None] = mapped_column(
+        BigInteger, default=None, comment="已沉淀到范例库的 id"
+    )
+    resolved_by: Mapped[str | None] = mapped_column(
+        String(64), default=None, comment="处理人"
+    )
+    resolved_at: Mapped[datetime | None] = mapped_column(
+        DateTime, default=None, comment="处理时间"
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime, nullable=False, server_default=text("CURRENT_TIMESTAMP"), comment="创建时间"
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime,
+        nullable=False,
+        server_default=text("CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP"),
+        comment="更新时间",
     )

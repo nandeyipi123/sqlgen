@@ -61,6 +61,9 @@ export interface ChatResultPayload {
 /** 表格单元格值：契约中 rows 为二维数组，元素为字符串 / 数字 / null */
 export type TableCell = string | number | null
 
+/** 问题审查状态（与字段字典的 ReviewStatus 区分） */
+export type SqlReviewStatus = 'PENDING' | 'RESOLVED' | 'IGNORED'
+
 /** 问答消息（docs/04 §3.1 / §3.3） */
 export interface ChatMessage {
   id: number
@@ -90,6 +93,12 @@ export interface ChatMessage {
   repairRounds: number
   elapsedMs: number
   createdAt: string
+  /** 问题审查状态（未标记 / 已忽略时为空） */
+  reviewStatus?: SqlReviewStatus | null
+  /** 用户指出的错处 */
+  reviewNote?: string | null
+  /** 用户选择的问题类型 */
+  reviewIssueTypes?: string[]
 }
 
 /** POST /api/chat/messages/{id}/verify 返回（MANUAL 档位手动试跑） */
@@ -121,6 +130,87 @@ export interface PagedList<T> {
   total: number
   page: number
   size: number
+}
+
+// ---------------------------------------------------------------------------
+// 问题审查（SQL 问题闭环）
+// ---------------------------------------------------------------------------
+
+export interface SqlReviewItem {
+  id: number
+  dsId: number
+  sessionId: number | null
+  messageId: number
+  question: string
+  generatedSql: string
+  /** 后端格式化展示用 SQL（可能缺失；展示仍用 generatedSql） */
+  generatedSqlPretty?: string | null
+  tablesUsed: string[]
+  execStatus: ExecStatus | null
+  execError: string | null
+  issueTypes: string[]
+  userNote: string
+  reporterName: string
+  status: SqlReviewStatus
+  resolutionTypes: string[]
+  resolutionNote: string | null
+  correctedSql: string | null
+  exampleId: number | null
+  resolvedBy: string | null
+  resolvedAt: string | null
+  createdAt: string
+  updatedAt: string
+}
+
+export interface SqlReviewCounts {
+  PENDING: number
+  RESOLVED: number
+  IGNORED: number
+}
+
+export interface SqlReviewListResult extends PagedList<SqlReviewItem> {
+  counts: SqlReviewCounts
+}
+
+export interface SqlReviewSummary {
+  pending: number
+  resolved: number
+  ignored: number
+  total: number
+}
+
+export interface SubmitReviewPayload {
+  userNote: string
+  issueTypes?: string[]
+}
+
+export interface AdminReviewFromMessagePayload {
+  messageId: number
+  userNote: string
+  issueTypes?: string[]
+}
+
+export interface AdminReviewUpdatePayload {
+  status?: SqlReviewStatus
+  resolutionTypes?: string[]
+  resolutionNote?: string | null
+  correctedSql?: string | null
+  saveToExample?: boolean
+  exampleQuestion?: string | null
+  exampleDomain?: string | null
+}
+
+export interface SqlReviewExampleResult {
+  exampleId: number
+  created: boolean
+  poolAddedTables?: string[]
+  noColumnTables?: string[]
+  missingTables?: string[]
+}
+
+export interface AdminReviewUpdateResult {
+  review: SqlReviewItem
+  exampleResult: SqlReviewExampleResult | null
 }
 
 // ---------------------------------------------------------------------------
@@ -525,7 +615,7 @@ export interface ChatLogItem {
   question: string | null
   sql: string | null
   /** 后端格式化展示用 SQL（语义等同原文，可能缺失；不是数据库原文） */
-  sqlPretty?: string
+  sqlPretty?: string | null
   explain: string | null
   /** 失败消息可能没有执行状态/LLM 日志（M31） */
   execStatus: ExecStatus | null
@@ -538,6 +628,10 @@ export interface ChatLogItem {
   cost: number | null
   operatorName: string | null
   createdAt: string | null
+  /** 关联的问题审查 id（未转入审查时为空） */
+  reviewId?: number | null
+  /** 问题审查状态 */
+  reviewStatus?: SqlReviewStatus | null
 }
 // ---------------------------------------------------------------------------
 // 中央代码表（M6/M12：epmp 枚举来自 m_p_code，按 code_type 组织）

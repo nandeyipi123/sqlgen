@@ -11,6 +11,9 @@ import type {
   AdminConfigPayload,
   AdminDictColumn,
   AdminDictTable,
+  AdminReviewFromMessagePayload,
+  AdminReviewUpdatePayload,
+  AdminReviewUpdateResult,
   AdminStats,
   AiSuggestResult,
   BatchReviewResult,
@@ -37,12 +40,17 @@ import type {
   CodeTypeCount,
   FieldCodesResult,
   ExampleUpdatePayload,
+  ExecStatus,
   GlossaryItem,
   GlossaryPayload,
   OrgItem,
   OrgUpdatePayload,
   PagedList,
   ReviewStatus,
+  SqlReviewItem,
+  SqlReviewListResult,
+  SqlReviewStatus,
+  SqlReviewSummary,
   UpdateDictColumnPayload,
 } from './types'
 
@@ -541,11 +549,33 @@ export interface ChatLogQuery {
   dsId?: number
   page?: number
   size?: number
+  messageId?: number
+  operatorName?: string
+  dateFrom?: string
+  dateTo?: string
+  execStatus?: ExecStatus
+  keyword?: string
 }
 
 export async function getChatLogs(query: ChatLogQuery = {}): Promise<PagedList<ChatLogItem> & { dsScoped: boolean }> {
-  const { dsId, page = 1, size = 50 } = query
-  const baseParams: Record<string, number> = { page, size }
+  const {
+    dsId,
+    page = 1,
+    size = 50,
+    messageId,
+    operatorName,
+    dateFrom,
+    dateTo,
+    execStatus,
+    keyword,
+  } = query
+  const baseParams: Record<string, string | number> = { page, size }
+  if (messageId !== undefined) baseParams.messageId = messageId
+  if (operatorName !== undefined && operatorName !== '') baseParams.operatorName = operatorName
+  if (dateFrom !== undefined && dateFrom !== '') baseParams.dateFrom = dateFrom
+  if (dateTo !== undefined && dateTo !== '') baseParams.dateTo = dateTo
+  if (execStatus !== undefined) baseParams.execStatus = execStatus
+  if (keyword !== undefined && keyword !== '') baseParams.keyword = keyword
   if (dsId !== undefined) {
     try {
       const result = await request<PagedList<ChatLogItem>>({
@@ -706,6 +736,78 @@ function normalizeDdlPreview(raw: unknown): DdlPreviewResult {
 export interface DdlPreviewResponse {
   available: boolean
   data: DdlPreviewResult | null
+}
+
+// ---------------------------------------------------------------------------
+// 问题审查
+// ---------------------------------------------------------------------------
+
+export interface AdminReviewQuery {
+  dsId?: number
+  status?: SqlReviewStatus | 'ALL'
+  issueType?: string
+  keyword?: string
+  page?: number
+  size?: number
+  messageId?: number
+}
+
+export function getAdminReviews(query: AdminReviewQuery = {}): Promise<SqlReviewListResult> {
+  const { dsId, status, issueType, keyword, page = 1, size = 20, messageId } = query
+  const params: Record<string, string | number> = { page, size }
+  if (dsId !== undefined) params.dsId = dsId
+  if (status !== undefined && status !== 'ALL') params.status = status
+  if (issueType !== undefined && issueType !== '') params.issueType = issueType
+  if (keyword !== undefined && keyword !== '') params.keyword = keyword
+  if (messageId !== undefined) params.messageId = messageId
+  return request<SqlReviewListResult>({
+    url: '/admin/reviews',
+    method: 'get',
+    params,
+    silent: true,
+  })
+}
+
+export function getAdminReviewSummary(dsId?: number): Promise<SqlReviewSummary> {
+  const params: Record<string, number> = {}
+  if (dsId !== undefined) params.dsId = dsId
+  return request<SqlReviewSummary>({
+    url: '/admin/reviews/summary',
+    method: 'get',
+    params,
+    silent: true,
+  })
+}
+
+export function createAdminReviewFromMessage(
+  payload: AdminReviewFromMessagePayload,
+): Promise<SqlReviewItem> {
+  return request<SqlReviewItem>({
+    url: '/admin/reviews/from-message',
+    method: 'post',
+    data: payload,
+    silent: true,
+  })
+}
+
+export function updateAdminReview(
+  id: number,
+  payload: AdminReviewUpdatePayload,
+): Promise<AdminReviewUpdateResult> {
+  return request<AdminReviewUpdateResult>({
+    url: `/admin/reviews/${id}`,
+    method: 'put',
+    data: payload,
+    silent: true,
+  })
+}
+
+export function deleteAdminReview(id: number): Promise<void> {
+  return request<void>({
+    url: `/admin/reviews/${id}`,
+    method: 'delete',
+    silent: true,
+  })
 }
 
 /** DDL 解析预览（M19，供数据源页导入表结构） */

@@ -3,7 +3,7 @@
 表清单见 docs/08-数据库DDL.sql（唯一事实来源）；M7 新增 t_code_dict（见 docs/17）。
 """
 
-from app.models.chat import ChatMessage, ChatSession
+from app.models.chat import ChatMessage, ChatSession, SqlReview
 from app.models.knowledge import (
     CodeDict,
     ColumnDict,
@@ -27,6 +27,7 @@ __all__ = [
     "SqlExample",
     "ChatSession",
     "ChatMessage",
+    "SqlReview",
     "LlmCallLog",
     "PromptTemplate",
 ]

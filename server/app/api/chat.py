@@ -5,6 +5,7 @@ import re
 
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import StreamingResponse
+from pydantic import Field
 from sqlalchemy import delete, func, select
 
 from app.api.query_utils import QueryFilters, ensure_ds_id
@@ -15,7 +16,7 @@ from app.core.schemas import CamelModel
 from app.core.security import TokenInfo, require_user
 from app.core.time_utils import format_dt
 from app.models import ChatMessage, ChatSession
-from app.services import example_admin, orchestrator
+from app.services import example_admin, orchestrator, review_service
 from app.services.exec_verifier import explain, verify
 from app.services.schema_context import schema_context
 from app.services.sql_format import pretty_sql
@@ -40,8 +41,15 @@ class SaveExampleRequest(CamelModel):
     domain: str | None = None
 
 
+class ReviewSubmitRequest(CamelModel):
+    """前台提交问题审查（待审查 / 待优化）。"""
+
+    user_note: str = ""
+    issue_types: list[str] = Field(default_factory=list)
+
+
 # ---------- 消息序列化 ----------
-def _message_to_dict(message: ChatMessage) -> dict:
+def _message_to_dict(message: ChatMessage, review_info: dict | None = None) -> dict:
     """把消息表转成接口 JSON（小驼峰）。"""
     data = {
         "id": message.id,
@@ -69,6 +77,9 @@ def _message_to_dict(message: ChatMessage) -> dict:
             "rows": message.rows_preview or [],
             "repairRounds": message.repair_rounds or 0,
             "elapsedMs": message.elapsed_ms,
+            "reviewStatus": review_info["status"] if review_info else None,
+            "reviewNote": review_info["userNote"] if review_info else None,
+            "reviewIssueTypes": review_info["issueTypes"] if review_info else [],
         }
     )
     return data
@@ -200,7 +211,10 @@ def list_messages(session_id: int, user: TokenInfo = Depends(require_user)):
             .where(ChatMessage.session_id == session_id)
             .order_by(ChatMessage.id)
         ).all()
-        items = [_message_to_dict(row) for row in rows]
+        review_map = review_service.get_review_map_by_messages(
+            [row.id for row in rows if row.role == "ASSISTANT"]
+        )
+        items = [_message_to_dict(row, review_map.get(row.id)) for row in rows]
     return api_success({"list": items, "total": len(items)})
 
 
@@ -215,6 +229,25 @@ def delete_session(session_id: int, user: TokenInfo = Depends(require_user)):
         db.delete(session)
         db.commit()
     return api_success(None)
+
+
+# ---------- 问题审查（待审查 / 待优化） ----------
+@router.post("/messages/{message_id}/review", summary="提交问题审查")
+def submit_review(
+    message_id: int,
+    request: ReviewSubmitRequest,
+    user: TokenInfo = Depends(require_user),
+):
+    """给助手回答打上待审查/待优化标记（必须写清 userNote）。"""
+    return api_success(
+        review_service.submit_review(
+            message_id,
+            request.user_note,
+            request.issue_types,
+            user.name,
+            require_owner=True,
+        )
+    )
 
 
 # ---------- 手动验证（MANUAL 档位） ----------

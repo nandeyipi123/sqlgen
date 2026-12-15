@@ -4,7 +4,7 @@
  * 菜单按 M3 约定：数据源 / 字段字典 / 枚举 / 口径 / 范例库 / 系统配置 / 统计
  * 枚举、口径、范例库、统计本轮为占位，M4 实现。
  */
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import {
@@ -13,22 +13,26 @@ import {
   CollectionTag,
   Connection,
   DataBoard,
+  DocumentChecked,
   Files,
   Grid,
   Notebook,
   OfficeBuilding,
   Setting,
   SwitchButton,
-  TrendCharts,
 } from '@element-plus/icons-vue'
 
 import KnowledgeBaseSelect from '@/components/KnowledgeBaseSelect.vue'
 import { useAuthStore } from '@/stores/auth'
+import { useKnowledgeStore } from '@/stores/knowledge'
+import { useReviewStore } from '@/stores/review'
 import { formatRemainingTime, parseBackendDateTime } from '@/utils/format'
 
 const route = useRoute()
 const router = useRouter()
 const auth = useAuthStore()
+const kb = useKnowledgeStore()
+const reviewStore = useReviewStore()
 
 const activeMenu = computed<string>(() => route.path)
 const pageTitle = computed<string>(() => (typeof route.meta.title === 'string' ? route.meta.title : '管理后台'))
@@ -78,7 +82,15 @@ onMounted(() => {
       handleExpired()
     }
   }, 1000)
+  void reviewStore.refreshPendingCount(kb.currentKbId)
 })
+
+watch(
+  () => kb.currentKbId,
+  (kbId) => {
+    void reviewStore.refreshPendingCount(kbId)
+  },
+)
 
 onBeforeUnmount(() => {
   if (timer !== undefined) clearInterval(timer)
@@ -138,9 +150,12 @@ onBeforeUnmount(() => {
             <el-icon><Setting /></el-icon>
             <span>系统配置</span>
           </el-menu-item>
-          <el-menu-item index="/admin/stats">
-            <el-icon><TrendCharts /></el-icon>
-            <span>用量与成本</span>
+          <el-menu-item index="/admin/reviews">
+            <el-icon><DocumentChecked /></el-icon>
+            <span>问题审查</span>
+            <span v-if="reviewStore.pendingCount > 0" class="menu-badge">
+              {{ reviewStore.pendingCount > 99 ? '99+' : reviewStore.pendingCount }}
+            </span>
           </el-menu-item>
           <el-menu-item index="/admin/chat-log">
             <el-icon><ChatDotRound /></el-icon>
@@ -260,6 +275,19 @@ onBeforeUnmount(() => {
 
 .sidebar-menu :deep(.el-menu-item.is-active) {
   background: #2f3a48;
+}
+
+.menu-badge {
+  margin-left: auto;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  font-size: 11px;
+  line-height: 18px;
+  text-align: center;
+  color: #fff;
+  background: #f56c6c;
+  border-radius: 9px;
 }
 
 .sidebar-footer {

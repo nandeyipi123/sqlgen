@@ -22,6 +22,8 @@ from app.models import (
     SqlExample,
     TableDict,
 )
+from app.services import review_service
+from app.services.sql_format import pretty_sql
 
 logger = logging.getLogger(__name__)
 
@@ -341,6 +343,12 @@ def list_chat_logs(
     size: int = 20,
     exec_status: str | None = None,
     ds_id: int | None = None,
+    *,
+    message_id: int | None = None,
+    operator_name: str | None = None,
+    date_from: str | None = None,
+    date_to: str | None = None,
+    keyword: str | None = None,
 ) -> dict:
     """问答日志（按知识库；失败的可以【存为范例】）。"""
     page = max(page, 1)
@@ -355,31 +363,59 @@ def list_chat_logs(
             stmt = stmt.where(ChatSession.ds_id == ds_id)
         if exec_status:
             stmt = stmt.where(ChatMessage.exec_status == exec_status)
+        if message_id is not None:
+            stmt = stmt.where(ChatMessage.id == message_id)
+        if operator_name and operator_name.strip():
+            stmt = stmt.where(
+                ChatMessage.operator_name.like(f"%{operator_name.strip()}%")
+            )
+        if date_from and date_from.strip():
+            start, _ = _parse_day_range(date_from.strip())
+            stmt = stmt.where(ChatMessage.created_at >= start)
+        if date_to and date_to.strip():
+            _, end = _parse_day_range(date_to.strip())
+            stmt = stmt.where(ChatMessage.created_at < end)
+        if keyword and keyword.strip():
+            like = f"%{keyword.strip()}%"
+            stmt = stmt.where(
+                or_(
+                    ChatMessage.question.like(like),
+                    ChatMessage.sql_text.like(like),
+                )
+            )
         total = db.execute(select(func.count()).select_from(stmt.subquery())).scalar_one()
         rows = db.execute(
             stmt.order_by(ChatMessage.id.desc()).offset((page - 1) * size).limit(size)
         ).all()
-        items = [
-            {
-                "id": row.id,
-                "sessionId": row.session_id,
-                "knowledgeBaseId": session_ds_id,
-                "question": row.question,
-                "sql": row.sql_text,
-                "explain": row.explain,
-                "execStatus": row.exec_status,
-                "execError": row.exec_error,
-                "rowCount": row.row_count,
-                "repairRounds": row.repair_rounds,
-                "elapsedMs": row.elapsed_ms,
-                "promptTokens": row.prompt_tokens,
-                "completionTokens": row.completion_tokens,
-                "cost": float(row.cost) if row.cost is not None else None,
-                "operatorName": row.operator_name,
-                "createdAt": format_dt(row.created_at),
-            }
-            for row, session_ds_id in rows
-        ]
+        review_map = review_service.get_review_map_by_messages(
+            [row.id for row, _ in rows]
+        )
+        items = []
+        for row, session_ds_id in rows:
+            info = review_map.get(row.id)
+            items.append(
+                {
+                    "id": row.id,
+                    "sessionId": row.session_id,
+                    "knowledgeBaseId": session_ds_id,
+                    "question": row.question,
+                    "sql": row.sql_text,
+                    "sqlPretty": pretty_sql(row.sql_text or ""),
+                    "explain": row.explain,
+                    "execStatus": row.exec_status,
+                    "execError": row.exec_error,
+                    "rowCount": row.row_count,
+                    "repairRounds": row.repair_rounds,
+                    "elapsedMs": row.elapsed_ms,
+                    "promptTokens": row.prompt_tokens,
+                    "completionTokens": row.completion_tokens,
+                    "cost": float(row.cost) if row.cost is not None else None,
+                    "operatorName": row.operator_name,
+                    "createdAt": format_dt(row.created_at),
+                    "reviewId": info["id"] if info else None,
+                    "reviewStatus": info["status"] if info else None,
+                }
+            )
     return {"list": items, "total": int(total), "page": page, "size": size}
 
 

@@ -149,15 +149,14 @@ const routes: RouteRecordRaw[] = [
         meta: { title: '范例库', requiresAdmin: true },
       },
       {
+        path: 'reviews',
+        name: 'admin-reviews',
+        component: () => import('@/views/admin/AdminReviewsView.vue'),
+        meta: { title: '问题审查', requiresAdmin: true },
+      },
+      {
         path: 'stats',
-        name: 'admin-stats',
-        component: () => import('@/views/admin/AdminPlaceholderView.vue'),
-        props: {
-          title: '用量与成本统计',
-          description: '今日调用量、token 消耗、估算费用、准确率趋势与评测报告。',
-          milestone: 'M4',
-        },
-        meta: { title: '用量与成本统计', requiresAdmin: true },
+        redirect: '/admin/reviews',
       },
       {
         path: 'chat-log',

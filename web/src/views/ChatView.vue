@@ -24,9 +24,10 @@ import {
   Refresh,
   RefreshRight,
   VideoPause,
+  Warning,
 } from '@element-plus/icons-vue'
 
-import { saveChatExample, streamChat, verifyMessage } from '@/api/chat'
+import { saveChatExample, streamChat, submitChatReview, verifyMessage } from '@/api/chat'
 import { isApiNotFound, toErrorMessage } from '@/api/http'
 import { deleteSession, getSessionMessages, getSessions } from '@/api/session'
 import type {
@@ -37,11 +38,13 @@ import type {
   ChatStage,
   ChatStagePayload,
   SessionMessage,
+  SubmitReviewPayload,
 } from '@/api/types'
 import DataTable from '@/components/DataTable.vue'
 import SqlCodeBlock from '@/components/SqlCodeBlock.vue'
 import StageProgress from '@/components/StageProgress.vue'
 import StatusBadge from '@/components/StatusBadge.vue'
+import { ISSUE_TYPE_OPTIONS } from '@/constants/review'
 import { useKnowledgeStore } from '@/stores/knowledge'
 import type { ChatTurn, ChatTurnStatus } from '@/types/chat-ui'
 import { formatElapsed, formatRelativeTime, formatRowCountLabel } from '@/utils/format'
@@ -725,6 +728,85 @@ async function submitSaveExample(): Promise<void> {
   }
 }
 
+// ---------------------------------------------------------------------------
+// 标记待优化（问题审查闭环）
+// ---------------------------------------------------------------------------
+
+type ReviewButtonType = 'warning' | 'success'
+
+interface ReviewButtonMeta {
+  text: string
+  type: ReviewButtonType
+}
+
+function reviewButtonMeta(message: ChatMessage): ReviewButtonMeta {
+  if (message.reviewStatus === 'PENDING') return { text: '已标记待审查', type: 'warning' }
+  if (message.reviewStatus === 'RESOLVED') return { text: '已处理优化', type: 'success' }
+  return { text: '标记待优化', type: 'warning' }
+}
+
+/** 复制问答 ID（纯数字），便于用户发给管理员排查 */
+async function copyMessageId(id: number): Promise<void> {
+  if (!Number.isFinite(id) || id <= 0) return
+  const copied = await copyText(String(id))
+  if (copied) ElMessage.success(`已复制问答 ID #${id}`)
+  else ElMessage.error('复制失败，请手动选中复制')
+}
+
+const reviewDialog = reactive({
+  visible: false,
+  saving: false,
+  turnId: 0,
+  messageId: 0,
+  question: '',
+  issueTypes: [] as string[],
+  userNote: '',
+  noteError: '',
+})
+
+function openReviewDialog(turn: ChatTurn): void {
+  if (turn.message === null) return
+  reviewDialog.turnId = turn.id
+  reviewDialog.messageId = turn.message.id
+  reviewDialog.question = turn.question !== '' ? turn.question : turn.message.question
+  const issueTypes = turn.message.reviewIssueTypes
+  reviewDialog.issueTypes = Array.isArray(issueTypes) ? [...issueTypes] : []
+  reviewDialog.userNote = turn.message.reviewNote ?? ''
+  reviewDialog.noteError = ''
+  reviewDialog.visible = true
+}
+
+async function submitReview(): Promise<void> {
+  const note = reviewDialog.userNote.trim()
+  if (note === '') {
+    reviewDialog.noteError = '请填写具体错在哪里，不能留空'
+    ElMessage.warning('请填写具体错在哪里，不能留空')
+    return
+  }
+  if (reviewDialog.messageId <= 0) return
+  reviewDialog.saving = true
+  try {
+    const payload: SubmitReviewPayload = { userNote: note }
+    if (reviewDialog.issueTypes.length > 0) payload.issueTypes = [...reviewDialog.issueTypes]
+    const result = await submitChatReview(reviewDialog.messageId, payload)
+    const turn = turns.value.find((item) => item.id === reviewDialog.turnId)
+    if (turn !== undefined && turn.message !== null) {
+      turn.message.reviewStatus = 'PENDING'
+      turn.message.reviewNote = result.userNote !== '' ? result.userNote : note
+      turn.message.reviewIssueTypes = Array.isArray(result.issueTypes)
+        ? [...result.issueTypes]
+        : [...reviewDialog.issueTypes]
+    }
+    reviewDialog.visible = false
+    reviewDialog.noteError = ''
+    ElMessage.success('已标记待优化，管理员将在后台审查处理')
+  } catch (error) {
+    ElMessage.error(toErrorMessage(error, '标记待优化失败'))
+  } finally {
+    reviewDialog.saving = false
+  }
+}
+
 async function scrollToBottom(): Promise<void> {
   await nextTick()
   const el = scrollEl.value
@@ -1005,8 +1087,29 @@ onBeforeUnmount(() => {
                 </div>
 
                 <footer class="card-footer">
-                  <span class="footer-note">生成于 {{ turn.message.createdAt }}</span>
+                  <div class="footer-meta">
+                    <el-tooltip content="点击复制问答 ID，便于管理员排查" placement="top">
+                      <button
+                        type="button"
+                        class="message-id-badge mono"
+                        @click="copyMessageId(turn.message.id)"
+                      >
+                        问答 ID #{{ turn.message.id }}
+                      </button>
+                    </el-tooltip>
+                    <span class="footer-note">生成于 {{ turn.message.createdAt }}</span>
+                  </div>
                   <div class="footer-actions">
+                    <el-button
+                      link
+                      size="small"
+                      :type="reviewButtonMeta(turn.message).type"
+                      :icon="Warning"
+                      :disabled="running"
+                      @click="openReviewDialog(turn)"
+                    >
+                      {{ reviewButtonMeta(turn.message).text }}
+                    </el-button>
                     <el-button link size="small" :icon="CollectionTag" :disabled="running" @click="openSaveExample(turn)">
                       存为范例
                     </el-button>
@@ -1138,6 +1241,44 @@ onBeforeUnmount(() => {
       <template #footer>
         <el-button @click="saveExampleDialog.visible = false">取消</el-button>
         <el-button type="primary" :loading="saveExampleDialog.saving" @click="submitSaveExample">保存到范例库</el-button>
+      </template>
+    </el-dialog>
+
+    <!-- 标记待优化 -->
+    <el-dialog v-model="reviewDialog.visible" title="标记待优化" width="560px" :close-on-click-modal="false">
+      <div class="review-question">
+        <div class="review-question-head">
+          <span class="review-question-label">原问题</span>
+          <span class="review-question-id mono">问答 ID #{{ reviewDialog.messageId }}</span>
+        </div>
+        <div class="review-question-text">{{ reviewDialog.question }}</div>
+      </div>
+      <el-form label-position="top">
+        <el-form-item label="问题类型">
+          <el-checkbox-group v-model="reviewDialog.issueTypes" class="review-issue-group">
+            <el-checkbox v-for="issueType in ISSUE_TYPE_OPTIONS" :key="issueType" :value="issueType" border size="small">
+              {{ issueType }}
+            </el-checkbox>
+          </el-checkbox-group>
+        </el-form-item>
+        <el-form-item label="错在哪里" required :error="reviewDialog.noteError">
+          <el-input
+            v-model="reviewDialog.userNote"
+            type="textarea"
+            :rows="4"
+            maxlength="2000"
+            show-word-limit
+            placeholder="例如：漏了过滤条件、用错表/字段、缺少某个枚举值或业务口径不对"
+            @input="reviewDialog.noteError = ''"
+          />
+          <div class="review-note-hint">
+            必填：请写清哪里错了，例如漏了过滤条件、用错表/字段、缺少某个枚举值或业务口径不对
+          </div>
+        </el-form-item>
+      </el-form>
+      <template #footer>
+        <el-button @click="reviewDialog.visible = false">取消</el-button>
+        <el-button type="primary" :loading="reviewDialog.saving" @click="submitReview">提交</el-button>
       </template>
     </el-dialog>
   </div>
@@ -1687,6 +1828,81 @@ onBeforeUnmount(() => {
 
 .save-example-alert {
   margin-bottom: 14px;
+}
+
+.review-question {
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  background: #f8fafc;
+  border: 1px solid var(--sqlgen-border);
+  border-radius: 8px;
+}
+
+.review-question-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.review-question-label {
+  font-size: 12px;
+  color: var(--sqlgen-text-muted);
+}
+
+.review-question-id {
+  font-size: 12px;
+  color: var(--sqlgen-text-muted);
+}
+
+.review-question-text {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--sqlgen-text);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.review-issue-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.review-issue-group :deep(.el-checkbox) {
+  margin-right: 0;
+}
+
+.review-note-hint {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--sqlgen-text-muted);
+}
+
+.footer-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-width: 0;
+}
+
+.message-id-badge {
+  padding: 1px 7px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--sqlgen-accent);
+  background: var(--sqlgen-accent-soft);
+  border: 1px solid #c7d8f2;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.message-id-badge:hover {
+  border-color: var(--sqlgen-accent);
 }
 
 .footer-note {

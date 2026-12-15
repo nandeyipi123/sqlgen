@@ -9,7 +9,7 @@
  */
 
 import { request } from './http'
-import type { VerifyResult } from './types'
+import type { SqlReviewItem, SubmitReviewPayload, VerifyResult } from './types'
 import { ssePost, type SseEvent } from '@/utils/sse'
 
 /** 发起问答的请求体（sessionId 为空表示新建会话） */
@@ -83,6 +83,16 @@ export interface SaveExampleResult {
 export function saveChatExample(messageId: number, payload: SaveExamplePayload = {}): Promise<SaveExampleResult> {
   return request<SaveExampleResult>({
     url: `/chat/messages/${messageId}/save-example`,
+    method: 'post',
+    data: payload,
+    silent: true,
+  })
+}
+
+/** 标记待优化：把 AI 回复提交给管理员审查（userNote 必填） */
+export function submitChatReview(messageId: number, payload: SubmitReviewPayload): Promise<SqlReviewItem> {
+  return request<SqlReviewItem>({
+    url: `/chat/messages/${messageId}/review`,
     method: 'post',
     data: payload,
     silent: true,

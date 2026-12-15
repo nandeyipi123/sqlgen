@@ -88,6 +88,11 @@ def list_chat_logs(request: Request):
             "size": ("size",),
             "exec_status": ("execStatus", "exec_status"),
             "ds_id": ("dsId", "ds_id"),
+            "message_id": ("messageId", "message_id"),
+            "operator_name": ("operatorName", "operator_name"),
+            "date_from": ("dateFrom", "date_from"),
+            "date_to": ("dateTo", "date_to"),
+            "keyword": ("keyword",),
         },
     )
     return api_success(
@@ -96,5 +101,10 @@ def list_chat_logs(request: Request):
             filters.int("size", 20) or 20,
             filters.str("exec_status"),
             ensure_ds_id(filters.int("ds_id")),
+            message_id=filters.int("message_id"),
+            operator_name=filters.str("operator_name"),
+            date_from=filters.str("date_from"),
+            date_to=filters.str("date_to"),
+            keyword=filters.str("keyword"),
         )
     )
