@@ -125,8 +125,10 @@ onMounted(() => {
           </el-tag>
         </el-tooltip>
         <el-divider direction="vertical" />
-        <el-icon class="operator-icon"><UserFilled /></el-icon>
-        <span class="operator-name">{{ auth.operatorName !== '' ? auth.operatorName : '未命名使用人' }}</span>
+        <div class="operator-pill">
+          <el-icon class="operator-icon"><UserFilled /></el-icon>
+          <span class="operator-name">{{ auth.operatorName !== '' ? auth.operatorName : '未命名使用人' }}</span>
+        </div>
         <el-button link type="primary" :icon="Setting" @click="goAdmin">管理入口</el-button>
         <el-button link :icon="SwitchButton" @click="handleLogout">退出</el-button>
       </div>
@@ -154,15 +156,17 @@ onMounted(() => {
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding: 0 20px;
+  padding: 0 24px;
   background: var(--sqlgen-panel);
   border-bottom: 1px solid var(--sqlgen-border);
+  box-shadow: 0 1px 2px rgb(15 23 42 / 3%);
+  z-index: 10;
 }
 
 .header-left {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 28px;
   min-width: 0;
 }
 
@@ -181,10 +185,11 @@ onMounted(() => {
   justify-content: center;
   width: 34px;
   height: 34px;
-  border-radius: 8px;
-  background: var(--sqlgen-accent);
+  border-radius: 9px;
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  box-shadow: 0 3px 10px rgb(37 99 235 / 26%);
   color: #fff;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
   letter-spacing: 0.5px;
 }
@@ -192,32 +197,51 @@ onMounted(() => {
 .brand-text {
   display: flex;
   flex-direction: column;
-  line-height: 1.25;
+  line-height: 1.2;
 }
 
 .brand-text strong {
   font-size: 16px;
+  font-weight: 700;
+  color: var(--sqlgen-text);
+  letter-spacing: -0.01em;
 }
 
 .brand-text small {
-  font-size: 12px;
+  font-size: 11.5px;
   color: var(--sqlgen-text-muted);
+  margin-top: 1px;
 }
 
 .header-menu {
   height: var(--sqlgen-header-height);
   border-bottom: none;
+  --el-menu-active-color: var(--sqlgen-accent);
+  --el-menu-hover-text-color: var(--sqlgen-accent);
+  --el-menu-hover-bg-color: transparent;
 }
 
 .header-menu :deep(.el-menu-item) {
   height: var(--sqlgen-header-height);
   line-height: var(--sqlgen-header-height);
+  padding: 0 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--sqlgen-text-secondary);
+  border-bottom: 2px solid transparent;
+}
+
+.header-menu :deep(.el-menu-item.is-active) {
+  color: var(--sqlgen-accent);
+  font-weight: 600;
+  border-bottom-color: var(--sqlgen-accent);
+  background: transparent;
 }
 
 .header-right {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   flex: 0 0 auto;
 }
 
@@ -225,8 +249,19 @@ onMounted(() => {
   cursor: pointer;
 }
 
+.operator-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--sqlgen-bg-subtle);
+  border: 1px solid var(--sqlgen-border-subtle);
+}
+
 .operator-icon {
   color: var(--sqlgen-text-muted);
+  font-size: 14px;
 }
 
 .operator-name {
@@ -234,22 +269,25 @@ onMounted(() => {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  font-size: 13px;
   font-weight: 500;
+  color: var(--sqlgen-text);
 }
 
 .front-main {
   flex: 1 1 auto;
   min-height: 0;
   overflow: auto;
+  background: var(--sqlgen-bg);
 }
 
 .front-footer {
   flex: 0 0 auto;
-  padding: 6px 0;
+  padding: 7px 0;
   text-align: center;
   font-size: 12px;
   color: var(--sqlgen-text-muted);
   background: var(--sqlgen-panel);
-  border-top: 1px solid var(--sqlgen-border);
+  border-top: 1px solid var(--sqlgen-border-subtle);
 }
 </style>

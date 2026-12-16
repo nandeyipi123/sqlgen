@@ -260,44 +260,64 @@ onMounted(async () => {
 .stat-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-  margin-bottom: 16px;
+  gap: 16px;
+  margin-bottom: 18px;
 }
 
 .stat-grid.small {
-  margin-top: 16px;
+  margin-top: 18px;
 }
 
 .stat-card {
   position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #2563eb 0%, #60a5fa 100%);
+  opacity: 0.75;
+}
+
+.stat-grid.small .stat-card::before {
+  background: linear-gradient(90deg, #94a3b8 0%, #cbd5e1 100%);
+  opacity: 0.6;
 }
 
 .stat-label {
-  font-size: 12px;
+  font-size: 12.5px;
+  font-weight: 500;
   color: var(--sqlgen-text-muted);
 }
 
 .stat-value {
-  margin-top: 6px;
-  font-size: 26px;
-  font-weight: 600;
-  line-height: 1.2;
+  margin-top: 8px;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--sqlgen-text);
   font-variant-numeric: tabular-nums;
 }
 
 .stat-value.small {
-  font-size: 20px;
+  font-size: 22px;
 }
 
 .stat-unit {
   margin-left: 4px;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 400;
   color: var(--sqlgen-text-muted);
 }
 
 .stat-hint {
-  margin-top: 6px;
+  margin-top: 8px;
   font-size: 12px;
   color: var(--sqlgen-text-muted);
 }
@@ -322,13 +342,14 @@ onMounted(async () => {
 .card-title-text {
   font-size: 15px;
   font-weight: 600;
+  color: var(--sqlgen-text);
 }
 
 .review-progress-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
   font-size: 13px;
 }
 
@@ -337,8 +358,8 @@ onMounted(async () => {
 }
 
 .review-tip {
-  margin: 10px 0 12px;
-  font-size: 12px;
+  margin: 12px 0 14px;
+  font-size: 12.5px;
   line-height: 1.6;
   color: var(--sqlgen-text-muted);
 }
@@ -354,38 +375,53 @@ onMounted(async () => {
 }
 
 .mode-info .quick-action {
-  margin-top: 12px;
+  margin-top: 14px;
 }
 
 .entry-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 16px;
+  gap: 16px;
+  margin-top: 18px;
 }
 
 .entry-card {
   cursor: pointer;
 }
 
+.entry-card:hover {
+  transform: translateY(-2px);
+}
+
 .entry-card :deep(.el-card__body) {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
+  padding: 16px 18px;
 }
 
 .entry-icon {
-  font-size: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 22px;
   color: var(--sqlgen-accent);
+  background: var(--sqlgen-accent-soft);
+  flex: 0 0 auto;
 }
 
 .entry-title {
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 600;
+  color: var(--sqlgen-text);
 }
 
 .entry-desc {
-  margin-top: 2px;
+  margin-top: 3px;
   font-size: 12px;
   color: var(--sqlgen-text-muted);
 }

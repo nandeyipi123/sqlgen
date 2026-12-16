@@ -1,15 +1,46 @@
-/* 全局基础样式：内部工具风格，信息密度高、干净、不花哨 */
+/* 全局设计系统：简洁现代的数据工作台风格，统一间距、圆角、阴影与层次 */
 
 :root {
-  --sqlgen-header-height: 56px;
-  --sqlgen-bg: #f4f6f9;
+  --sqlgen-header-height: 60px;
+  --sqlgen-bg: #f4f7fb;
+  --sqlgen-bg-subtle: #f8fafc;
   --sqlgen-panel: #ffffff;
-  --sqlgen-border: #e4e7ed;
-  --sqlgen-text: #303133;
-  --sqlgen-text-secondary: #606266;
-  --sqlgen-text-muted: #909399;
-  --sqlgen-accent: #1f5fbf;
-  --sqlgen-accent-soft: #ecf2fb;
+  --sqlgen-border: #e2e8f0;
+  --sqlgen-border-subtle: #eef2f6;
+  --sqlgen-text: #0f172a;
+  --sqlgen-text-secondary: #475569;
+  --sqlgen-text-muted: #64748b;
+  --sqlgen-accent: #2563eb;
+  --sqlgen-accent-hover: #1d4ed8;
+  --sqlgen-accent-soft: #eff6ff;
+  --sqlgen-accent-border: #bfdbfe;
+  --sqlgen-radius-sm: 8px;
+  --sqlgen-radius-md: 12px;
+  --sqlgen-radius-lg: 14px;
+  --sqlgen-shadow-xs: 0 1px 2px rgb(15 23 42 / 4%);
+  --sqlgen-shadow-sm: 0 1px 3px rgb(15 23 42 / 5%), 0 4px 12px rgb(15 23 42 / 3%);
+  --sqlgen-shadow-md: 0 6px 20px rgb(15 23 42 / 8%);
+
+  /* 对齐 Element Plus 主题色与圆角 */
+  --el-color-primary: #2563eb;
+  --el-color-primary-light-3: #60a5fa;
+  --el-color-primary-light-5: #93c5fd;
+  --el-color-primary-light-7: #bfdbfe;
+  --el-color-primary-light-8: #dbeafe;
+  --el-color-primary-light-9: #eff6ff;
+  --el-color-primary-dark-2: #1d4ed8;
+  --el-text-color-primary: #0f172a;
+  --el-text-color-regular: #334155;
+  --el-text-color-secondary: #64748b;
+  --el-border-color: #dbe3ee;
+  --el-border-color-light: #e2e8f0;
+  --el-border-color-lighter: #edf2f7;
+  --el-bg-color-page: #f4f7fb;
+  --el-fill-color-light: #f8fafc;
+  --el-fill-color-lighter: #f8fafc;
+  --el-border-radius-base: 8px;
+  --el-font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+
   color-scheme: light;
 }
 
@@ -25,11 +56,12 @@ body,
 }
 
 body {
-  font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+  font-family: var(--el-font-family);
   font-size: 14px;
   color: var(--sqlgen-text);
   background: var(--sqlgen-bg);
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 a {
@@ -41,53 +73,193 @@ a:hover {
   text-decoration: underline;
 }
 
-/* 页面通用容器：限宽 + 统一留白 */
+/* ---------- 页面通用容器 ---------- */
+/* 前台无侧边栏：宽屏适度居中 */
 .page-container {
   width: 100%;
-  max-width: 1440px;
+  max-width: 1520px;
   margin: 0 auto;
-  padding: 20px 24px 32px;
+  padding: 24px 28px 36px;
+}
+
+/* 管理端已有左侧导航栏：右侧工作区统一全宽铺满，彻底消除各页宽窄割裂 */
+.admin-content .page-container {
+  max-width: none;
+  margin: 0;
+  padding: 20px 24px 28px;
+}
+
+/* 全高流式工作台页面（表池 / 字段字典 / 枚举值）：统一外边距与占满视口高度 */
+.admin-full-page {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 20px 24px 24px;
 }
 
 .page-header {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
 }
 
 .page-title {
   margin: 0;
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--sqlgen-text);
 }
 
 .page-subtitle {
-  margin: 4px 0 0;
+  margin: 5px 0 0;
   font-size: 13px;
+  line-height: 1.55;
   color: var(--sqlgen-text-muted);
 }
 
 /* 代码 / 等宽内容 */
 .mono {
-  font-family: 'Cascadia Mono', Consolas, 'Courier New', monospace;
+  font-family: 'Cascadia Mono', 'JetBrains Mono', Consolas, 'Courier New', monospace;
 }
 
-/* 全局滚动条（内部工具，细一点不占地方） */
+/* ---------- Element Plus 全局精致化 ---------- */
+.el-card {
+  border-radius: var(--sqlgen-radius-md);
+  border: 1px solid var(--sqlgen-border);
+  box-shadow: var(--sqlgen-shadow-xs);
+  background: var(--sqlgen-panel);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.el-card.is-hover-shadow:hover {
+  border-color: var(--sqlgen-accent-border);
+  box-shadow: var(--sqlgen-shadow-sm);
+}
+
+.el-card__header {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--sqlgen-border-subtle);
+}
+
+.el-card__body {
+  padding: 18px 20px;
+}
+
+/* 表格：清爽现代的表头与舒适行高 */
+.el-table {
+  --el-table-header-bg-color: #f8fafc;
+  --el-table-header-text-color: #334155;
+  --el-table-row-hover-bg-color: #f8fafc;
+  --el-table-border-color: #edf2f7;
+  border-radius: 8px;
+}
+
+.el-table th.el-table__cell {
+  font-weight: 600;
+  font-size: 12.5px;
+  letter-spacing: 0.01em;
+  padding: 10px 0;
+}
+
+.el-table td.el-table__cell {
+  padding: 9px 0;
+}
+
+.el-table--border {
+  border-color: #e6ecf4;
+}
+
+/* 按钮 / 标签 / 弹窗 / 抽屉 */
+.el-button {
+  border-radius: var(--sqlgen-radius-sm);
+  font-weight: 500;
+}
+
+.el-button.is-link {
+  font-weight: 500;
+}
+
+.el-tag {
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+.el-alert {
+  border-radius: 10px;
+  border: 1px solid transparent;
+}
+
+.el-alert--info.is-light {
+  background-color: #f0f6ff;
+  border-color: #dbeafe;
+  color: #334155;
+}
+
+.el-dialog {
+  border-radius: var(--sqlgen-radius-lg);
+  box-shadow: 0 20px 50px rgb(15 23 42 / 16%);
+  overflow: hidden;
+}
+
+.el-dialog__header {
+  padding: 18px 22px 14px;
+  margin-right: 0;
+  border-bottom: 1px solid var(--sqlgen-border-subtle);
+}
+
+.el-dialog__title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--sqlgen-text);
+}
+
+.el-dialog__body {
+  padding: 18px 22px;
+}
+
+.el-dialog__footer {
+  padding: 12px 22px 16px;
+  border-top: 1px solid var(--sqlgen-border-subtle);
+}
+
+.el-drawer__header {
+  margin-bottom: 0;
+  padding: 18px 22px 14px;
+  border-bottom: 1px solid var(--sqlgen-border-subtle);
+  color: var(--sqlgen-text);
+  font-weight: 600;
+}
+
+.el-drawer__body {
+  padding: 18px 22px;
+}
+
+.el-drawer__footer {
+  padding: 12px 22px;
+  border-top: 1px solid var(--sqlgen-border-subtle);
+  background: #fbfcfe;
+}
+
+/* 全局滚动条 */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #c7ccd6;
-  border-radius: 4px;
+  background: #cbd5e1;
+  border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #a8b0be;
+  background: #94a3b8;
 }
 
 ::-webkit-scrollbar-track {

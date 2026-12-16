@@ -167,12 +167,12 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="page-container">
+  <div class="admin-full-page table-pool-page">
     <div class="page-header">
       <div>
         <h2 class="page-title">表池管理</h2>
         <p class="page-subtitle">
-          池里的表会被注入模型提示词：池越大模型越可能找对表，但 token 成本也越高（建议核心池 50~150 张）。
+          池里的表会被注入模型提示词：建议核心池保持 50~150 张高频业务表，兼顾找表准确率与 token 成本。
         </p>
       </div>
       <div class="header-actions">
@@ -191,7 +191,7 @@ onMounted(async () => {
       description="表池接口开发中，页面已按契约实现，接口就绪后刷新即可。"
     />
 
-    <el-card shadow="never" class="summary-card">
+    <el-card shadow="never" class="control-card">
       <div class="pool-summary">
         <div class="pool-stat">
           <span class="pool-stat-label">当前核心池</span>
@@ -218,9 +218,9 @@ onMounted(async () => {
           </el-button>
         </div>
       </div>
-    </el-card>
 
-    <el-card shadow="never" class="filter-card">
+      <div class="control-divider" />
+
       <div class="filter-bar">
         <el-input
           v-model="keyword"
@@ -230,51 +230,54 @@ onMounted(async () => {
           placeholder="搜索表名 / 中文名 / 表注释"
         />
         <span class="prefix-label">前缀筛选</span>
-        <el-button
-          v-for="item in PREFIX_OPTIONS"
-          :key="item"
-          size="small"
-          :type="prefix === item ? 'primary' : 'default'"
-          :plain="prefix === item"
-          @click="togglePrefix(item)"
-        >
-          {{ item }}*
-        </el-button>
-        <el-button v-if="prefix !== ''" size="small" :icon="Minus" @click="prefix = ''">清除前缀</el-button>
-        <span class="count-hint">筛选结果 {{ filteredTables.length }} 张</span>
+        <div class="prefix-group">
+          <el-button
+            v-for="item in PREFIX_OPTIONS"
+            :key="item"
+            size="small"
+            :type="prefix === item ? 'primary' : 'default'"
+            :plain="prefix === item"
+            @click="togglePrefix(item)"
+          >
+            {{ item }}*
+          </el-button>
+          <el-button v-if="prefix !== ''" size="small" :icon="Minus" @click="prefix = ''">清除</el-button>
+        </div>
+        <span class="count-hint">共筛选出 <strong>{{ filteredTables.length }}</strong> 张表</span>
       </div>
     </el-card>
 
-    <el-card shadow="never">
+    <div class="table-panel">
       <el-table
         v-loading="loading"
         :data="filteredTables"
         size="small"
         border
         row-key="id"
-        max-height="600"
+        height="100%"
+        class="pool-table"
         :empty-text="kbEmptyText(kb.kbName(kb.currentKbId), '表') + '，请确认顶部选择的知识库是否正确'"
         @selection-change="handleSelectionChange"
       >
-        <el-table-column type="selection" width="42" />
-        <el-table-column label="表名" min-width="200">
+        <el-table-column type="selection" width="44" />
+        <el-table-column label="表名" min-width="220">
           <template #default="{ row }">
             <span class="mono table-name">{{ row.tableName }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="中文名" min-width="220">
+        <el-table-column label="中文名" min-width="260">
           <template #default="{ row }">
             <InlineTableNameEdit :table="row as AdminDictTable" @updated="onTableNameUpdated" />
           </template>
         </el-table-column>
-        <el-table-column prop="columnCount" label="字段数" width="80" align="center" />
-        <el-table-column label="核心池" width="100" align="center">
+        <el-table-column prop="columnCount" label="字段数" width="90" align="center" />
+        <el-table-column label="核心池" width="110" align="center">
           <template #default="{ row }">
             <el-tag v-if="row.poolStatus === 1" type="success" size="small" effect="plain">在池</el-tag>
             <el-tag v-else type="info" size="small" effect="plain">未纳入</el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="来源" width="120" align="center">
+        <el-table-column label="来源" width="130" align="center">
           <template #default="{ row }">
             <el-tooltip :content="row.source ?? '—'" placement="top">
               <el-tag size="small" effect="plain">{{ sourceLabel(row.source) }}</el-tag>
@@ -306,11 +309,15 @@ onMounted(async () => {
           </template>
         </el-table-column>
       </el-table>
-    </el-card>
+    </div>
   </div>
 </template>
 
 <style scoped>
+.table-pool-page {
+  overflow: hidden;
+}
+
 .header-actions {
   display: flex;
   align-items: center;
@@ -318,17 +325,23 @@ onMounted(async () => {
 }
 
 .pending-alert {
+  flex: 0 0 auto;
   margin-bottom: 14px;
 }
 
-.summary-card {
-  margin-bottom: 14px;
+.control-card {
+  flex: 0 0 auto;
+  margin-bottom: 16px;
+}
+
+.control-card :deep(.el-card__body) {
+  padding: 14px 20px;
 }
 
 .pool-summary {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 20px;
   flex-wrap: wrap;
 }
 
@@ -340,27 +353,33 @@ onMounted(async () => {
 
 .pool-stat-label {
   font-size: 13px;
+  font-weight: 500;
   color: var(--sqlgen-text-secondary);
 }
 
 .pool-stat-value {
   font-size: 26px;
-  font-weight: 600;
+  font-weight: 700;
+  line-height: 1;
   color: var(--sqlgen-accent);
   font-variant-numeric: tabular-nums;
 }
 
 .pool-stat-unit {
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--sqlgen-text-muted);
 }
 
 .pool-tip {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 6px;
+  padding: 4px 10px;
   font-size: 12px;
-  color: var(--sqlgen-text-muted);
+  color: var(--sqlgen-text-secondary);
+  background: var(--sqlgen-bg-subtle);
+  border: 1px solid var(--sqlgen-border-subtle);
+  border-radius: 999px;
 }
 
 .pool-actions {
@@ -369,34 +388,64 @@ onMounted(async () => {
   gap: 8px;
 }
 
-.filter-card {
-  margin-bottom: 14px;
+.control-divider {
+  height: 1px;
+  margin: 12px 0;
+  background: var(--sqlgen-border-subtle);
 }
 
 .filter-bar {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   flex-wrap: wrap;
 }
 
 .filter-input {
-  width: 300px;
+  width: 320px;
 }
 
 .prefix-label {
-  margin-left: 6px;
+  margin-left: 4px;
   font-size: 12px;
   color: var(--sqlgen-text-muted);
+}
+
+.prefix-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
 }
 
 .count-hint {
   margin-left: auto;
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--sqlgen-text-muted);
+}
+
+.count-hint strong {
+  color: var(--sqlgen-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.table-panel {
+  flex: 1 1 auto;
+  min-height: 260px;
+  background: var(--sqlgen-panel);
+  border: 1px solid var(--sqlgen-border);
+  border-radius: var(--sqlgen-radius-md);
+  box-shadow: var(--sqlgen-shadow-xs);
+  overflow: hidden;
+}
+
+.pool-table {
+  width: 100%;
+  height: 100%;
 }
 
 .table-name {
   font-weight: 600;
+  color: var(--sqlgen-text);
 }
 </style>

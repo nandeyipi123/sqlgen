@@ -320,7 +320,29 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="dict-review-page">
+  <div class="admin-full-page dict-review-page">
+    <div class="page-header">
+      <div>
+        <h2 class="page-title">字段字典审核</h2>
+        <div class="toolbar-summary">
+          <el-tag size="small" type="info" effect="plain">知识库：{{ kb.kbName(kb.currentKbId) }}</el-tag>
+          <span>共 <strong>{{ tables.length }}</strong> 张表</span>
+          <el-divider direction="vertical" />
+          <span>
+            待审字段
+            <strong class="pending-count">{{ pendingFieldTotal }}</strong>
+            <span class="muted"> / {{ tables.reduce((sum, item) => sum + item.columnCount, 0) }}</span>
+          </span>
+        </div>
+      </div>
+      <div class="toolbar-actions">
+        <el-button :icon="Refresh" :loading="tablesLoading || columnsLoading" @click="refreshAll">刷新</el-button>
+        <el-button type="primary" :icon="MagicStick" :loading="aiLoading" @click="handleAiSuggest">
+          AI 生成中文名草案
+        </el-button>
+      </div>
+    </div>
+
     <el-alert
       v-if="pending"
       class="pending-alert"
@@ -330,25 +352,6 @@ onMounted(async () => {
       title="接口开发中"
       description="字段字典接口尚未上线，页面已按 docs/04 §5.2 契约实现，接口就绪后刷新即可。"
     />
-
-    <div class="review-toolbar">
-      <div class="toolbar-summary">
-        <el-tag size="small" type="info" effect="plain">知识库：{{ kb.kbName(kb.currentKbId) }}</el-tag>
-        <span>共 <strong>{{ tables.length }}</strong> 张表</span>
-        <el-divider direction="vertical" />
-        <span>
-          待审字段
-          <strong class="pending-count">{{ pendingFieldTotal }}</strong>
-          <span class="muted"> / {{ tables.reduce((sum, item) => sum + item.columnCount, 0) }}</span>
-        </span>
-      </div>
-      <div class="toolbar-actions">
-        <el-button :icon="Refresh" :loading="tablesLoading || columnsLoading" @click="refreshAll">刷新</el-button>
-        <el-button type="primary" :icon="MagicStick" :loading="aiLoading" @click="handleAiSuggest">
-          AI 生成中文名草案
-        </el-button>
-      </div>
-    </div>
 
     <div class="review-body">
       <!-- 左侧表列表 -->
@@ -543,36 +546,27 @@ onMounted(async () => {
 
 <style scoped>
 .dict-review-page {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  padding: 16px 20px 20px;
-  min-height: 0;
+  overflow: hidden;
 }
 
 .pending-alert {
-  margin-bottom: 12px;
-}
-
-.review-toolbar {
   flex: 0 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .toolbar-summary {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 8px;
+  margin-top: 6px;
   font-size: 13px;
   color: var(--sqlgen-text-secondary);
+  flex-wrap: wrap;
 }
 
 .pending-count {
-  color: var(--el-color-warning);
+  color: var(--el-color-warning-dark-2);
+  font-variant-numeric: tabular-nums;
 }
 
 .muted {
@@ -594,19 +588,20 @@ onMounted(async () => {
 }
 
 .table-panel {
-  flex: 0 0 280px;
+  flex: 0 0 296px;
   display: flex;
   flex-direction: column;
   min-height: 0;
   background: var(--sqlgen-panel);
   border: 1px solid var(--sqlgen-border);
-  border-radius: 8px;
+  border-radius: var(--sqlgen-radius-md);
+  box-shadow: var(--sqlgen-shadow-xs);
   overflow: hidden;
 }
 
 .table-search {
-  padding: 10px;
-  border-bottom: 1px solid var(--sqlgen-border);
+  padding: 12px;
+  border-bottom: 1px solid var(--sqlgen-border-subtle);
 }
 
 .table-list-empty {
@@ -619,7 +614,7 @@ onMounted(async () => {
 .table-list {
   flex: 1 1 auto;
   overflow-y: auto;
-  padding: 6px;
+  padding: 8px;
 }
 
 .table-item {
@@ -627,23 +622,23 @@ onMounted(async () => {
   flex-direction: column;
   gap: 4px;
   width: 100%;
-  padding: 8px 10px;
+  padding: 9px 11px;
   margin-bottom: 4px;
   text-align: left;
   background: transparent;
   border: 1px solid transparent;
-  border-radius: 6px;
+  border-radius: 8px;
   cursor: pointer;
-  transition: all 0.12s;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
 }
 
 .table-item:hover {
-  background: #f4f6f9;
+  background: var(--sqlgen-bg-subtle);
 }
 
 .table-item.is-active {
   background: var(--sqlgen-accent-soft);
-  border-color: #c7d8f2;
+  border-color: var(--sqlgen-accent-border);
 }
 
 .table-item-main {
@@ -686,7 +681,8 @@ onMounted(async () => {
   min-height: 0;
   background: var(--sqlgen-panel);
   border: 1px solid var(--sqlgen-border);
-  border-radius: 8px;
+  border-radius: var(--sqlgen-radius-md);
+  box-shadow: var(--sqlgen-shadow-xs);
   overflow: hidden;
 }
 
@@ -697,8 +693,8 @@ onMounted(async () => {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 10px;
-  padding: 10px 14px;
-  border-bottom: 1px solid var(--sqlgen-border);
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--sqlgen-border-subtle);
 }
 
 .field-title {

@@ -53,7 +53,7 @@ const expanded = ref(false)
 
 /** 明显更强的 SQL 语法高亮（关键字/字符串/数字/注释/类型/操作符） */
 const sqlHighlightStyle = HighlightStyle.define([
-  { tag: tags.keyword, color: '#1f5fbf', fontWeight: '600' },
+  { tag: tags.keyword, color: '#2563eb', fontWeight: '600' },
   { tag: tags.string, color: '#0a7c42' },
   { tag: tags.number, color: '#b45309' },
   { tag: tags.comment, color: '#8a94a6', fontStyle: 'italic' },
@@ -239,9 +239,9 @@ function downloadSql(): void {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 6px 16px;
-  background: #f2f5f9;
-  border-bottom: 1px solid var(--sqlgen-border);
+  padding: 8px 18px;
+  background: var(--sqlgen-bg-subtle);
+  border-bottom: 1px solid var(--sqlgen-border-subtle);
 }
 
 .sql-toolbar-left {

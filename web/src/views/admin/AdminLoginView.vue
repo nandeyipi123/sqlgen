@@ -114,19 +114,19 @@ async function handleSubmit(): Promise<void> {
   justify-content: center;
   padding: 24px;
   background:
-    radial-gradient(circle at 20% 20%, #f3ead9 0, transparent 45%),
-    radial-gradient(circle at 80% 80%, #e8ecf2 0, transparent 45%),
+    radial-gradient(circle at 20% 20%, #dbeafe 0, transparent 45%),
+    radial-gradient(circle at 80% 80%, #e2e8f0 0, transparent 45%),
     var(--sqlgen-bg);
 }
 
 .admin-login-panel {
   width: 100%;
-  max-width: 400px;
-  padding: 32px;
+  max-width: 410px;
+  padding: 34px;
   background: var(--sqlgen-panel);
   border: 1px solid var(--sqlgen-border);
-  border-radius: 12px;
-  box-shadow: 0 8px 28px rgb(31 39 51 / 8%);
+  border-radius: 16px;
+  box-shadow: 0 14px 36px rgb(15 23 42 / 8%);
 }
 
 .panel-brand {
@@ -142,10 +142,11 @@ async function handleSubmit(): Promise<void> {
   justify-content: center;
   width: 44px;
   height: 44px;
-  border-radius: 10px;
-  background: #d98b2b;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  box-shadow: 0 6px 16px rgb(15 23 42 / 22%);
   color: #fff;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
 }
 

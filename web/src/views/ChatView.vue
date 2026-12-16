@@ -1539,25 +1539,27 @@ onBeforeUnmount(() => {
 
 .chat-inner {
   width: 100%;
-  max-width: 1080px;
+  max-width: 1140px;
   margin: 0 auto;
-  padding: 20px 24px 28px;
+  padding: 24px 28px 32px;
 }
 
 /* 空态 */
 .chat-empty {
-  padding: 56px 0 24px;
+  padding: 64px 0 28px;
   text-align: center;
 }
 
 .empty-title {
-  font-size: 20px;
-  font-weight: 600;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--sqlgen-text);
 }
 
 .empty-desc {
-  margin: 8px 0 20px;
-  font-size: 13px;
+  margin: 8px 0 24px;
+  font-size: 13.5px;
   color: var(--sqlgen-text-muted);
 }
 
@@ -1569,48 +1571,52 @@ onBeforeUnmount(() => {
 }
 
 .example-chip {
-  padding: 7px 14px;
+  padding: 8px 16px;
   font-size: 13px;
   color: var(--sqlgen-text-secondary);
   background: var(--sqlgen-panel);
   border: 1px solid var(--sqlgen-border);
   border-radius: 999px;
+  box-shadow: var(--sqlgen-shadow-xs);
   cursor: pointer;
-  transition: all 0.15s;
+  transition: all 0.16s ease;
 }
 
 .example-chip:hover {
   color: var(--sqlgen-accent);
-  border-color: var(--sqlgen-accent);
+  border-color: var(--sqlgen-accent-border);
   background: var(--sqlgen-accent-soft);
+  transform: translateY(-1px);
+  box-shadow: var(--sqlgen-shadow-sm);
 }
 
 /* 消息流 */
 .chat-turn {
-  margin-bottom: 22px;
+  margin-bottom: 24px;
 }
 
 .user-row {
   display: flex;
   justify-content: flex-end;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .user-bubble {
-  max-width: 74%;
-  padding: 9px 14px;
+  max-width: 76%;
+  padding: 10px 16px;
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.65;
   color: #fff;
   white-space: pre-wrap;
   word-break: break-word;
-  background: var(--sqlgen-accent);
-  border-radius: 12px 12px 2px 12px;
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  box-shadow: 0 3px 10px rgb(37 99 235 / 20%);
+  border-radius: 14px 14px 3px 14px;
 }
 
 .assistant-row {
   display: flex;
-  gap: 10px;
+  gap: 12px;
 }
 
 .assistant-avatar {
@@ -1618,13 +1624,14 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   margin-top: 2px;
-  border-radius: 8px;
+  border-radius: 9px;
   background: var(--sqlgen-accent-soft);
+  border: 1px solid var(--sqlgen-accent-border);
   color: var(--sqlgen-accent);
-  font-size: 10px;
+  font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.5px;
 }
@@ -1636,10 +1643,11 @@ onBeforeUnmount(() => {
 
 /* 生成中 */
 .pending-card {
-  padding: 14px 16px;
+  padding: 16px 18px;
   background: var(--sqlgen-panel);
   border: 1px solid var(--sqlgen-border);
-  border-radius: 10px;
+  border-radius: var(--sqlgen-radius-md);
+  box-shadow: var(--sqlgen-shadow-xs);
 }
 
 .pending-hint {
@@ -1653,7 +1661,8 @@ onBeforeUnmount(() => {
   overflow: hidden;
   background: var(--sqlgen-panel);
   border: 1px solid var(--sqlgen-border);
-  border-radius: 10px;
+  border-radius: var(--sqlgen-radius-md);
+  box-shadow: var(--sqlgen-shadow-xs);
 }
 
 .card-header {
@@ -1661,8 +1670,8 @@ onBeforeUnmount(() => {
   align-items: center;
   flex-wrap: wrap;
   gap: 10px;
-  padding: 10px 16px;
-  border-bottom: 1px solid var(--sqlgen-border);
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--sqlgen-border-subtle);
 }
 
 /* O9：语义告警条（warnings / nullColumns） */
@@ -1945,17 +1954,18 @@ onBeforeUnmount(() => {
 /* 输入区 */
 .chat-composer {
   flex: 0 0 auto;
-  padding: 10px 24px 12px;
+  padding: 12px 28px 14px;
   background: var(--sqlgen-panel);
   border-top: 1px solid var(--sqlgen-border);
+  box-shadow: 0 -2px 10px rgb(15 23 42 / 3%);
 }
 
 /* ---------- 提问模板（M17） ---------- */
 .question-template {
-  max-width: 1080px;
+  max-width: 1140px;
   margin: 0 auto 10px;
   padding: 10px 14px;
-  background: #f8fafc;
+  background: var(--sqlgen-bg-subtle);
   border: 1px solid var(--sqlgen-border);
   border-radius: 10px;
 }
@@ -2013,7 +2023,7 @@ onBeforeUnmount(() => {
 }
 
 .composer-box {
-  max-width: 1080px;
+  max-width: 1140px;
   margin: 0 auto;
 }
 

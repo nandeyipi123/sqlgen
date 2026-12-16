@@ -417,23 +417,25 @@ onMounted(() => {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 16px;
+  padding: 18px;
   text-align: left;
   background: #fbfcfe;
   border: 1.5px solid var(--sqlgen-border);
-  border-radius: 10px;
+  border-radius: var(--sqlgen-radius-md);
   cursor: pointer;
-  transition: all 0.15s;
+  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
 }
 
 .mode-card:hover {
-  border-color: #a9c4e8;
+  border-color: var(--sqlgen-accent-border);
+  transform: translateY(-1px);
+  box-shadow: var(--sqlgen-shadow-xs);
 }
 
 .mode-card.is-selected {
   border-color: var(--sqlgen-accent);
   background: var(--sqlgen-accent-soft);
-  box-shadow: 0 2px 10px rgb(31 95 191 / 10%);
+  box-shadow: 0 4px 14px rgb(37 99 235 / 12%);
 }
 
 .mode-head {

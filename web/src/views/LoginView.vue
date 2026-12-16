@@ -227,8 +227,9 @@ onMounted(() => {
   justify-content: center;
   width: 48px;
   height: 48px;
-  border-radius: 12px;
-  background: var(--sqlgen-accent);
+  border-radius: 13px;
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  box-shadow: 0 6px 18px rgb(37 99 235 / 28%);
   color: #fff;
   font-size: 16px;
   font-weight: 700;
@@ -289,9 +290,9 @@ onMounted(() => {
 .login-panel {
   background: var(--sqlgen-panel);
   border: 1px solid var(--sqlgen-border);
-  border-radius: 12px;
-  box-shadow: 0 8px 28px rgb(31 39 51 / 8%);
-  padding: 32px 32px 24px;
+  border-radius: 16px;
+  box-shadow: 0 14px 36px rgb(15 23 42 / 8%);
+  padding: 34px 34px 26px;
 }
 
 .panel-title {

@@ -516,14 +516,16 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="enums-page">
+  <div class="admin-full-page enums-page">
     <div class="page-header">
       <div>
-        <h2 class="page-title">枚举值</h2>
-        <p class="page-subtitle">把 01/02/03 翻译成「居民/商业/大工业」，模型才知道编码背后的业务含义。</p>
-        <el-tag class="kb-tag" size="small" type="info" effect="plain">知识库：{{ kb.kbName(kb.currentKbId) }}</el-tag>
+        <h2 class="page-title">枚举值管理</h2>
+        <p class="page-subtitle">
+          把 01/02/03 翻译成业务中文含义（确认后注入模型提示词，帮助准确理解编码语义）。
+        </p>
       </div>
       <div class="header-actions">
+        <el-tag size="small" type="info" effect="plain">知识库：{{ kb.kbName(kb.currentKbId) }}</el-tag>
         <el-radio-group v-model="mode" size="small" @change="handleModeChange">
           <el-radio-button value="field">按字段</el-radio-button>
           <el-radio-button value="code">按代码类型</el-radio-button>
@@ -531,15 +533,6 @@ onMounted(async () => {
         <el-button :icon="Refresh" :loading="loading || codeTypesLoading" @click="refreshCurrent">刷新</el-button>
       </div>
     </div>
-
-    <el-alert
-      class="explain-banner"
-      type="info"
-      show-icon
-      :closable="false"
-      title="这个页面是干什么的？"
-      description="枚举字段的取值（如供电所 YC/CN、客户状态 01/02/03）只有确认中文含义后才会注入提示词，模型才能正确翻译业务说法。"
-    />
 
     <el-alert
       v-if="pending"
@@ -931,21 +924,12 @@ onMounted(async () => {
 }
 
 .enums-page {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  min-height: 0;
-  padding: 16px 20px 20px;
-}
-
-.explain-banner {
-  flex: 0 0 auto;
-  margin-bottom: 12px;
+  overflow: hidden;
 }
 
 .pending-alert {
   flex: 0 0 auto;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .enums-body {
@@ -956,25 +940,26 @@ onMounted(async () => {
 }
 
 .field-panel {
-  flex: 0 0 300px;
+  flex: 0 0 310px;
   display: flex;
   flex-direction: column;
   min-height: 0;
   background: var(--sqlgen-panel);
   border: 1px solid var(--sqlgen-border);
-  border-radius: 8px;
+  border-radius: var(--sqlgen-radius-md);
+  box-shadow: var(--sqlgen-shadow-xs);
   overflow: hidden;
 }
 
 .field-search {
-  padding: 10px;
-  border-bottom: 1px solid var(--sqlgen-border);
+  padding: 12px;
+  border-bottom: 1px solid var(--sqlgen-border-subtle);
 }
 
 .field-list {
   flex: 1 1 auto;
   overflow-y: auto;
-  padding: 6px;
+  padding: 8px;
 }
 
 .field-item {
@@ -983,23 +968,23 @@ onMounted(async () => {
   justify-content: space-between;
   gap: 8px;
   width: 100%;
-  padding: 9px 10px;
+  padding: 9px 11px;
   margin-bottom: 4px;
   text-align: left;
   background: transparent;
   border: 1px solid transparent;
-  border-radius: 6px;
+  border-radius: 8px;
   cursor: pointer;
-  transition: background 0.12s;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
 }
 
 .field-item:hover {
-  background: #f4f6f9;
+  background: var(--sqlgen-bg-subtle);
 }
 
 .field-item.is-active {
   background: var(--sqlgen-accent-soft);
-  border-color: #c7d8f2;
+  border-color: var(--sqlgen-accent-border);
 }
 
 .field-main {
@@ -1010,7 +995,7 @@ onMounted(async () => {
 }
 
 .field-code {
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
   color: var(--sqlgen-accent);
 }
@@ -1031,7 +1016,8 @@ onMounted(async () => {
   min-height: 0;
   background: var(--sqlgen-panel);
   border: 1px solid var(--sqlgen-border);
-  border-radius: 8px;
+  border-radius: var(--sqlgen-radius-md);
+  box-shadow: var(--sqlgen-shadow-xs);
   overflow: hidden;
 }
 
@@ -1042,8 +1028,8 @@ onMounted(async () => {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 10px;
-  padding: 10px 14px;
-  border-bottom: 1px solid var(--sqlgen-border);
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--sqlgen-border-subtle);
 }
 
 .value-title {

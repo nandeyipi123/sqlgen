@@ -987,23 +987,23 @@ onMounted(async () => {
 }
 
 .question-card {
-  padding: 10px 12px;
-  font-size: 13px;
+  padding: 12px 14px;
+  font-size: 13.5px;
   line-height: 1.7;
   color: var(--sqlgen-text);
   background: #fff;
   border: 1px solid var(--sqlgen-border);
-  border-radius: 6px;
+  border-radius: 10px;
   white-space: pre-wrap;
   word-break: break-word;
 }
 
 .user-note-card {
   margin-top: 12px;
-  padding: 10px 12px;
-  background: #fff6e8;
-  border: 1px solid #f5d8a8;
-  border-radius: 6px;
+  padding: 12px 14px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 10px;
 }
 
 .user-note-head {
@@ -1015,14 +1015,14 @@ onMounted(async () => {
 }
 
 .user-note-title {
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
   color: #b45309;
 }
 
 .user-note-text {
   margin: 0;
-  font-size: 13px;
+  font-size: 13.5px;
   line-height: 1.7;
   color: var(--sqlgen-text);
   white-space: pre-wrap;
@@ -1031,34 +1031,34 @@ onMounted(async () => {
 
 .sql-block {
   margin: 0;
-  padding: 10px 12px;
+  padding: 12px 14px;
   max-height: 260px;
   overflow: auto;
-  font-size: 12px;
-  line-height: 1.6;
-  background: #fff;
+  font-size: 12.5px;
+  line-height: 1.65;
+  background: #f8fafc;
   border: 1px solid var(--sqlgen-border);
-  border-radius: 6px;
+  border-radius: 10px;
   white-space: pre-wrap;
   word-break: break-all;
 }
 
 .exec-error-block {
   margin: 0;
-  padding: 8px 10px;
-  font-size: 12px;
+  padding: 10px 12px;
+  font-size: 12.5px;
   line-height: 1.6;
-  color: var(--el-color-danger);
-  background: #fff4f2;
-  border: 1px solid #ffd6d0;
-  border-radius: 6px;
+  color: #b91c1c;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
   white-space: pre-wrap;
   word-break: break-all;
 }
 
 .quick-section {
-  background: #f6f9ff;
-  border-color: #d6e4f7;
+  background: var(--sqlgen-accent-soft);
+  border-color: var(--sqlgen-accent-border);
 }
 
 .quick-buttons {
