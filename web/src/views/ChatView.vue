@@ -94,11 +94,21 @@ const questionValidation = ref<StandardQuestionValidation | null>(null)
 /** 示例库没有 org_no 字段：保留自然语言提问，不强制标准格式 */
 const requireStandardQuestion = computed<boolean>(() => sessionKbId.value !== 1)
 
-const composerPlaceholder = computed<string>(() =>
-  requireStandardQuestion.value
-    ? '请按标准格式提问，例如：请查询组织编号为 5100120 下所有用户的欠费清单，包括列：供电单位、用户编号、欠费金额。'
-    : '用一句中文描述你要的数据，例如：上个月城东供电所的欠费客户清单',
+/** 当前会话已有成功生成的问答时，后续输入属于多轮追问（后端自动结合上下文补全，不做首轮格式硬校验） */
+const isFollowupTurn = computed<boolean>(
+  () =>
+    sessionId.value !== null &&
+    turns.value.some((t) => t.status === 'done' && t.message !== null && t.message.sql !== ''),
 )
+
+const composerPlaceholder = computed<string>(() => {
+  if (isFollowupTurn.value) {
+    return '继续追问微调，例如：加一列用户状态、把销户的去掉、换成组织编号 5100150...'
+  }
+  return requireStandardQuestion.value
+    ? '请按标准格式提问，例如：请查询组织编号为 5100120 下所有用户的欠费清单，包括列：供电单位、用户编号、欠费金额。'
+    : '用一句中文描述你要的数据，例如：上个月城东供电所的欠费客户清单'
+})
 
 /** 空态示例问题：营销库用标准格式示例，示例库用自然语言示例 */
 const exampleQuestions = computed<string[]>(() =>
@@ -138,7 +148,7 @@ async function applyTemplateFromValidation(): Promise<void> {
 }
 
 watch(
-  () => kb.currentKbId,
+  () => [kb.currentKbId, sessionId.value],
   () => {
     questionValidation.value = null
   },
@@ -467,8 +477,8 @@ function onMockScenarioChange(value: string | number | boolean | undefined): voi
 async function send(): Promise<void> {
   const text = question.value.trim()
   if (text === '' || running.value) return
-  // 非示例库：必须符合「组织编号 + 列清单」标准格式，否则不发送
-  if (requireStandardQuestion.value) {
+  // 非示例库首轮提问：必须符合「组织编号 + 列清单」标准格式；多轮追问放行交由后端 Query Rewrite 补全
+  if (requireStandardQuestion.value && !isFollowupTurn.value) {
     const result = validateStandardQuestion(text)
     questionValidation.value = result
     if (!result.valid) {
