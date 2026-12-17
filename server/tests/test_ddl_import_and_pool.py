@@ -7,6 +7,7 @@ from app.core.config import settings
 from app.core.db import PlatformSession
 from app.core.errors import BizError
 from app.models import ChatMessage, ChatSession, ColumnDict, SqlExample, TableDict
+from app.services import example_admin
 from app.services.ddl_parser import first_sentence, parse_create_table
 from app.services.schema_context import schema_context
 
@@ -284,12 +285,11 @@ def test_missing_tables_hints(client):
             db.add_all([user_msg, assistant])
             db.commit()
             session_id = session.id
-        user = _user_headers(client, operator)
-        saved = client.post(
-            f"/api/chat/messages/{assistant.id}/save-example", headers=user, json={}
-        ).json()
-        assert saved["code"] == 0, saved
-        assert "no_such_table_xyz" in saved["data"]["missingTables"]
+        saved = example_admin.save_from_message(
+            message_id=assistant.id, operator=operator
+        )
+        assert saved["exampleId"]
+        assert "no_such_table_xyz" in saved["missingTables"]
     finally:
         with PlatformSession() as db:
             if created_id is not None:

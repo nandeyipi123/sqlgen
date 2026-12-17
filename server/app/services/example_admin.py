@@ -347,7 +347,9 @@ def save_from_message(
         ).first()
 
         default_question = (
-            (user_message.question if user_message else None) or message.question or ""
+            (message.question or "").strip()
+            or (user_message.question if user_message else "")
+            or ""
         ).strip()
         question = (question_override or "").strip() or default_question
         if not question:

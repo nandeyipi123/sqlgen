@@ -11,10 +11,8 @@
  * mock 代码通过动态 import 引入，生产构建会被剔除。
  */
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
-import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import {
-  CollectionTag,
   CopyDocument,
   Delete,
   Expand,
@@ -27,7 +25,7 @@ import {
   Warning,
 } from '@element-plus/icons-vue'
 
-import { saveChatExample, streamChat, submitChatReview, verifyMessage } from '@/api/chat'
+import { streamChat, submitChatReview, verifyMessage } from '@/api/chat'
 import { isApiNotFound, toErrorMessage } from '@/api/http'
 import { deleteSession, getSessionMessages, getSessions } from '@/api/session'
 import type {
@@ -49,7 +47,6 @@ import { useKnowledgeStore } from '@/stores/knowledge'
 import type { ChatTurn, ChatTurnStatus } from '@/types/chat-ui'
 import { formatElapsed, formatRelativeTime, formatRowCountLabel } from '@/utils/format'
 import { STANDARD_QUESTION_TEMPLATE, validateStandardQuestion, type StandardQuestionValidation } from '@/utils/question-format'
-import { promptExampleTableChanges } from '@/utils/missing-tables'
 import { copyText } from '@/utils/clipboard'
 import { isAbortError, type SseEvent } from '@/utils/sse'
 
@@ -87,7 +84,6 @@ const running = ref(false)
 const sessionId = ref<number | null>(null)
 const scrollEl = ref<HTMLElement | null>(null)
 const kb = useKnowledgeStore()
-const router = useRouter()
 
 // ---------------------------------------------------------------------------
 // 标准提问（M17）：展示文本模板，用户复制/填入后自己改编号和列；非示例库仍做发送前硬校验
@@ -680,55 +676,6 @@ function useExample(text: string): void {
 }
 
 // ---------------------------------------------------------------------------
-// 存为范例（越用越准的闭环）
-// ---------------------------------------------------------------------------
-
-const SAVE_EXAMPLE_DOMAINS = ['客户档案', '电费', '电量', '计量', '台区', '其他']
-
-const saveExampleDialog = reactive({
-  visible: false,
-  saving: false,
-  messageId: 0,
-  question: '',
-  domain: '',
-})
-
-function openSaveExample(turn: ChatTurn): void {
-  if (turn.message === null) return
-  saveExampleDialog.messageId = turn.message.id
-  saveExampleDialog.question = turn.question
-  saveExampleDialog.domain = ''
-  saveExampleDialog.visible = true
-}
-
-async function submitSaveExample(): Promise<void> {
-  const questionText = saveExampleDialog.question.trim()
-  if (questionText === '') {
-    ElMessage.warning('问题描述不能为空')
-    return
-  }
-  saveExampleDialog.saving = true
-  try {
-    const created = await saveChatExample(saveExampleDialog.messageId, {
-      question: questionText,
-      ...(saveExampleDialog.domain !== '' ? { domain: saveExampleDialog.domain } : {}),
-    })
-    saveExampleDialog.visible = false
-    ElMessage.success('已存入范例库，下次同类问题更准')
-    // M29：自动入池 / 无字段 / 缺表统一提示（旧后端无新字段则不弹窗）
-    await promptExampleTableChanges(created, () => router.push('/admin/datasource'))
-  } catch (error) {
-    if (isApiNotFound(error)) {
-      ElMessage.warning('「存为范例」接口开发中，稍后再试')
-    } else {
-      ElMessage.error(toErrorMessage(error, '存入范例失败'))
-    }
-  } finally {
-    saveExampleDialog.saving = false
-  }
-}
-
-// ---------------------------------------------------------------------------
 // 标记待优化（问题审查闭环）
 // ---------------------------------------------------------------------------
 
@@ -1110,9 +1057,6 @@ onBeforeUnmount(() => {
                     >
                       {{ reviewButtonMeta(turn.message).text }}
                     </el-button>
-                    <el-button link size="small" :icon="CollectionTag" :disabled="running" @click="openSaveExample(turn)">
-                      存为范例
-                    </el-button>
                     <el-button link size="small" :icon="RefreshRight" :disabled="running" @click="retryTurn(turn)">
                       重新生成
                     </el-button>
@@ -1210,39 +1154,6 @@ onBeforeUnmount(() => {
       </div>
     </div>
     </div>
-
-    <!-- 存为范例（越用越准） -->
-    <el-dialog v-model="saveExampleDialog.visible" title="存为范例" width="560px" :close-on-click-modal="false">
-      <el-alert
-        class="save-example-alert"
-        type="info"
-        show-icon
-        :closable="false"
-        title="存为范例有什么好处？"
-        description="范例会作为 few-shot 参考参与后续同类问题的生成，同类问题会越来越准。可以修改问题描述后再保存。"
-      />
-      <el-form label-width="90px">
-        <el-form-item label="问题描述" required>
-          <el-input
-            v-model="saveExampleDialog.question"
-            type="textarea"
-            :rows="2"
-            maxlength="500"
-            show-word-limit
-            placeholder="用运维人员的口气描述这个问题，例如：上个月城东供电所的欠费客户清单"
-          />
-        </el-form-item>
-        <el-form-item label="业务域">
-          <el-select v-model="saveExampleDialog.domain" clearable placeholder="可选，例如：电费">
-            <el-option v-for="domain in SAVE_EXAMPLE_DOMAINS" :key="domain" :label="domain" :value="domain" />
-          </el-select>
-        </el-form-item>
-      </el-form>
-      <template #footer>
-        <el-button @click="saveExampleDialog.visible = false">取消</el-button>
-        <el-button type="primary" :loading="saveExampleDialog.saving" @click="submitSaveExample">保存到范例库</el-button>
-      </template>
-    </el-dialog>
 
     <!-- 标记待优化 -->
     <el-dialog v-model="reviewDialog.visible" title="标记待优化" width="560px" :close-on-click-modal="false">
@@ -1833,10 +1744,6 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   gap: 12px;
-}
-
-.save-example-alert {
-  margin-bottom: 14px;
 }
 
 .review-question {

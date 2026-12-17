@@ -59,36 +59,6 @@ export async function verifyMessage(id: number): Promise<VerifyResult> {
   })
 }
 
-/** 存为范例的请求体 */
-export interface SaveExamplePayload {
-  question?: string
-  domain?: string
-}
-
-/** 存为范例的返回 */
-export interface SaveExampleResult {
-  exampleId: number
-  /** 范例 SQL 引用了系统不存在的表（M19/M29） */
-  missingTables?: string[]
-  /** 自动纳入核心池的表（M29） */
-  poolAddedTables?: string[]
-  /** 字典存在但没有字段、无法自动入池的表（M29） */
-  noColumnTables?: string[]
-}
-
-/**
- * 把一条满意的回答存为范例（few-shot 沉淀，越用越准）
- * 后端接口上线前会返回 404，调用方按 isApiNotFound 处理。
- */
-export function saveChatExample(messageId: number, payload: SaveExamplePayload = {}): Promise<SaveExampleResult> {
-  return request<SaveExampleResult>({
-    url: `/chat/messages/${messageId}/save-example`,
-    method: 'post',
-    data: payload,
-    silent: true,
-  })
-}
-
 /** 标记待优化：把 AI 回复提交给管理员审查（userNote 必填） */
 export function submitChatReview(messageId: number, payload: SubmitReviewPayload): Promise<SqlReviewItem> {
   return request<SqlReviewItem>({

@@ -8,6 +8,7 @@
 不能用 str.format（会把 JSON 花括号当占位符而报错）。
 """
 
+import json
 import logging
 import re
 from dataclasses import dataclass, field
@@ -303,6 +304,7 @@ def build_generate_messages(
     history: list[dict] | None = None,
     ds_id: int | None = None,
     plan_tables: list[str] | None = None,
+    prev_tables: list[str] | None = None,
 ) -> PromptBuildResult:
     """组装主生成请求的消息列表。
 
@@ -311,6 +313,7 @@ def build_generate_messages(
         history: 最近几轮问答，格式 [{"question": "...", "sql": "..."}]
         ds_id: 知识库（数据源）id；为空用默认库
         plan_tables: O11-A 两阶段 Step1 选出的核心表名；非空时并入本次 Schema
+        prev_tables: 追问微调场景继承的上一轮核心表名
     """
     template = load_template("GENERATE", ds_id=ds_id)
     # M15 起不再注入【组织单位】字典：用户按标准格式提问时直接给 org_no，
@@ -328,6 +331,16 @@ def build_generate_messages(
     schema_text: str | None = None
     hits: list[ExampleHit] | None = None
     plan_columns = _plan_table_columns(plan_tables, ds_id)
+    # 追问微调：只保留属于当前 ds_id 核心池的上一轮表名（去重保序）
+    prev_core: list[str] = []
+    if prev_tables:
+        prev_pool_names = {
+            name.lower(): name for name in schema_context.get_whitelist(ds_id)
+        }
+        for raw_name in prev_tables:
+            actual = prev_pool_names.get(str(raw_name).strip().lower())
+            if actual and actual not in prev_core:
+                prev_core.append(actual)
 
     # 案例驱动（M29-A + O6）：请求列能命中案例时，用案例引用列闭包裁剪表结构。
     # 未命中 / 解析失败 / 开关关闭 → 完全回退旧逻辑。
@@ -371,6 +384,16 @@ def build_generate_messages(
                         # O11-A：Step1 选出的表并入本次 Schema（最多 8 张，全部核心池字段）
                         for table_name, columns in plan_columns.items():
                             merged.setdefault(table_name, set()).update(columns)
+                        # 追问微调：继承上一轮已用的核心表（补关键列，并作为优先兜底表）
+                        if prev_core:
+                            for actual in prev_core:
+                                merged.setdefault(actual, set()).update(
+                                    _key_columns_for(actual, ds_id)
+                                )
+                        extra_tables = list(related_core)
+                        for actual in prev_core:
+                            if actual not in extra_tables:
+                                extra_tables.append(actual)
                         # O6-3：缺失列为空 → 不补无关兜底整表；有缺失 → 最多 N 张（优先口径表）
                         # O11-A：两阶段已由 PLAN_TABLES 补入精准表（plan_columns 非空）时，
                         # 不再额外叠加兜底整表，避免规划表与兜底表叠加膨胀 Prompt。
@@ -384,7 +407,7 @@ def build_generate_messages(
                             ds_id=ds_id,
                             table_columns=merged,
                             fallback_limit=fallback_limit,
-                            extra_tables=related_core,
+                            extra_tables=extra_tables,
                         )
                         table_columns = merged
                         schema_text = case_schema
@@ -419,15 +442,35 @@ def build_generate_messages(
     if schema_text is None:
         if plan_columns:
             # O11-A：未命中案例但 PLAN_TABLES 选了表 → 以规划表作为 trimmed schema 注入
-            schema_text = schema_context.build_schema_text(
-                question=question,
-                ds_id=ds_id,
-                table_columns=plan_columns,
-                fallback_limit=0,
-            )
+            if prev_core:
+                for table_name in prev_core:
+                    plan_columns.setdefault(table_name, set()).update(
+                        _key_columns_for(table_name, ds_id)
+                    )
+                schema_text = schema_context.build_schema_text(
+                    question=question,
+                    ds_id=ds_id,
+                    table_columns=plan_columns,
+                    fallback_limit=0,
+                    extra_tables=prev_core,
+                )
+            else:
+                schema_text = schema_context.build_schema_text(
+                    question=question,
+                    ds_id=ds_id,
+                    table_columns=plan_columns,
+                    fallback_limit=0,
+                )
             table_columns = plan_columns
         else:
-            schema_text = schema_context.build_schema_text(question=question, ds_id=ds_id)
+            if prev_core:
+                schema_text = schema_context.build_schema_text(
+                    question=question,
+                    ds_id=ds_id,
+                    extra_tables=prev_core,
+                )
+            else:
+                schema_text = schema_context.build_schema_text(question=question, ds_id=ds_id)
         hits = example_service.search(question, ds_id=ds_id)
     examples_text = format_examples(hits)
     history_rounds = list(history or [])[-MAX_HISTORY_ROUNDS:]
@@ -446,8 +489,30 @@ def build_generate_messages(
         messages: list[dict] = [{"role": "system", "content": system_content}]
         for item in history_rounds:
             messages.append({"role": "user", "content": item.get("question") or ""})
-            messages.append({"role": "assistant", "content": item.get("sql") or ""})
-        messages.append({"role": "user", "content": question})
+            messages.append(
+                {
+                    "role": "assistant",
+                    "content": json.dumps(
+                        {
+                            "sql": item.get("sql") or "",
+                            "tables": item.get("tables") or [],
+                        },
+                        ensure_ascii=False,
+                    ),
+                }
+            )
+        if history_rounds:
+            messages.append(
+                {
+                    "role": "user",
+                    "content": (
+                        f"{question}\n"
+                        "（注：这是对上一轮查询的追问微调，请尽量基于上一轮 SQL 增量修改，不要无故改动无关部分。）"
+                    ),
+                }
+            )
+        else:
+            messages.append({"role": "user", "content": question})
         return messages, system_content
 
     messages, system_content = compose()

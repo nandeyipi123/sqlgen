@@ -108,7 +108,7 @@ onMounted(() => {
           <li><strong>说人话生成</strong>：自动匹配表结构与口径，生成 MySQL 查询</li>
           <li><strong>只读试跑验证</strong>：先跑一遍确认可执行，再展示前 10 行数据</li>
           <li><strong>追问修订</strong>：接着上一轮改条件，不用说完整需求</li>
-          <li><strong>沉淀范例</strong>：满意结果一键存为范例，越用越准</li>
+          <li><strong>问题审查闭环</strong>：结果不符一键标记待优化，由管理员核验沉淀范例，越用越准</li>
         </ul>
       </section>
 

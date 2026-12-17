@@ -8,6 +8,7 @@ from sqlalchemy import delete, func, select
 
 from app.core.db import PlatformSession
 from app.models import ChatMessage, ChatSession, ColumnDict, ColumnEnum, SqlExample, TableDict
+from app.services import example_admin
 from app.services.llm_client import LlmResult
 from app.services.schema_context import schema_context
 
@@ -767,19 +768,10 @@ def test_save_example_from_message(client):
     sql = "SELECT khbh FROM c_khxx LIMIT 5"
     session_id, message_id = _create_chat_pair(operator, question, sql)
     try:
-        token = client.post(
-            "/api/auth/login",
-            json={"password": "sqlgen@2026", "operatorName": operator},
-        ).json()["data"]["token"]
-        headers = {"Authorization": f"Bearer {token}"}
-
-        response = client.post(
-            f"/api/chat/messages/{message_id}/save-example",
-            headers=headers,
-            json={"domain": "客户档案"},
-        ).json()
-        assert response["code"] == 0, response
-        example_id = response["data"]["exampleId"]
+        response = example_admin.save_from_message(
+            message_id=message_id, operator=operator, domain="客户档案"
+        )
+        example_id = response["exampleId"]
 
         with PlatformSession() as db:
             row = db.get(SqlExample, example_id)
@@ -801,20 +793,9 @@ def test_save_example_idempotent(client):
     sql = "SELECT khmc FROM c_khxx LIMIT 3"
     session_id, message_id = _create_chat_pair(operator, question, sql)
     try:
-        token = client.post(
-            "/api/auth/login",
-            json={"password": "sqlgen@2026", "operatorName": operator},
-        ).json()["data"]["token"]
-        headers = {"Authorization": f"Bearer {token}"}
-
-        first = client.post(
-            f"/api/chat/messages/{message_id}/save-example", headers=headers, json={}
-        ).json()
-        second = client.post(
-            f"/api/chat/messages/{message_id}/save-example", headers=headers, json={}
-        ).json()
-        assert first["code"] == 0 and second["code"] == 0
-        assert first["data"]["exampleId"] == second["data"]["exampleId"]
+        first = example_admin.save_from_message(message_id=message_id, operator=operator)
+        second = example_admin.save_from_message(message_id=message_id, operator=operator)
+        assert first["exampleId"] == second["exampleId"]
 
         with PlatformSession() as db:
             count = db.execute(

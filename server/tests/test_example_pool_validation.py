@@ -9,6 +9,7 @@ import pytest
 from sqlalchemy import delete, func, select
 
 from app.core.db import PlatformSession
+from app.core.errors import BizError
 from app.models import ChatMessage, ChatSession, ColumnDict, SqlExample, TableDict
 from app.services import example_admin
 from app.services.schema_context import schema_context
@@ -375,12 +376,9 @@ def test_save_from_message_rejects_select_star(client):
     question = QUESTION_PREFIX + "存范例星号"
     session_id, message_id = _create_chat_pair(operator, question, "SELECT * FROM c_khxx")
     try:
-        headers = _user_headers(client, operator)
-        body = client.post(
-            f"/api/chat/messages/{message_id}/save-example", headers=headers, json={}
-        ).json()
-        assert body["code"] == 400, body
-        assert "SELECT *" in body["msg"]
+        with pytest.raises(BizError) as exc_info:
+            example_admin.save_from_message(message_id=message_id, operator=operator)
+        assert "SELECT *" in exc_info.value.msg
         assert _count_examples(question) == 0, "被拒绝的消息不能存成范例"
     finally:
         _cleanup_chat(session_id, question)
@@ -393,12 +391,9 @@ def test_save_from_message_auto_pools(client, refresh_spy):
     sql = f"SELECT {column} FROM {table} LIMIT 5"
     session_id, message_id = _create_chat_pair(operator, question, sql, ds_id=DS2)
     try:
-        headers = _user_headers(client, operator)
-        body = client.post(
-            f"/api/chat/messages/{message_id}/save-example", headers=headers, json={}
-        ).json()
-        assert body["code"] == 0, body
-        data = body["data"]
+        data = example_admin.save_from_message(
+            message_id=message_id, operator=operator
+        )
         assert data["exampleId"]
         assert data["poolAddedTables"] == [table]
         assert _get_pool_status(table) == 1

@@ -82,6 +82,8 @@ class Settings(BaseSettings):
     semantic_guard_enabled: bool = True
     # O11-A：条件两阶段生成（核心表 >20 且 missing>=2 或列清单未命中案例时先 PLAN_TABLES）
     two_stage_on_missing: bool = True
+    # 多轮追问自动改写（仅在会话历史非空时触发，首轮零开销）
+    enable_query_rewrite: bool = True
 
     # ---------- 鉴权 ----------
     # 普通用户 token 12 小时；管理员 token 10 小时（后台管理逐条审核/录入很费时，

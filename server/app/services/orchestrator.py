@@ -25,7 +25,7 @@ from app.core.db import PlatformSession
 from app.core.errors import BudgetExceededError
 from app.core.time_utils import format_dt, now_shanghai
 from app.models import ChatMessage, ChatSession, Datasource
-from app.services import example_match, example_service, prompt_builder, sql_guard
+from app.services import example_match, example_service, prompt_builder, query_rewrite, sql_guard
 from app.services.exec_verifier import ExecResult, explain, verify
 from app.services.llm_client import LlmResult, estimate_cost, llm_client
 from app.services.llm_json import normalize_llm_sql_json, parse_json_object
@@ -99,8 +99,17 @@ class _PipelineTimeout(Exception):
 
 
 # ---------- 事件构造 ----------
-def _stage(stage: str, session_id: int | None = None, message_id: int | None = None) -> SseEvent:
-    data: dict = {"stage": stage, "msg": STAGE_MESSAGES[stage], "messageId": message_id}
+def _stage(
+    stage: str,
+    session_id: int | None = None,
+    message_id: int | None = None,
+    msg: str | None = None,
+) -> SseEvent:
+    data: dict = {
+        "stage": stage,
+        "msg": msg if msg is not None else STAGE_MESSAGES[stage],
+        "messageId": message_id,
+    }
     if session_id is not None:
         data["sessionId"] = session_id
     return SseEvent("stage", data)
@@ -179,6 +188,12 @@ def run(
         "null_columns": [],
     }
 
+    # 方案 A：多轮追问改写后的有效问题/历史/继承表/补全说明（finally 落库也需使用）
+    effective_question = question
+    effective_history: list[dict] = []
+    prev_tables: list[str] | None = None
+    rewrite_note: str | None = None
+
     try:
         # ① 预算预检：超预算不建会话（docs/04 §7）
         try:
@@ -201,10 +216,57 @@ def run(
         # ③ 召回：拼 schema / 口径 / 范例（只用当前知识库的知识）
         yield _stage("RECALL", session_id=session_id)
         history = _load_history(session_id, message_id) if persist and message_id else []
-        try:
-            build = prompt_builder.build_generate_messages(
-                question, history=history, ds_id=ds_id
+        effective_history = history
+        if history:
+            # 多轮追问改写（方案 A）：只在有历史时触发，首轮零开销
+            if settings.enable_query_rewrite and not query_rewrite.looks_self_contained_new_question(
+                question
+            ):
+                yield _stage(
+                    "RECALL", session_id=session_id, msg="正在结合上下文理解追问..."
+                )
+            rw = query_rewrite.rewrite_followup(
+                question,
+                history,
+                session_id=session_id,
+                llm_caller=lambda msgs: _call_llm(msgs, "REWRITE", session_id, deadline),
             )
+            if rw.prompt_tokens or rw.completion_tokens:
+                _add_usage(
+                    state,
+                    LlmResult(
+                        prompt_tokens=rw.prompt_tokens,
+                        completion_tokens=rw.completion_tokens,
+                        ok=True,
+                    ),
+                )
+            if not rw.is_followup:
+                # 无关新话题：隔离上下文，不继承上一轮历史/表
+                effective_history = []
+                prev_tables = None
+            else:
+                effective_question = rw.standalone_question or question
+                if rw.keep_prev_tables and history[-1].get("tables"):
+                    prev_tables = list(history[-1]["tables"])
+                if rw.rewritten:
+                    rewrite_note = f"根据追问「{question}」，已结合上下文补全完整需求"
+            logger.info(
+                "追问改写：is_followup=%s，rewritten=%s，keep_prev_tables=%s，"
+                "skipped_reason=%s，effective_question=%s",
+                rw.is_followup,
+                rw.rewritten,
+                rw.keep_prev_tables,
+                rw.skipped_reason,
+                effective_question[:100],
+            )
+        try:
+            build_kwargs: dict = {
+                "history": effective_history,
+                "ds_id": ds_id,
+            }
+            if prev_tables is not None:
+                build_kwargs["prev_tables"] = prev_tables
+            build = prompt_builder.build_generate_messages(effective_question, **build_kwargs)
         except RuntimeError as exc:
             yield _error(str(exc), message_id=message_id, code=500, retryable=False)
             return
@@ -230,7 +292,7 @@ def run(
         requested_for_trigger = build.requested_columns
         if not requested_for_trigger:
             try:
-                requested_for_trigger = example_match.parse_requested_columns(question)
+                requested_for_trigger = example_match.parse_requested_columns(effective_question)
             except Exception:  # noqa: BLE001
                 requested_for_trigger = []
         case_hit = bool(build.matched_examples)
@@ -250,7 +312,7 @@ def run(
             plan_tables: list[str] = []
             try:
                 plan_messages = prompt_builder.build_table_plan_messages(
-                    question,
+                    effective_question,
                     missing_for_trigger,
                     ds_id,
                     glossary_text=build.glossary_text,
@@ -279,11 +341,15 @@ def run(
                     plan_cost,
                 )
                 if plan_tables:
+                    step2_kwargs: dict = {
+                        "history": effective_history,
+                        "ds_id": ds_id,
+                        "plan_tables": plan_tables,
+                    }
+                    if prev_tables is not None:
+                        step2_kwargs["prev_tables"] = prev_tables
                     build = prompt_builder.build_generate_messages(
-                        question,
-                        history=history,
-                        ds_id=ds_id,
-                        plan_tables=plan_tables,
+                        effective_question, **step2_kwargs
                     )
                     # O10/O11-A：Step2 重建 prompt 后同步更新修复上下文
                     initial_tables = _extract_schema_tables(build.schema_text)
@@ -349,23 +415,24 @@ def run(
                 return
             logger.info("格式修复重试成功：repairRounds=%s", state["repair_rounds"])
         _apply_parsed(state, parsed)
+        _prepend_rewrite_note(state, rewrite_note)
 
         # ⑤ 硬校验 + 校验修复（≤1 次）；白名单只用当前知识库的核心表
         yield _stage("VALIDATING", message_id=message_id)
         whitelist = schema_context.get_whitelist(ds_id)
         requested_columns: list[str] = []
         try:
-            requested_columns = example_match.parse_requested_columns(question)
+            requested_columns = example_match.parse_requested_columns(effective_question)
         except Exception:  # noqa: BLE001
             requested_columns = []
-        org_numbers = sql_guard.extract_org_nos(question)
+        org_numbers = sql_guard.extract_org_nos(effective_question)
         has_ac_org = any(name.lower() == "ac_org" for name in whitelist)
         strict_standard = bool(
             (requested_columns or org_numbers) and (ds_id != 1 or has_ac_org)
         )
         guard = _guard_with_state(
             state,
-            question,
+            effective_question,
             requested_columns,
             strict_standard,
             ds_id,
@@ -376,7 +443,7 @@ def run(
             state["repair_rounds"] += 1
             logger.warning("SQL 校验失败，触发修复：%s", guard.errors)
             repair, result = _call_repair(
-                question,
+                effective_question,
                 state["sql"],
                 "；".join(guard.errors),
                 guard.tables,
@@ -391,9 +458,10 @@ def run(
             if not repair.ok or repair.parsed is None:
                 break
             _apply_parsed(state, repair.parsed)
+            _prepend_rewrite_note(state, rewrite_note)
             guard = _guard_with_state(
                 state,
-                question,
+                effective_question,
                 requested_columns,
                 strict_standard,
                 ds_id,
@@ -426,7 +494,7 @@ def run(
             yield _stage("VERIFYING", message_id=message_id)
             state["exec_status"] = _verify_with_repair(
                 state,
-                question,
+                effective_question,
                 session_id,
                 deadline,
                 ds_id,
@@ -440,7 +508,12 @@ def run(
 
         # ⑦ 推送结果
         elapsed_ms = int((time.perf_counter() - started) * 1000)
-        message = _build_result_message(message_id, question, state, elapsed_ms, created_at)
+        _prepend_rewrite_note(state, rewrite_note)
+        message = _build_result_message(
+            message_id, effective_question, state, elapsed_ms, created_at
+        )
+        # 方案 A：result.question 为改写后完整问题，原话作为 additive 字段透出
+        message["rawQuestion"] = question
         yield _result(session_id, message)
 
     except BudgetExceededError as exc:
@@ -461,7 +534,10 @@ def run(
         elapsed_ms = int((time.perf_counter() - started) * 1000)
         state["cost"] = estimate_cost(state["prompt_tokens"], state["completion_tokens"])
         if persist and message_id is not None:
-            _save_assistant_message(message_id, session_id, question, state, elapsed_ms)
+            _prepend_rewrite_note(state, rewrite_note)
+            _save_assistant_message(
+                message_id, session_id, effective_question, state, elapsed_ms
+            )
         SEMAPHORE.release()
 
 
@@ -529,7 +605,14 @@ def _load_history(session_id: int, current_message_id: int) -> list[dict]:
             .order_by(ChatMessage.id.desc())
             .limit(2)
         ).all()
-    return [{"question": row.question or "", "sql": row.sql_text or ""} for row in reversed(rows)]
+    return [
+        {
+            "question": row.question or "",
+            "sql": row.sql_text or "",
+            "tables": list(row.tables_used) if isinstance(row.tables_used, list) else [],
+        }
+        for row in reversed(rows)
+    ]
 
 
 def _save_assistant_message(
@@ -545,6 +628,8 @@ def _save_assistant_message(
             message = db.get(ChatMessage, message_id)
             if message is None:
                 return
+            # 方案 A：ASSISTANT 行回写改写后的完整问题（USER 行保留用户原话，绝不改）
+            message.question = question
             message.sql_text = state["sql"] or None
             message.explain = state["explain"] or None
             message.assumptions = state["assumptions"] or None
@@ -597,6 +682,17 @@ def _parse_plan_tables(content: str, whitelist: dict[str, set[str]]) -> list[str
         if len(result) >= 8:
             break
     return result
+
+
+def _prepend_rewrite_note(state: dict, note: str | None) -> None:
+    """把追问补全说明去重后插入 assumptions 头部（方案 A）。"""
+    if not note:
+        return
+    assumptions = [
+        str(item) for item in (state.get("assumptions") or []) if item is not None
+    ]
+    assumptions = [item for item in assumptions if item != note]
+    state["assumptions"] = [note] + assumptions
 
 
 def _merge_null_assumptions(state: dict) -> None:

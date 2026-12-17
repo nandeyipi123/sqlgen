@@ -31,7 +31,7 @@ from app.core.config import settings
 from app.core.db import PlatformSession, ro_engine
 from app.core.errors import BizError
 from app.core.response import api_response
-from app.services import schema_context
+from app.services import datasource_service, schema_context
 from app.services.exec_verifier import check_read_only
 
 # 日志格式：时间 级别 [模块] 内容（中文日志方便甲方排查）
@@ -54,6 +54,7 @@ async def lifespan(app: FastAPI):
     _check_readonly_db()
     _load_schema_context()
     yield
+    datasource_service.dispose_all_business_engines()
     logger.info("服务已停止")
 
 

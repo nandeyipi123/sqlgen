@@ -118,18 +118,14 @@ def _fetch(
     生成的 SQL 里若有日期格式串（如 DATE_FORMAT(x, '%Y%m')），就会报
     "unsupported format character 'Y'"。传 args=None 的底层游标没有这个问题。
 
-    ds_id 为空 → 用全局只读引擎（默认业务库）；否则按数据源建临时引擎（M7 多知识库）。
+    ds_id 为空 → 用全局只读引擎（默认业务库）；否则复用按 ds_id 缓存的只读连接池。
     """
-    engine = None
-    dispose = False
     if ds_id is None:
         engine = ro_engine
     else:
         from app.services import datasource_service
 
-        datasource = datasource_service.get_datasource(ds_id)
-        engine = datasource_service.create_business_engine(datasource)
-        dispose = True
+        engine = datasource_service.get_business_engine(ds_id)
 
     connection = engine.raw_connection()
     try:
@@ -141,9 +137,8 @@ def _fetch(
         finally:
             cursor.close()
     finally:
+        # 池化引擎的 raw_connection().close() 会将底层连接归还连接池，而非销毁引擎
         connection.close()
-        if dispose:
-            engine.dispose()
     return columns, list(rows)
 
 

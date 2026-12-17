@@ -142,12 +142,8 @@ def test_save_example_follows_session_ds(client):
         db.commit()
         session_id, message_id = session.id, assistant.id
     try:
-        headers = _user_headers(client, operator)
-        body = client.post(
-            f"/api/chat/messages/{message_id}/save-example", headers=headers, json={}
-        ).json()
-        assert body["code"] == 0, body
-        example_id = body["data"]["exampleId"]
+        body = example_admin.save_from_message(message_id=message_id, operator=operator)
+        example_id = body["exampleId"]
         with PlatformSession() as db:
             assert db.get(SqlExample, example_id).ds_id == 2
     finally:

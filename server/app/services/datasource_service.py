@@ -2,16 +2,18 @@
 
 设计：
 - 平台库 t_datasource 存连接信息；密码用 Fernet 加密存 password_enc，接口只返回 ****
-- 业务库连接按需临时建引擎（NullPool），用完 dispose，避免长期占连接
+- 高频 SQL 试跑 / EXPLAIN 按 ds_id 缓存只读连接池（QueuePool，pool_size=2），数据源修改/删除或配置签名变化时自动失效释放
+- 连接测试与元数据同步仍用一次性临时引擎（NullPool），用完立即 dispose，避免污染缓存池
 - 同步只 UPSERT，**绝不覆盖人工维护过的数据**（中文名 / 审核状态 / 是否枚举 / 是否常用）
 """
 
 import logging
+import threading
 import time
 from collections import Counter
 
 from sqlalchemy import create_engine, select, text
-from sqlalchemy.engine import URL, make_url
+from sqlalchemy.engine import URL, Engine, make_url
 from sqlalchemy.exc import ArgumentError
 from sqlalchemy.pool import NullPool
 
@@ -29,6 +31,14 @@ logger = logging.getLogger(__name__)
 
 # 判断只读权限时的写权限关键字
 _WRITE_KEYWORDS = ("INSERT", "UPDATE", "DELETE", "DROP", "ALTER", "CREATE", "ALL PRIVILEGES")
+
+# 按 ds_id 缓存的业务库只读连接池：{ds_id: (配置签名, Engine)}
+# 配置签名含连接串/账号/密文密码/库名/读超时，即使绕过接口改表也能自动感知并重建
+_BusinessEngineSig = tuple[str, str, str, str, int]
+_business_engine_lock = threading.RLock()
+_business_engines: dict[int, tuple[_BusinessEngineSig, Engine]] = {}
+_BUSINESS_POOL_SIZE = 2
+_BUSINESS_POOL_RECYCLE_SECONDS = 1800
 
 
 # ---------- 查询 ----------
@@ -97,6 +107,90 @@ def create_business_engine(datasource: Datasource, password_override: str | None
         poolclass=NullPool,
         connect_args=business_connect_args(),
     )
+
+
+def _business_engine_signature(datasource: Datasource) -> _BusinessEngineSig:
+    """生成数据源连接配置签名，用于检测配置变化。"""
+    return (
+        datasource.jdbc_url or "",
+        datasource.username or "",
+        datasource.password_enc or "",
+        datasource.db_schema or "",
+        int(settings.db_ro_read_timeout),
+    )
+
+
+def _create_pooled_business_engine(datasource: Datasource) -> Engine:
+    """创建带连接池的业务库只读引擎（与全局 ro_engine 参数对齐）。"""
+    return create_engine(
+        _build_url(datasource),
+        pool_pre_ping=True,
+        pool_size=_BUSINESS_POOL_SIZE,
+        max_overflow=0,
+        pool_recycle=_BUSINESS_POOL_RECYCLE_SECONDS,
+        connect_args=business_connect_args(),
+    )
+
+
+def get_business_engine(ds_id: int) -> Engine:
+    """按 ds_id 获取缓存的业务库只读连接池；配置变化时自动重建并释放旧池。"""
+    datasource = get_datasource(ds_id)
+    sig = _business_engine_signature(datasource)
+
+    old_engine: Engine | None = None
+    with _business_engine_lock:
+        cached = _business_engines.get(ds_id)
+        if cached is not None and cached[0] == sig:
+            return cached[1]
+        new_engine = _create_pooled_business_engine(datasource)
+        if cached is not None:
+            old_engine = cached[1]
+        _business_engines[ds_id] = (sig, new_engine)
+
+    if old_engine is not None:
+        logger.info("数据源 ds_id=%s 连接配置已变更，已重建只读连接池并释放旧池", ds_id)
+        try:
+            old_engine.dispose()
+        except Exception:  # noqa: BLE001
+            logger.warning("释放旧只读连接池失败（ds_id=%s）", ds_id, exc_info=True)
+    else:
+        logger.info(
+            "创建并缓存业务库只读连接池：ds_id=%s，pool_size=%s，pool_recycle=%ss",
+            ds_id,
+            _BUSINESS_POOL_SIZE,
+            _BUSINESS_POOL_RECYCLE_SECONDS,
+        )
+    return new_engine
+
+
+def invalidate_business_engine(ds_id: int) -> bool:
+    """失效并释放指定 ds_id 的缓存只读连接池（数据源修改/删除时调用）。"""
+    with _business_engine_lock:
+        cached = _business_engines.pop(ds_id, None)
+    if cached is None:
+        return False
+    _, engine = cached
+    logger.info("失效并释放业务库只读连接池：ds_id=%s", ds_id)
+    try:
+        engine.dispose()
+    except Exception:  # noqa: BLE001
+        logger.warning("释放只读连接池失败（ds_id=%s）", ds_id, exc_info=True)
+    return True
+
+
+def dispose_all_business_engines() -> int:
+    """释放全部缓存的业务库只读连接池（服务关闭时调用）。"""
+    with _business_engine_lock:
+        items = list(_business_engines.items())
+        _business_engines.clear()
+    for ds_id, (_, engine) in items:
+        try:
+            engine.dispose()
+        except Exception:  # noqa: BLE001
+            logger.warning("关闭只读连接池失败（ds_id=%s）", ds_id, exc_info=True)
+    if items:
+        logger.info("已释放 %s 个缓存的业务库只读连接池", len(items))
+    return len(items)
 
 
 def get_default_engine():
@@ -212,6 +306,7 @@ def update_datasource(
             row.password_enc = encrypt_secret(password)
         db.commit()
         result = _to_dict(row)
+    invalidate_business_engine(ds_id)
     schema_context.refresh(ds_id)
     return result
 
@@ -230,6 +325,7 @@ def delete_datasource(ds_id: int) -> None:
             if next_row is not None:
                 next_row.is_default = 1
         db.commit()
+    invalidate_business_engine(ds_id)
     # 字典跟着数据源走，但这里不删字典数据（防误删知识）；只是刷新上下文
     schema_context.refresh()
 

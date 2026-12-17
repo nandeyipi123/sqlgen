@@ -318,17 +318,12 @@ def save_example(
     request: SaveExampleRequest,
     user: TokenInfo = Depends(require_user),
 ):
-    """把助手消息的 SQL 存进范例库（source=GENERATED，execStatus=OK 记为已验证）。
+    """已关闭前台普通用户的「存为范例」写入入口。
 
-    - question 默认取对应 USER 问题原文，可用请求体覆盖
-    - domain 不传默认"其他"
-    - 同一消息重复保存是幂等的（返回已存在的 exampleId）
+    案例池只能由管理员在后台维护；普通用户请使用「标记待优化」提交审查。
     """
-    return api_success(
-        example_admin.save_from_message(
-            message_id=message_id,
-            operator=user.name,
-            question_override=request.question,
-            domain=request.domain,
-        )
+    raise BizError(
+        "仅管理员可维护范例库，普通用户请点击「标记待优化」提交审查",
+        code=403,
+        http_status=403,
     )
