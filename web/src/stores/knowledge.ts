@@ -25,9 +25,9 @@ function readStoredKbId(): number {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY)
     const value = raw === null ? Number.NaN : Number(raw)
-    return Number.isFinite(value) && value > 0 ? value : 1
+    return Number.isFinite(value) && value > 0 ? value : 2
   } catch {
-    return 1
+    return 2
   }
 }
 
@@ -38,9 +38,14 @@ export const useKnowledgeStore = defineStore('knowledge', () => {
   const currentKbId = ref<number>(readStoredKbId())
   /** 当前会话锁；null 表示还没有会话或已新建会话 */
   const sessionLock = ref<SessionKbLock | null>(null)
+  let inFlight: Promise<void> | null = null
 
   const currentKb = computed<KnowledgeBase | null>(
-    () => list.value.find((item) => item.id === currentKbId.value) ?? list.value[0] ?? null,
+    () =>
+      list.value.find((item) => item.id === currentKbId.value) ??
+      list.value.find((item) => item.isDefault) ??
+      list.value[0] ??
+      null,
   )
 
   function persist(kbId: number): void {
@@ -53,20 +58,27 @@ export const useKnowledgeStore = defineStore('knowledge', () => {
 
   async function load(force = false): Promise<void> {
     if (!force && list.value.length > 0) return
+    if (!force && inFlight !== null) return inFlight
     loading.value = true
-    try {
-      const result = await getKnowledgeBases()
-      list.value = result
-      if (result.length > 0 && !result.some((item) => item.id === currentKbId.value)) {
-        currentKbId.value = result[0].id
-        persist(currentKbId.value)
+    const task = (async () => {
+      try {
+        const result = await getKnowledgeBases()
+        list.value = result
+        if (result.length > 0 && !result.some((item) => item.id === currentKbId.value)) {
+          const preferred = result.find((item) => item.isDefault) ?? result[0]
+          currentKbId.value = preferred.id
+          persist(currentKbId.value)
+        }
+        error.value = ''
+      } catch (err) {
+        error.value = toErrorMessage(err, '加载知识库列表失败')
+      } finally {
+        loading.value = false
+        inFlight = null
       }
-      error.value = ''
-    } catch (err) {
-      error.value = toErrorMessage(err, '加载知识库列表失败')
-    } finally {
-      loading.value = false
-    }
+    })()
+    inFlight = task
+    return task
   }
 
   /** 直接设置当前知识库（不校验会话锁，历史会话还原时使用） */

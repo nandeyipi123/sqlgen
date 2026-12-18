@@ -16,6 +16,7 @@ from app.core.errors import BizError
 from app.core.time_utils import format_dt
 from app.models import ChatMessage, ChatSession, SqlExample, SqlReview
 from app.services import example_admin
+from app.services.schema_context import schema_context
 from app.services.sql_format import pretty_sql
 
 logger = logging.getLogger(__name__)
@@ -121,7 +122,7 @@ def submit_review(
             raise BizError("消息不存在")
 
         session = db.get(ChatSession, message.session_id) if message.session_id else None
-        ds_id = session.ds_id if session is not None else 1
+        ds_id = session.ds_id if session is not None else (schema_context.default_ds_id() or 1)
 
         question = (message.question or "").strip()
         if not question and message.session_id:

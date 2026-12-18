@@ -133,13 +133,15 @@ def create_example(
     sql_text: str,
     domain: str | None = None,
     verified: bool = False,
-    ds_id: int = 1,
+    ds_id: int | None = None,
 ) -> dict:
     """手工新增一条范例（归属指定知识库）。
 
     M29-B：SQL 有 SELECT * → BizError 不保存；保存成功（enabled=1）时按引用表自动入池，
     返回 data 内附加 `poolAddedTables / noColumnTables / missingTables`。
     """
+    if ds_id is None:
+        ds_id = schema_context.default_ds_id() or 1
     question = (question or "").strip()
     sql_text = (sql_text or "").strip()
     if not question:
@@ -241,7 +243,7 @@ def delete_example(example_id: int) -> None:
         db.commit()
 
 
-def import_examples(sql_texts: list[str], ds_id: int = 1) -> dict:
+def import_examples(sql_texts: list[str], ds_id: int | None = None) -> dict:
     """批量导入存量 SQL（question 留空，等 AI 生成问题描述）；归属指定知识库。
 
     M29-B：
@@ -252,6 +254,8 @@ def import_examples(sql_texts: list[str], ds_id: int = 1) -> dict:
     返回 `{items, rejected, missingTables, noColumnTables, poolAddedTables}`；
     items 元素结构与旧版 data 数组元素一致：`{id, dsId, sqlText}`。
     """
+    if ds_id is None:
+        ds_id = schema_context.default_ds_id() or 1
     cleaned = [sql.strip() for sql in (sql_texts or []) if sql and sql.strip()]
     if not cleaned:
         raise BizError("没有可导入的 SQL")
@@ -359,9 +363,9 @@ def save_from_message(
         tables = message.tables_used if isinstance(message.tables_used, list) else []
         tables_text = ",".join(str(item) for item in tables)[:512] or None
         verified = 1 if message.exec_status == "OK" else 0
-        # 归属跟随消息所在会话的知识库（否则会默认落到 ds1，串库）
+        # 归属跟随消息所在会话的知识库（否则退回当前默认库）
         session = db.get(ChatSession, message.session_id) if message.session_id else None
-        example_ds_id = session.ds_id if session is not None else 1
+        example_ds_id = session.ds_id if session is not None else (schema_context.default_ds_id() or 1)
 
         # 幂等：同一消息的 (ds, question, sql) 已存过就直接返回
         existing = db.scalars(

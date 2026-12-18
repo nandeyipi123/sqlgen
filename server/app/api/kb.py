@@ -29,7 +29,7 @@ def list_knowledge_bases(token: TokenInfo = Depends(require_any_token)):
         rows = db.scalars(
             select(Datasource)
             .where(Datasource.enabled == 1)
-            .order_by(Datasource.sort_no, Datasource.id)
+            .order_by(Datasource.is_default.desc(), Datasource.sort_no, Datasource.id)
         ).all()
         counts = dict(
             db.execute(

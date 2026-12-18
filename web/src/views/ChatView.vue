@@ -772,13 +772,36 @@ async function scrollToBottom(): Promise<void> {
   }
 }
 
-// 键盘：Ctrl / Cmd + Enter 发送（Enter 保留换行）
+// 键盘：Enter 直接发送，Ctrl / Cmd + Enter（以及 Shift + Enter）换行；输入法组词态不触发发送
 function onComposerKeydown(event: Event | KeyboardEvent): void {
   if (!(event instanceof KeyboardEvent)) return
-  if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
+  if (event.isComposing || event.keyCode === 229) return
+  if (event.key !== 'Enter') return
+
+  if (event.ctrlKey || event.metaKey) {
     event.preventDefault()
-    void send()
+    const target = event.target instanceof HTMLTextAreaElement ? event.target : null
+    if (target === null) {
+      if (question.value.length < 500) question.value += '\n'
+      return
+    }
+    const start = target.selectionStart ?? question.value.length
+    const end = target.selectionEnd ?? start
+    const next = question.value.slice(0, start) + '\n' + question.value.slice(end)
+    if (next.length > 500) return
+    question.value = next
+    const caret = start + 1
+    void nextTick(() => {
+      target.selectionStart = caret
+      target.selectionEnd = caret
+    })
+    return
   }
+
+  if (event.shiftKey) return
+
+  event.preventDefault()
+  void send()
 }
 
 onMounted(async () => {
@@ -1138,7 +1161,7 @@ onBeforeUnmount(() => {
           @keydown="onComposerKeydown"
         />
         <div class="composer-actions">
-          <span class="composer-hint">Ctrl + Enter 发送，Shift + Enter 换行</span>
+          <span class="composer-hint">Enter 发送，Ctrl + Enter 换行</span>
           <el-button v-if="running" :icon="VideoPause" @click="stopGeneration">停止</el-button>
           <el-button v-else type="primary" :icon="Promotion" :disabled="!canSend" @click="send">发送</el-button>
         </div>

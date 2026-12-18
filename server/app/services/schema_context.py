@@ -313,10 +313,12 @@ class SchemaContext:
                 default_row = datasource_rows[0]
 
         with self._lock:
-            for key, snapshot in snapshots.items():
-                self._snapshots[key] = snapshot
-            if default_row is not None:
-                self._default_ds_id = default_row.id
+            if ds_id is None:
+                self._snapshots = snapshots
+            else:
+                for key, snapshot in snapshots.items():
+                    self._snapshots[key] = snapshot
+            self._default_ds_id = default_row.id if default_row is not None else None
             self._loaded = True
 
         for snapshot in snapshots.values():

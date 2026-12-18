@@ -82,7 +82,9 @@ onMounted(() => {
       handleExpired()
     }
   }, 1000)
-  void reviewStore.refreshPendingCount(kb.currentKbId)
+  void kb.load().then(() => {
+    void reviewStore.refreshPendingCount(kb.currentKbId)
+  })
 })
 
 watch(
