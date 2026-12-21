@@ -1,0 +1,6 @@
+# 本目录（server/）的 Python 运行产物，不进版本库
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env

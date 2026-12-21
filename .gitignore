@@ -1,0 +1,53 @@
+# Secrets & local env (NEVER commit real API keys or DB passwords)
+.env
+.env.local
+.env.*.local
+server/.env
+deploy/.env
+!*.env.example
+!server/.env.example
+!deploy/.env.example
+!web/.env.development.local.example
+!web/.env.subpath
+
+# Local runtime tools, dumps, backups & staging bundles
+.local/
+backup/
+DB_DATA/
+deploy/release-staging/
+deploy/dist/
+.dsh-tasks/
+docs/.eval-*.json
+web/screenshots/
+
+# Large raw metadata dumps (keep only epmp_keys.json needed by join-graph tests)
+import/*
+!import/epmp/
+import/epmp/*
+!import/epmp/raw/
+import/epmp/raw/*
+!import/epmp/raw/epmp_keys.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Node / Vite
+node_modules/
+dist/
+dist-ssr/
+*.local
+.vite/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

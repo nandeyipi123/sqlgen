@@ -1,0 +1,30 @@
+{"id":1,"question":"上个月所有欠费客户的清单","expectTables":["c_ysdf"],"expectFields":["c_ysdf.qfje"],"mustContain":["qfje"],"difficulty":"EASY"}
+{"id":2,"question":"2026年10月应收电费总额是多少","expectTables":["c_ysdf"],"expectFields":["c_ysdf.ysje"],"mustContain":["ysje"],"difficulty":"EASY"}
+{"id":3,"question":"城东供电所有多少客户","expectTables":["c_khxx"],"expectFields":["c_khxx.gds"],"mustContain":["gds"],"difficulty":"EASY"}
+{"id":4,"question":"各供电所的客户数量分别多少","expectTables":["c_khxx"],"expectFields":["c_khxx.gds"],"mustContain":["gds","GROUP BY"],"difficulty":"EASY"}
+{"id":5,"question":"列出所有台区的名称","expectTables":["c_tq"],"expectFields":["c_tq.tqmc"],"mustContain":["tqmc"],"difficulty":"EASY"}
+{"id":6,"question":"客户名称里包含化工的客户有哪些","expectTables":["c_khxx"],"expectFields":["c_khxx.khmc"],"mustContain":["khmc"],"difficulty":"EASY"}
+{"id":7,"question":"2026年10月欠费金额大于1000的客户清单","expectTables":["c_ysdf"],"expectFields":["c_ysdf.qfje"],"mustContain":["qfje"],"difficulty":"EASY"}
+{"id":8,"question":"正常状态的客户有多少个","expectTables":["c_khxx"],"expectFields":["c_khxx.khzt"],"mustContain":["khzt"],"difficulty":"EASY"}
+{"id":9,"question":"电能表一共有多少块","expectTables":["c_dlsb"],"expectFields":[],"mustContain":["c_dlsb"],"difficulty":"EASY","note":"计数类问题允许 COUNT(*)，不要求出现具体字段"}
+{"id":10,"question":"2026年9月所有台区的售电量合计是多少","expectTables":["c_tqxs"],"expectFields":["c_tqxs.sdl"],"mustContain":["sdl"],"difficulty":"EASY"}
+{"id":11,"question":"列出所有居民类型的客户","expectTables":["c_khxx"],"expectFields":["c_khxx.yhlx"],"mustContain":["yhlx"],"difficulty":"EASY"}
+{"id":12,"question":"2026年10月应收电费最高的前10个用户","expectTables":["c_ysdf"],"expectFields":["c_ysdf.ysje"],"mustContain":["ysje","ORDER BY"],"difficulty":"EASY"}
+{"id":13,"question":"2026年10月各供电所的欠费总额","expectTables":["c_ysdf","c_khxx"],"expectFields":["c_ysdf.qfje","c_khxx.gds"],"mustContain":["qfje","gds"],"difficulty":"MEDIUM"}
+{"id":14,"question":"城东供电所上个月欠费客户的客户名称和欠费金额","expectTables":["c_khxx","c_ysdf"],"expectFields":["c_khxx.khmc","c_ysdf.qfje"],"mustContain":["khmc","qfje"],"difficulty":"MEDIUM"}
+{"id":15,"question":"2026年10月违约金总额是多少","expectTables":["c_ysdf"],"expectFields":["c_ysdf.yjje"],"mustContain":["yjje"],"difficulty":"MEDIUM"}
+{"id":16,"question":"城南供电所各台区2026年10月的售电量","expectTables":["c_tq","c_tqxs"],"expectFields":["c_tq.tqmc","c_tqxs.sdl"],"mustContain":["tqmc","sdl"],"difficulty":"MEDIUM"}
+{"id":17,"question":"2026年10月各台区的线损率是多少","expectTables":["c_tq","c_tqxs"],"expectFields":["c_tqxs.gdl","c_tqxs.sdl"],"mustContain":["gdl","sdl"],"difficulty":"MEDIUM","note":"线损率按口径字典 (gdl-sdl)/gdl，不强制 xsdl"}
+{"id":18,"question":"2026年10月每个供电所的实收电费合计","expectTables":["c_ysdf","c_khxx"],"expectFields":["c_ysdf.sjje","c_khxx.gds"],"mustContain":["sjje","gds"],"difficulty":"MEDIUM"}
+{"id":19,"question":"安装了电能表的计量点清单","expectTables":["c_jld","c_dlsb"],"expectFields":["c_jld.jldbh","c_dlsb.dbbh"],"mustContain":["jldbh","dbbh"],"difficulty":"MEDIUM"}
+{"id":20,"question":"2026年10月用电量最大的前10个用户","expectTables":["c_ydl"],"expectFields":["c_ydl.ydl"],"mustContain":["ydl","ORDER BY"],"difficulty":"MEDIUM"}
+{"id":21,"question":"各用户类型的客户数量分布","expectTables":["c_khxx"],"expectFields":["c_khxx.yhlx"],"mustContain":["yhlx","GROUP BY"],"difficulty":"MEDIUM"}
+{"id":22,"question":"2026年10月有欠费的用户数量按供电所统计","expectTables":["c_ysdf","c_khxx"],"expectFields":["c_ysdf.qfje","c_khxx.gds"],"mustContain":["qfje","gds"],"difficulty":"MEDIUM"}
+{"id":23,"question":"台区容量大于400的台区清单","expectTables":["c_tq"],"expectFields":["c_tq.tqrl"],"mustContain":["tqrl"],"difficulty":"MEDIUM"}
+{"id":24,"question":"2026年10月大工业用户的用电量明细","expectTables":["c_khxx","c_yhxx","c_ydl"],"expectFields":["c_ydl.ydl","c_khxx.yhlx"],"mustContain":["ydl","yhlx"],"difficulty":"MEDIUM"}
+{"id":25,"question":"2026年10月各供电所的电费回收率是多少","expectTables":["c_ysdf","c_khxx"],"expectFields":["c_ysdf.ysje","c_ysdf.sjje"],"mustContain":["sjje","ysje"],"difficulty":"HARD"}
+{"id":26,"question":"2026年10月线损率最高的5个台区名称和所属供电所","expectTables":["c_tq","c_tqxs"],"expectFields":["c_tqxs.gdl","c_tqxs.sdl"],"mustContain":["gdl","sdl"],"difficulty":"HARD","note":"线损率按口径字典 (gdl-sdl)/gdl；'最高5个'应含 LIMIT 5"}
+{"id":27,"question":"2026年8月到10月大工业用户每个月的用电量趋势","expectTables":["c_ydl","c_yhxx","c_khxx"],"expectFields":["c_ydl.ydl","c_khxx.yhlx"],"mustContain":["ydl","ym"],"difficulty":"HARD"}
+{"id":28,"question":"2026年10月既欠费又用电量超过10000的用户清单，要显示所属台区名称","expectTables":["c_ysdf","c_ydl","c_yhxx","c_tq"],"expectFields":["c_ysdf.qfje","c_ydl.ydl","c_tq.tqmc"],"mustContain":["qfje","ydl","tqmc"],"difficulty":"HARD"}
+{"id":29,"question":"各供电所居民用户数量和有欠费的居民用户数量对比","expectTables":["c_khxx","c_ysdf"],"expectFields":["c_khxx.yhlx","c_ysdf.qfje"],"mustContain":["yhlx","qfje"],"difficulty":"HARD"}
+{"id":30,"question":"2026年8月到10月按供电所汇总应收电费、实收电费和欠费金额","expectTables":["c_ysdf","c_khxx"],"expectFields":["c_ysdf.ysje","c_ysdf.sjje","c_ysdf.qfje"],"mustContain":["ysje","sjje","qfje"],"difficulty":"HARD"}

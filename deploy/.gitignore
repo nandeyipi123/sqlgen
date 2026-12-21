@@ -1,0 +1,8 @@
+# 只允许 deploy/ 下的「源文件」进仓库；构建产物/密钥/临时目录一律忽略
+.env
+build/
+release-staging/
+dist/
+backups/
+logs/
+uploads/

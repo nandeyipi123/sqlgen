@@ -1,0 +1,43 @@
+# =====================================================================
+# SQLGen · Caddy 片段（已应用于 2026-11-23 12:52，Phase 2 完成）
+# =====================================================================
+# 访问地址：https://inaswmp.cn/sqlgen/
+# 位置：现有 inaswmp.cn { ... } 站点块的最前面（在 encode / 现有 handle 之前）
+# 原则：只追加，不改现有 /api/*、/media/*、catch-all；不新增 site block。
+#
+# 应用步骤（本次实际执行，可复现）：
+#   TS=$(date +%F-%H%M%S)
+#   cp -a /etc/caddy/Caddyfile /etc/caddy/Caddyfile.bak.$TS
+#   # 把下面片段插到 inaswmp.cn { 之后
+#   caddy validate --config /etc/caddy/Caddyfile    # 必须 Valid configuration
+#   caddy reload --config /etc/caddy/Caddyfile      # 不要 restart
+#
+# 回滚（用本次备份）：
+#   cp /etc/caddy/Caddyfile.bak.2026-11-23-125203 /etc/caddy/Caddyfile
+#   caddy validate --config /etc/caddy/Caddyfile && caddy reload --config /etc/caddy/Caddyfile
+#   # 备份副本也在 /opt/sqlgen/backups/caddy/Caddyfile.orig.2026-11-23-125203
+#
+# 关键点：
+#   * redir /sqlgen /sqlgen/ 308 必须在最前，否则不带斜杠会落到 yshome 的 catch-all
+#   * handle /sqlgen/api/* 必须在 handle /sqlgen/* 之前（前者更具体）
+#   * flush_interval -1 是 SSE 必需：否则 Caddy 聚合响应，前端阶段事件全部延后
+# =====================================================================
+
+    redir /sqlgen /sqlgen/ 308
+
+    # ===== SQLGen 子路径（/sqlgen）开始：由 SQLGen 部署包追加 =====
+    handle /sqlgen/api/* {
+        uri strip_prefix /sqlgen
+        reverse_proxy 127.0.0.1:8088 {
+            # SSE：立即 flush，否则前端阶段事件会被缓冲
+            flush_interval -1
+        }
+    }
+
+    handle /sqlgen/* {
+        uri strip_prefix /sqlgen
+        root * /opt/sqlgen/web/dist
+        try_files {path} /index.html
+        file_server
+    }
+    # ===== SQLGen 子路径（/sqlgen）结束 =====

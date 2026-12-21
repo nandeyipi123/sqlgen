@@ -1,0 +1,128 @@
+# =====================================================================
+# SQLGen 电力营销问答式 SQL 生成系统 —— 生产部署编排（修订版 v2）
+# 适用服务器：阿里云 8.137.194.102（Ubuntu 22.04，已有 Caddy + yshome 项目）
+# =====================================================================
+# 与现有项目零冲突（详见 docs/23-部署方案.md 冲突矩阵）：
+#   - compose project : sqlgen
+#   - 容器           : sqlgen-mysql / sqlgen-api（不建 web 容器）
+#   - 网络           : sqlgen-net（独立 bridge，不加入任何现有网络）
+#   - 数据           : /opt/sqlgen/mysql-data（bind mount，独立于任何现有 MySQL）
+#   - 宿主端口       : 仅 127.0.0.1:${SQLGEN_API_PORT:-8088} → api 容器（只回环，
+#                      公网不可直连；对公网由现有 Caddy 以 sqlgen.inaswmp.cn 反代）
+#   - MySQL 3306     : 不发布到宿主（服务器上原本也没有 MySQL 服务）
+#
+# 静态前端不走容器：web/dist 由宿主 Caddy 直接托管（见 deploy/caddy-sqlgen.caddyfile）。
+# Caddy 站点块由 Lead 在 DNS 生效后手动添加（Phase 2），本文件不碰 Caddy。
+#
+# 变量来自 /opt/sqlgen/.env（compose 自动读取同目录 .env）。
+# 密码只允许 [A-Za-z0-9_@.-]，不要有空格/引号/$。
+# =====================================================================
+
+name: sqlgen
+
+services:
+
+  # ------------------------------------------------------------------
+  # MySQL 8.0 —— 独立实例（服务器上原本没有 MySQL，不存在冲突）
+  # 1.7G 内存机器按：buffer pool 128M + 关 performance_schema + 连接数 50 调优
+  # ------------------------------------------------------------------
+  mysql:
+    image: mysql:8.0
+    container_name: sqlgen-mysql
+    restart: unless-stopped
+    command:
+      - "--character-set-server=utf8mb4"
+      - "--collation-server=utf8mb4_0900_ai_ci"
+      - "--default-time-zone=+08:00"           # 全站北京时间（与本地/前端约定一致）
+      - "--innodb-buffer-pool-size=128M"       # 小内存机器：不要用默认 128M 以上的自动值
+      - "--performance-schema=OFF"             # 省 ~100MB 常驻内存
+      - "--max-connections=50"
+      - "--table-open-cache=256"
+      - "--skip-name-resolve"
+    environment:
+      TZ: Asia/Shanghai
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?请在 /opt/sqlgen/.env 中设置 DB_ROOT_PASSWORD}
+      # mysql-init/01-init.sh 用这四个变量创建业务账号（密码只从 .env 注入，不落文件）
+      SQLGEN_DB_APP_PASSWORD: ${DB_APP_PASSWORD:?}
+      SQLGEN_DB_RO_PASSWORD: ${DB_RO_PASSWORD:?}
+      SQLGEN_DB_EPMP_PASSWORD: ${DB_EPMP_PASSWORD:?}
+      SQLGEN_DB_STRUCT_PASSWORD: ${DB_STRUCT_PASSWORD:?}
+    volumes:
+      - ./mysql-data:/var/lib/mysql
+      # 仅在 mysql-data 为空（首次初始化）时执行；之后变更走 alembic / deploy.sh
+      - ./mysql-init:/docker-entrypoint-initdb.d:ro
+    # ⚠️ 故意不写 ports：不占用宿主 3306，也不对外暴露数据库。
+    #    排查：docker compose exec mysql mysql -uroot -p ...
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 90s
+    mem_limit: 700m
+    networks:
+      - sqlgen-net
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # ------------------------------------------------------------------
+  # 后端 API —— uvicorn 单进程（登录 token 存进程内存，禁止多 worker）
+  # ------------------------------------------------------------------
+  api:
+    build:
+      context: ./api-build
+    image: sqlgen-api:${SQLGEN_VERSION:-local}
+    container_name: sqlgen-api
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      TZ: Asia/Shanghai
+      # 连接串由 compose 拼装，密码唯一来源是 .env 的四个 DB_*_PASSWORD
+      DB_PLATFORM_URL: mysql+pymysql://sqlgen_app:${DB_APP_PASSWORD}@mysql:3306/sqlgen?charset=utf8mb4
+      DB_RO_URL: mysql+pymysql://sqlgen_ro:${DB_RO_PASSWORD}@mysql:3306/demo_marketing?charset=utf8mb4
+      DB_STRUCT_URL: mysql+pymysql://sqlgen_struct:${DB_STRUCT_PASSWORD}@mysql:3306/epmp_mock?charset=utf8mb4
+    # --host 0.0.0.0：容器内所有网卡；--proxy-headers：信任 Caddy 传来的 X-Forwarded-*
+    # --workers 1：token 存进程内，多 worker 会随机 401
+    command:
+      - "uvicorn"
+      - "app.main:app"
+      - "--host"
+      - "0.0.0.0"
+      - "--port"
+      - "8000"
+      - "--proxy-headers"
+      - "--forwarded-allow-ips"
+      - "*"
+      - "--workers"
+      - "1"
+      - "--log-level"
+      - "info"
+    ports:
+      # ⭐ 唯一发布的端口，且只绑回环：公网访问不到，Caddy 走 127.0.0.1:8088
+      - "127.0.0.1:${SQLGEN_API_PORT:-8088}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=5)"]
+      interval: 15s
+      timeout: 8s
+      retries: 10
+      start_period: 60s
+    mem_limit: 400m
+    networks:
+      - sqlgen-net
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  sqlgen-net:
+    name: sqlgen-net
+    driver: bridge
