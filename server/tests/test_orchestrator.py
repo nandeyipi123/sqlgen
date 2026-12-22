@@ -339,3 +339,56 @@ def test_call_repair_includes_initial_tables_glossary_example_and_full_fields(mo
     assert "欠费清单" in text
     assert ("## 业务口径" in text) or ("业务口径" in text)
     assert orchestrator.prompt_builder._estimate_messages(captured[0]["messages"]) <= 12000
+
+
+def test_aborted_stream_after_sql_marks_skipped_not_null(monkeypatch):
+    """客户端在拿到 SQL 后、完成校验前断开 SSE，落库时不应留下 exec_status=NULL。"""
+    saved: dict = {}
+
+    monkeypatch.setattr(orchestrator.llm_client, "ensure_budget", lambda: None)
+    monkeypatch.setattr(
+        orchestrator,
+        "_prepare_messages",
+        lambda sid, q, op, ds_id=None: (101, 202, orchestrator.now_shanghai(), 2),
+    )
+    monkeypatch.setattr(orchestrator, "_load_history", lambda sid, mid: [])
+    monkeypatch.setattr(
+        orchestrator.prompt_builder,
+        "build_generate_messages",
+        lambda q, **kw: orchestrator.prompt_builder.PromptBuildResult(
+            messages=[{"role": "user", "content": q}],
+            schema_text="### m_c_cons\n- cons_no",
+            glossary_text="",
+            examples_text="",
+        ),
+    )
+    monkeypatch.setattr(orchestrator.example_service, "increment_usage", lambda ids: None)
+    monkeypatch.setattr(
+        orchestrator,
+        "_call_llm",
+        lambda msgs, ct, sid, dl: LlmResult(
+            ok=True,
+            content=_json_sql("SELECT cons_no FROM m_c_cons"),
+            prompt_tokens=10,
+            completion_tokens=10,
+            elapsed_ms=5,
+        ),
+    )
+
+    def fake_save(mid, sid, q, state, elapsed_ms):
+        saved.update(state)
+
+    monkeypatch.setattr(orchestrator, "_save_assistant_message", fake_save)
+
+    gen = orchestrator.run(None, "测试中途断开", "断连测试员", persist=True, ds_id=2)
+    stages = []
+    for event in gen:
+        stages.append(event.data.get("stage"))
+        if event.data.get("stage") == "VALIDATING":
+            gen.close()
+            break
+
+    assert "VALIDATING" in stages
+    assert saved.get("sql") == "SELECT cons_no FROM m_c_cons"
+    assert saved.get("exec_status") == "SKIPPED"
+    assert "连接中断" in (saved.get("exec_error") or "")

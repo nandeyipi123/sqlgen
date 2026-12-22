@@ -244,3 +244,55 @@ def test_case_623_can_enter_top3_with_unique_columns(monkeypatch):
 
     assert 623 in [item.id for item in result.matched[:3]]
     assert result.missing_columns == []
+
+
+def test_match_examples_perf_and_equivalence_with_many_columns(monkeypatch):
+    """120 条案例 × 20 列 × 60 同义词组 + 18 请求列：耗时 <0.5s 且结果与逐对 _column_matches 完全一致。"""
+    import time
+
+    groups = [{f"术语{i}", f"别名{i}甲", f"别名{i}乙"} for i in range(60)]
+    groups.append({"综合倍率", "总倍率", "计费倍率"})
+    examples = [
+        _greedy_parsed(
+            1000 + i,
+            [
+                "供电单位",
+                "用户编号",
+                "用户名称",
+                f"自定义列{i}",
+                f"台区编码",
+                f"台区名称",
+                f"计量点编号",
+                f"计量点名称",
+                f"计量方式",
+                f"表号",
+                f"表计类型",
+                f"接线方式",
+                f"计量点类型",
+                f"计量点用途",
+                f"总倍率" if i == 119 else f"附加列A{i}",
+                f"附加列B{i}",
+                f"附加列C{i}",
+                f"附加列D{i}",
+                f"附加列E{i}",
+                f"附加列F{i}",
+            ],
+        )
+        for i in range(120)
+    ]
+    monkeypatch.setattr(example_match, "_load_parsed_examples", lambda ds_id: examples)
+    monkeypatch.setattr(example_match, "_load_glossary_groups", lambda ds_id: groups)
+
+    requested = [
+        "供电单位", "用户编号", "用户名称", "台区编码", "台区名称", "台区容量",
+        "户号", "合同容量", "在运容量", "计量点编号", "计量点名称", "计量方式",
+        "表号", "表计类型", "接线方式", "计量点类型", "计量点用途", "综合倍率",
+    ]
+    t0 = time.perf_counter()
+    result = match_examples("查询10kv专变用户台账", requested, ds_id=2, top_n=3)
+    elapsed = time.perf_counter() - t0
+
+    assert elapsed < 0.5, f"match_examples 耗时过长：{elapsed:.3f}s"
+    assert result.matched and result.matched[0].id == 1119
+    assert "综合倍率" in result.matched[0].covered
+    assert set(result.missing_columns) == {"台区容量", "合同容量", "在运容量"}

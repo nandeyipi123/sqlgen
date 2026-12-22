@@ -10,6 +10,7 @@ import logging
 import re
 import threading
 from dataclasses import dataclass, field
+from functools import lru_cache
 
 import sqlglot
 from sqlalchemy import func, select
@@ -102,6 +103,11 @@ class ParsedExample:
     domain: str | None
     output_columns: list[str]
     referenced: dict[str, set[str]] = field(default_factory=dict)
+    output_norms: list[str] = field(default_factory=list)
+
+    def __post_init__(self) -> None:
+        if not self.output_norms and self.output_columns:
+            self.output_norms = [_norm(item) for item in self.output_columns]
 
 
 @dataclass
@@ -131,11 +137,35 @@ class MatchResult:
 
 
 # ---------- 文本/列名归一化 ----------
+@lru_cache(maxsize=8192)
 def _norm(text: str | None) -> str:
     if not text:
         return ""
     cleaned = re.sub(r"[\s`'\"“”‘’（）()【】\[\]，,。.:：、;；/\\|]+", "", text)
     return cleaned.lower()
+
+
+def _basic_match_norm(a: str, b: str) -> bool:
+    """对已归一化字符串的精确 → 泛型后缀词根 → 包含 → 2-gram 匹配。"""
+    if not a or not b:
+        return False
+    if a == b:
+        return True
+    core_a, suffix_a = _strip_generic_suffix(a)
+    core_b, suffix_b = _strip_generic_suffix(b)
+    if suffix_a and suffix_a == suffix_b:
+        # 两边同一泛型后缀：只允许核心词根匹配/高重叠，避免仅靠公共后缀命中
+        return _core_match(core_a, core_b)
+    shorter, longer = (a, b) if len(a) <= len(b) else (b, a)
+    if shorter in longer:
+        # 较短串≥4 且长度比≥0.5 的包含才算匹配；
+        # 禁止 ≤3 字的裸实体名（如「计量点」「电费」）通过 2-gram Jaccard 绕过此阈值误领「计量点用途/状态」等属性列
+        return len(shorter) >= 4 and len(shorter) / len(longer) >= 0.5
+    grams_a, grams_b = bigrams(a), bigrams(b)
+    union = grams_a | grams_b
+    if len(union) >= 2:
+        return len(grams_a & grams_b) / len(union) >= _GRAM_JACCARD
+    return False
 
 
 def _basic_match(left: str, right: str) -> bool:
@@ -146,26 +176,7 @@ def _basic_match(left: str, right: str) -> bool:
       避免「计量点编号 ↔ 抄表段编号」「台区名称 ↔ 线路名称」误命中；
     - 包含匹配要求较短串 ≥4 字且长度比 ≥0.5，避免「电费」这种 2 字短词包含长列名假命中。
     """
-    a, b = _norm(left), _norm(right)
-    if not a or not b:
-        return False
-    if a == b:
-        return True
-    core_a, suffix_a = _strip_generic_suffix(a)
-    core_b, suffix_b = _strip_generic_suffix(b)
-    if suffix_a and suffix_a == suffix_b:
-        # 两边同一泛型后缀：只允许核心词根匹配/高重叠，避免仅靠公共后缀命中
-        return _core_match(core_a, core_b)
-    shorter, longer = sorted((a, b), key=len)
-    if shorter in longer:
-        # 较短串≥4 且长度比≥0.5 的包含才算匹配；
-        # 禁止 ≤3 字的裸实体名（如「计量点」「电费」）通过 2-gram Jaccard 绕过此阈值误领「计量点用途/状态」等属性列
-        return len(shorter) >= 4 and len(shorter) / len(longer) >= 0.5
-    grams_a, grams_b = bigrams(a), bigrams(b)
-    union = grams_a | grams_b
-    if len(union) >= 2:
-        return len(grams_a & grams_b) / len(union) >= _GRAM_JACCARD
-    return False
+    return _basic_match_norm(_norm(left), _norm(right))
 
 
 # ---------- 用户请求列 ----------
@@ -508,11 +519,12 @@ def _load_glossary_groups(ds_id: int) -> list[set[str]]:
 
 
 def _column_matches(requested: str, output: str, glossary_groups: list[set[str]]) -> bool:
-    if _basic_match(requested, output):
+    req_n, out_n = _norm(requested), _norm(output)
+    if _basic_match_norm(req_n, out_n):
         return True
     for group in glossary_groups:
-        if any(_basic_match(requested, member) for member in group) and any(
-            _basic_match(output, member) for member in group
+        if any(_basic_match_norm(req_n, _norm(member)) for member in group) and any(
+            _basic_match_norm(out_n, _norm(member)) for member in group
         ):
             return True
     return False
@@ -536,16 +548,57 @@ def match_examples(
         return MatchResult(requested_columns=list(requested_columns))
     glossary_groups = list(_BUILTIN_COLUMN_SYNONYMS) + _load_glossary_groups(ds_id)
 
+    # 预归一化同义词组并按请求列建索引（与 _column_matches 100% 等价，避免百万级重复匹配）
+    norm_groups: list[tuple[str, ...]] = []
+    for group in glossary_groups:
+        members = tuple(sorted({m for m in (_norm(item) for item in group) if m}))
+        if members:
+            norm_groups.append(members)
+
+    req_items: list[tuple[str, str]] = [(requested, _norm(requested)) for requested in requested_columns]
+    req_group_hits: dict[str, tuple[int, ...]] = {}
+    for _, req_n in req_items:
+        if req_n and req_n not in req_group_hits:
+            req_group_hits[req_n] = tuple(
+                idx
+                for idx, members in enumerate(norm_groups)
+                if any(_basic_match_norm(req_n, member) for member in members)
+            )
+
+    out_group_cache: dict[tuple[str, int], bool] = {}
+    pair_cache: dict[tuple[str, str], bool] = {}
+
+    def _pair_matches(req_n: str, out_n: str) -> bool:
+        if not req_n or not out_n:
+            return False
+        key = (req_n, out_n)
+        cached = pair_cache.get(key)
+        if cached is not None:
+            return cached
+        if _basic_match_norm(req_n, out_n):
+            pair_cache[key] = True
+            return True
+        matched_group = False
+        for idx in req_group_hits.get(req_n, ()):
+            gkey = (out_n, idx)
+            g_hit = out_group_cache.get(gkey)
+            if g_hit is None:
+                g_hit = any(_basic_match_norm(out_n, member) for member in norm_groups[idx])
+                out_group_cache[gkey] = g_hit
+            if g_hit:
+                matched_group = True
+                break
+        pair_cache[key] = matched_group
+        return matched_group
+
     # 预计算每条启用案例的列覆盖集合与问题相似度
     candidates: list[dict] = []
     for example in parsed:
+        out_norms = example.output_norms or [_norm(col) for col in example.output_columns]
         covered: list[str] = []
         missing: list[str] = []
-        for requested in requested_columns:
-            if any(
-                _column_matches(requested, output, glossary_groups)
-                for output in example.output_columns
-            ):
+        for requested, req_n in req_items:
+            if any(_pair_matches(req_n, out_n) for out_n in out_norms):
                 covered.append(requested)
             else:
                 missing.append(requested)

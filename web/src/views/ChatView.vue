@@ -670,9 +670,11 @@ async function handleVerify(turn: ChatTurn): Promise<void> {
       execError: result.execError,
     }
     if (result.execStatus === 'OK') {
-      ElMessage.success('试跑成功，已刷新数据预览')
+      ElMessage.success('验证成功，已刷新数据预览')
+    } else if (result.execStatus === 'SCHEMA_OK') {
+      ElMessage.success('结构校验通过')
     } else {
-      ElMessage.warning(result.execError ?? '试跑未通过，请核对 SQL')
+      ElMessage.warning(result.execError ?? '校验未通过，请核对 SQL')
     }
   } catch (error) {
     ElMessage.error(error instanceof Error ? error.message : '验证失败，请稍后重试')
@@ -1053,23 +1055,31 @@ onBeforeUnmount(() => {
                   </template>
                 </el-alert>
 
-                <!-- 未验证（SKIPPED，OFF 档位 / 业务库连不上）：禁止调用 verify 接口 -->
+                <!-- 未验证（SKIPPED，OFF 档位 / 业务库连不上 / 连接中断）：禁止调用 verify 接口 -->
                 <div v-else-if="turn.message.execStatus === 'SKIPPED'" class="skipped-hint">
                   <div class="skipped-line">
                     <el-tag type="info" size="small" effect="plain">未验证</el-tag>
-                    <span>当前试跑档位为 OFF 或业务库不可用，本 SQL 未经执行验证；复制到 Navicat 执行前请自行核对。</span>
+                    <span>本 SQL 未经校验；复制到 Navicat 执行前请自行核对。</span>
                   </div>
                   <p v-if="turn.message.execError !== null && turn.message.execError !== ''" class="skipped-reason">
                     原因：{{ turn.message.execError }}
                   </p>
                 </div>
 
-                <!-- 待验证（UNVERIFIED，MANUAL 档位）：手动验证 -->
-                <div v-else class="unverified-row">
-                  <span class="unverified-text">试跑档位为 MANUAL，需要手动验证后才能看到数据预览。</span>
+                <!-- 待验证（UNVERIFIED，仅 MANUAL 档位）：手动验证 -->
+                <div v-else-if="turn.message.execStatus === 'UNVERIFIED'" class="unverified-row">
+                  <span class="unverified-text">当前校验档位为 MANUAL，可点击手动验证。</span>
                   <el-button type="primary" size="small" :loading="turn.verifying" @click="handleVerify(turn)">
                     验证一下
                   </el-button>
+                </div>
+
+                <!-- 校验未完成（execStatus 为空，如中途切页/连接中断）：绝不误显 MANUAL 试跑按钮 -->
+                <div v-else class="skipped-hint">
+                  <div class="skipped-line">
+                    <el-tag type="info" size="small" effect="plain">未完成校验</el-tag>
+                    <span>本次问答未完成结构校验（可能因页面切换或连接中断），复制到 Navicat 执行前请自行核对，或点击「重新生成」。</span>
+                  </div>
                 </div>
 
                 <footer class="card-footer">

@@ -533,6 +533,10 @@ def run(
     finally:
         elapsed_ms = int((time.perf_counter() - started) * 1000)
         state["cost"] = estimate_cost(state["prompt_tokens"], state["completion_tokens"])
+        if state["sql"] and state["exec_status"] is None:
+            state["exec_status"] = "SKIPPED"
+            if not state["exec_error"]:
+                state["exec_error"] = "连接中断或流程未完成，未执行结构校验"
         if persist and message_id is not None:
             _prepend_rewrite_note(state, rewrite_note)
             _save_assistant_message(
