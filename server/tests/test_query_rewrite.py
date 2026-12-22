@@ -469,3 +469,21 @@ def test_save_example_endpoint_forbidden_for_normal_user():
     assert exc_info.value.code == 403
     assert exc_info.value.http_status == 403
     assert "标记待优化" in exc_info.value.msg
+
+
+def test_build_rewrite_messages_keeps_long_sql_up_to_4000_chars():
+    long_sql = "SELECT " + ("a.col1, " * 220) + "a.cons_no FROM m_c_cons a WHERE a.status_code <> '9' ORDER BY a.cons_no"
+    assert 1500 < len(long_sql) < 4000
+    messages = query_rewrite.build_rewrite_messages(
+        "去掉销户过滤",
+        [{"question": "查台账", "tables": ["m_c_cons"], "sql": long_sql}],
+    )
+    user_content = messages[1]["content"]
+    assert "WHERE a.status_code <> '9' ORDER BY a.cons_no" in user_content
+
+    over_sql = "SELECT " + ("x" * 4500) + " TAIL_SHOULD_TRUNCATE"
+    messages_over = query_rewrite.build_rewrite_messages(
+        "加一列",
+        [{"question": "超长SQL", "tables": ["m_c_cons"], "sql": over_sql}],
+    )
+    assert "TAIL_SHOULD_TRUNCATE" not in messages_over[1]["content"]

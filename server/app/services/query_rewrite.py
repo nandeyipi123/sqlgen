@@ -109,6 +109,10 @@ def _tables_text(raw_tables) -> str:
     return ""
 
 
+# 追问改写时每轮历史 SQL 最多保留字符数（覆盖复杂多表/UNION 的完整 WHERE/GROUP/ORDER）
+_HISTORY_SQL_MAX_CHARS = 4000
+
+
 def build_rewrite_messages(question: str, history: list[dict]) -> list[dict]:
     """组装追问改写请求：system + 最近 2 轮历史 + 当前输入。"""
     rounds = list(history or [])[-2:]
@@ -117,7 +121,7 @@ def build_rewrite_messages(question: str, history: list[dict]) -> list[dict]:
         item = item or {}
         item_question = str(item.get("question") or "")
         tables = _tables_text(item.get("tables"))
-        sql = str(item.get("sql") or "")[:800]
+        sql = str(item.get("sql") or "")[:_HISTORY_SQL_MAX_CHARS]
         history_lines.append(
             f"【第 {index} 轮】\n"
             f"问题：{item_question}\n"
