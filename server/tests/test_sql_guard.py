@@ -282,3 +282,38 @@ def test_semantic_guard_switch_off_disables_checks(monkeypatch):
     )
     assert result.ok is True
     assert result.null_columns == []
+
+
+def test_parallel_subqueries_reusing_same_alias_do_not_collide():
+    """两个并行子查询都用别名 a 指向不同表，不应互相覆盖误报字段不存在。"""
+    wl = {
+        "m_e_cons_prc_amt_arc": {"calc_id", "ym", "t_settle_pq", "t_amt", "org_no"},
+        "m_e_cons_snap_arc": {"id", "cons_no"},
+        "m_a_rcvbl_flow": {"id", "cons_no", "rcvbl_ym", "rcvbl_amt", "rcved_amt", "org_no", "settle_flag"},
+        "m_a_rcvbl_flow_arc": {"id"},
+    }
+    sql = (
+        "SELECT e.cons_no, e.ym, e.pq, e.amt, d.owe "
+        "FROM ("
+        "  SELECT s.cons_no, a.ym, SUM(a.t_settle_pq) AS pq, SUM(a.t_amt) AS amt "
+        "  FROM m_e_cons_prc_amt_arc a "
+        "  JOIN m_e_cons_snap_arc s ON s.id = a.calc_id "
+        "  WHERE a.org_no LIKE '5100121%' "
+        "  GROUP BY s.cons_no, a.ym"
+        ") e "
+        "LEFT JOIN ("
+        "  SELECT a.cons_no, a.rcvbl_ym AS ym, SUM(a.rcvbl_amt - a.rcved_amt) AS owe "
+        "  FROM m_a_rcvbl_flow a "
+        "  WHERE a.org_no LIKE '5100121%' "
+        "    AND NOT EXISTS (SELECT 1 FROM m_a_rcvbl_flow_arc b WHERE b.id = a.id) "
+        "  GROUP BY a.cons_no, a.rcvbl_ym"
+        ") d ON d.cons_no = e.cons_no AND d.ym = e.ym"
+    )
+    ok_res = sql_guard.check(sql, whitelist=wl)
+    assert ok_res.ok is True, f"不应误报：{ok_res.errors}"
+
+    # 反向校验：第二个子查询里真的写错字段时，仍必须精准报错
+    bad_sql = sql.replace("a.rcvbl_amt", "a.bad_col_xyz")
+    bad_res = sql_guard.check(bad_sql, whitelist=wl)
+    assert bad_res.ok is False
+    assert any("m_a_rcvbl_flow.bad_col_xyz" in err for err in bad_res.errors)

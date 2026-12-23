@@ -435,8 +435,46 @@ def _output_aliases(expression: exp.Expression) -> set[str]:
     }
 
 
+def _scope_bindings(
+    select_expr: exp.Select, cte_names: set[str]
+) -> tuple[dict[str, str], set[str], set[str]]:
+    """收集单个 SELECT 直接 FROM/JOIN 的表别名、派生表别名与真实表集合（不含嵌套子查询内部）。"""
+    alias_map: dict[str, str] = {}
+    derived_aliases: set[str] = set(cte_names)
+    real_tables: set[str] = set()
+
+    sources: list[exp.Expression] = []
+    from_expr = select_expr.args.get("from_") or select_expr.args.get("from")
+    if from_expr is not None:
+        sources.append(from_expr)
+    for join in select_expr.args.get("joins") or []:
+        sources.append(join)
+
+    for source in sources:
+        for subquery in source.find_all(exp.Subquery):
+            if subquery.find_ancestor(exp.Select) is not select_expr:
+                continue
+            if subquery.alias:
+                derived_aliases.add(subquery.alias.lower())
+        for table in source.find_all(exp.Table):
+            if table.find_ancestor(exp.Select) is not select_expr:
+                continue
+            name = table.name
+            if not name:
+                continue
+            if name.lower() in cte_names:
+                derived_aliases.add((table.alias_or_name or name).lower())
+                derived_aliases.add(name.lower())
+                continue
+            real_tables.add(name.lower())
+            alias_map[(table.alias_or_name or name).lower()] = name
+            alias_map[name.lower()] = name
+
+    return alias_map, derived_aliases, real_tables
+
+
 def _check_columns(expression: exp.Expression, whitelist: dict[str, set[str]]) -> list[str]:
-    """检查所有列引用是否在白名单里。"""
+    """按 SELECT 作用域检查所有列引用是否在白名单里（避免并行子查询同名别名互相覆盖）。"""
     errors: list[str] = []
 
     # 大小写不敏感的字段集合
@@ -445,23 +483,21 @@ def _check_columns(expression: exp.Expression, whitelist: dict[str, set[str]]) -
         for table, columns in whitelist.items()
     }
 
-    # CTE / 子查询的别名：它们输出的列无法静态校验，放过（试跑兜底）
-    derived_aliases = {cte.alias.lower() for cte in expression.find_all(exp.CTE) if cte.alias}
-    derived_aliases |= {
+    cte_names = {cte.alias.lower() for cte in expression.find_all(exp.CTE) if cte.alias}
+
+    # 全局兜底映射（仅当列不在任何 SELECT 作用域内，例如挂在顶层 UNION 的 ORDER BY）
+    global_derived: set[str] = set(cte_names) | {
         subquery.alias.lower()
         for subquery in expression.find_all(exp.Subquery)
         if subquery.alias
     }
-
-    # 表别名 -> 真实表名（同时支持用表名本身当前缀）
-    alias_map: dict[str, str] = {}
-    cte_names = {cte.alias.lower() for cte in expression.find_all(exp.CTE) if cte.alias}
+    global_alias_map: dict[str, str] = {}
     for table in expression.find_all(exp.Table):
         name = table.name
         if not name or name.lower() in cte_names:
             continue
-        alias_map[(table.alias_or_name or name).lower()] = name
-        alias_map[name.lower()] = name
+        global_alias_map[(table.alias_or_name or name).lower()] = name
+        global_alias_map[name.lower()] = name
 
     real_tables = {name.lower() for name in _real_tables(expression)}
     union_columns: set[str] = set()
@@ -469,14 +505,25 @@ def _check_columns(expression: exp.Expression, whitelist: dict[str, set[str]]) -
         union_columns |= columns_lower.get(table, set())
     output_aliases = _output_aliases(expression)
 
+    scope_cache: dict[int, tuple[dict[str, str], set[str], set[str]]] = {}
+
+    def get_scope(select_expr: exp.Select) -> tuple[dict[str, str], set[str], set[str]]:
+        key = id(select_expr)
+        cached = scope_cache.get(key)
+        if cached is None:
+            cached = _scope_bindings(select_expr, cte_names)
+            scope_cache[key] = cached
+        return cached
+
     warnings: list[str] = []
-    checked: set[tuple[str, str]] = set()
+    checked: set[tuple[int, str, str]] = set()
     for column in expression.find_all(exp.Column):
         column_name = column.name
         if not column_name:
             continue
         table_ref = (column.table or "").lower()
-        key = (table_ref, column_name.lower())
+        scope = column.find_ancestor(exp.Select)
+        key = (id(scope) if scope is not None else 0, table_ref, column_name.lower())
         if key in checked:
             continue
         checked.add(key)
@@ -486,9 +533,27 @@ def _check_columns(expression: exp.Expression, whitelist: dict[str, set[str]]) -
             continue
 
         if table_ref:
-            real = alias_map.get(table_ref)
+            real: str | None = None
+            is_derived = False
+            cursor = scope
+            while cursor is not None:
+                s_aliases, s_derived, _ = get_scope(cursor)
+                if table_ref in s_aliases:
+                    real = s_aliases[table_ref]
+                    break
+                if table_ref in s_derived:
+                    is_derived = True
+                    break
+                cursor = cursor.find_ancestor(exp.Select)
+
+            if real is None and not is_derived and scope is None:
+                if table_ref in global_alias_map:
+                    real = global_alias_map[table_ref]
+                elif table_ref in global_derived:
+                    is_derived = True
+
             if real is None:
-                if table_ref in derived_aliases:
+                if is_derived:
                     warnings.append(f"字段 {table_ref}.{column_name} 属于派生表，无法静态校验（试跑兜底）")
                 else:
                     warnings.append(f"字段 {table_ref}.{column_name} 无法解析所属表（试跑兜底）")
@@ -499,7 +564,27 @@ def _check_columns(expression: exp.Expression, whitelist: dict[str, set[str]]) -
                 )
             continue
 
-        # 无表前缀：单表时严格校验；多表时只要在任一相关表里就算合法
+        # 无表前缀：优先按当前及祖先 SELECT 作用域可见表检查；有派生表来源时放行交试跑兜底
+        if scope is not None:
+            visible_tables: set[str] = set()
+            has_derived = False
+            cursor = scope
+            while cursor is not None:
+                _, s_derived, s_tables = get_scope(cursor)
+                visible_tables |= s_tables
+                if s_derived:
+                    has_derived = True
+                cursor = cursor.find_ancestor(exp.Select)
+            visible_cols: set[str] = set()
+            for table in visible_tables:
+                visible_cols |= columns_lower.get(table, set())
+            if column_name.lower() in visible_cols or has_derived:
+                continue
+            errors.append(
+                f"字段 {column_name} 不存在{_available_columns_hint(None, whitelist)}"
+            )
+            continue
+
         if column_name.lower() not in union_columns:
             errors.append(
                 f"字段 {column_name} 不存在{_available_columns_hint(None, whitelist)}"
