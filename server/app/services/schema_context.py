@@ -655,6 +655,11 @@ class SchemaContext:
             if not req:
                 continue
             req_clean = req.replace("的", "")
+            # 剥离「是否为 / 是否是 / 是否 / 有无」等布尔提问前缀（如「是否为远程费控」→「远程费控」），
+            # 便于反查到中文名为「xxx标志」的 *_flag 字段
+            req_bool_core = re.sub(r"^(?:是否为|是否是|是否|有无)", "", req_clean)
+            if len(req_bool_core) < 2 or req_bool_core == req_clean:
+                req_bool_core = ""
             requested = {req}
             scored: list[tuple[int, int, int, TableSchema, str]] = []
             for table_index, table in enumerate(usable):
@@ -678,6 +683,11 @@ class SchemaContext:
                         contains_match(req, biz_n)
                         or contains_match(req, name_n)
                         or (req_clean and biz_clean and contains_match(req_clean, biz_clean))
+                        or (
+                            req_bool_core
+                            and biz_clean
+                            and (req_bool_core == biz_clean or contains_match(req_bool_core, biz_clean))
+                        )
                     ):
                         base = 4
                     if base <= 0:

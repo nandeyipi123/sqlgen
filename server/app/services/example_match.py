@@ -215,7 +215,8 @@ def parse_requested_columns(question: str) -> list[str]:
     for line in lines:
         for item in _COLUMN_SPLIT.split(line):
             value = item.strip().strip("`'\"“”‘’").strip()
-            value = re.sub(r"^(?:为|是)", "", value).strip()
+            # 去掉「为：户号 / 是：户号」里多余的引导字，但保留「是否xxx」开头的「是」
+            value = re.sub(r"^(?:为|是(?!否))", "", value).strip()
             if not value or len(value) > 64:
                 continue
             key = _norm(value)

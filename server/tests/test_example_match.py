@@ -296,3 +296,51 @@ def test_match_examples_perf_and_equivalence_with_many_columns(monkeypatch):
     assert result.matched and result.matched[0].id == 1119
     assert "综合倍率" in result.matched[0].covered
     assert set(result.missing_columns) == {"台区容量", "合同容量", "在运容量"}
+
+
+def test_parse_requested_columns_preserves_shifou_prefix():
+    question = (
+        "请查询组织编号为 5100123 下所有专变用户的变压器运行状态，"
+        "包括列：供电单位、用户编号、是否为远程费控、是否销户、为户名。"
+    )
+    cols = parse_requested_columns(question)
+    assert cols == ["供电单位", "用户编号", "是否为远程费控", "是否销户", "户名"]
+
+
+def test_recall_missing_boolean_prefix_hits_flag_column(monkeypatch):
+    from app.services import schema_context as sc_mod
+
+    rca_table = sc_mod.TableSchema(
+        ds_id=2,
+        table_name="m_c_rca_cons",
+        business_name="费控档案表",
+        table_comment="",
+        is_common=0,
+        pool_status=sc_mod.POOL_CORE,
+        columns=[
+            sc_mod.ColumnSchema(column_name="CONS_ID", business_name="用电客户ID", data_type="bigint", column_comment=""),
+            sc_mod.ColumnSchema(column_name="RCA_FLAG", business_name="远程费控标志", data_type="varchar(8)", column_comment=""),
+        ],
+    )
+    snap = sc_mod.KbSnapshot(
+        ds_id=2,
+        name="epmp",
+        display_name="营销库(epmp)",
+        db_schema="epmp_mock",
+        enabled=True,
+        is_default=True,
+        sort_no=1,
+        tables=[rca_table],
+        whitelist={"m_c_rca_cons": {"CONS_ID", "RCA_FLAG"}},
+        code_dict={},
+        table_order={"m_c_rca_cons": 0},
+        orgs=[],
+        org_window_freq={},
+    )
+    monkeypatch.setattr(sc_mod.schema_context, "get_snapshot", lambda ds_id=None: snap)
+    monkeypatch.setattr(example_match, "_load_glossary_groups", lambda ds_id: [])
+
+    recalled = sc_mod.schema_context.recall_columns_for_missing(["是否为远程费控"], ds_id=2)
+    assert "m_c_rca_cons" in recalled
+    assert "RCA_FLAG" in recalled["m_c_rca_cons"]
+    assert "CONS_ID" in recalled["m_c_rca_cons"]
