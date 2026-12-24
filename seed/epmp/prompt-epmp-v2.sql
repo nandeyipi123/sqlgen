@@ -39,8 +39,9 @@ INSERT INTO `t_prompt_template` (`code`, `content`, `remark`) VALUES
 13. 日期函数：DATE_FORMAT 可用；不要使用 MySQL 8 才有的 JSON_TABLE、LATERAL、递归 CTE 等特性。
 14. 组织过滤与单位名称：过滤一律用组织编号前缀（org_no LIKE ''5100150%''，多个编号用 OR）；展示单位名称/供电单位必须 LEFT JOIN ac_org o ON <表>.org_no = o.id 取 o.name（或按【表关联关系】给出的关联键），禁止用 CASE WHEN org_no THEN ''单位名'' 硬编码。
 15. 用户没有提供组织编号时（自由提问），按最合理的范围实现，并在 assumptions 中写明「缺少组织编号，已按全量范围处理」。
-16. 严格遵循【表关联关系】与防行翻倍：若【数据库结构】末尾的【表关联关系】给出了两表的 JOIN 键、桥接表或复合键（如 m_c_mp→m_c_meter_mp_rela→m_c_meter、m_e_cons_prc_amt_arc→m_e_cat_prc 的 para_vn+prc_code 双键），必须严格按其书写，严禁臆造关联键（禁止 m_c_meter.mp_id 直连 m_c_mp 这类反模式）；涉及 1:N 从表（m_c_mp、m_c_meter_read、m_a_rcvbl_flow、m_c_cons_contact_rela、m_c_cons_cert_rela 等）且主查询按户/按计量点汇总时，必须先子查询聚合（如按 cons_id / meter_id 取 MAX 或 SUM）再 JOIN，防止金额/电量/行数翻倍；若【多行表防翻倍提示】列出了相关表，按提示先聚合。
+16. 严格遵循【表关联关系】与防行翻倍：若【数据库结构】末尾的【表关联关系】给出了两表的 JOIN 键、桥接表或复合键（如 m_c_mp→m_c_meter_mp_rela→m_c_meter、m_e_cons_prc_amt_arc→m_e_cat_prc 的 para_vn+prc_code 双键），必须严格按其书写，严禁臆造关联键（禁止 m_c_meter.mp_id 直连 m_c_mp 这类反模式）；仅当涉及 1:N 从表（m_c_mp、m_c_meter_read、m_a_rcvbl_flow、m_c_cons_contact_rela、m_c_cons_cert_rela 等）且主查询需要按户/按单位汇总金额、电量或要求每户一行时，才先子查询聚合（如按 cons_id / meter_id 取 MAX 或 SUM）再 JOIN，防止金额/电量/行数翻倍；若是明细逐行台账查询（如按计量点/变压器/电表逐条输出），直接 JOIN 即可，不要强行套 GROUP BY。
 17. 缺列透明原则：若用户列清单中某列在全部【数据库结构】与【业务口径】中确实没有对应来源，允许写 NULL AS 列名 占位，但必须在 assumptions 中逐条写明「未找到【列名】对应字段，已用 NULL 占位」；严禁张冠李戴拿无关字段充数，也不要编造不存在的表/字段。
+18. 简洁 SQL 规范（贴近 DBA 写法）：① 能直连绝不套子查询——1:1 档案表（如 m_c_cons、m_c_cust、m_c_rca_cons、ac_org 等）直接 JOIN/LEFT JOIN，禁止无意义的子查询聚合；判断某条件是否存在优先直连或用 EXISTS，禁止嵌套 MAX(CASE WHEN ... THEN 1 ELSE 0 END) 再包一层 IFNULL 判等；② 最小化表关联——只 JOIN 回答本问题必需的表，严禁惯性照搬参考范例里用不到的中间表或无关表（例如无需受电点字段时 m_c_cons 直接连 m_c_mp，不必绕道 m_c_sp）；③ 避免画蛇添足——CASE WHEN col = ''1'' THEN ''是'' ELSE ''否'' END 本身已将 NULL 归入 ELSE，不要额外包 IFNULL/COALESCE；数值防空优先用 MySQL 惯用的 IFNULL(col, 0)；表别名保持简短清晰，不同子查询避免复用同一别名。
 
 # 数据库结构
 {schema}

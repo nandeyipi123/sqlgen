@@ -124,3 +124,27 @@ def test_result_and_history_messages_have_sql_pretty():
         created_at=datetime(2026, 11, 20, 10, 0, 0),
     )
     assert "sqlPretty" not in _message_to_dict(user_message)
+
+
+def test_pretty_dba_style_keeps_ifnull_drops_table_as_and_breaks_where_and():
+    sql = (
+        "SELECT o.name AS 供电单位, IFNULL(a.amt, 0) AS 金额, COALESCE(a.x, a.y, 0) AS 兜底 "
+        "FROM m_c_cons a LEFT JOIN ac_org o ON o.id = a.org_no "
+        "WHERE a.org_no LIKE '5100121%' AND a.status_code <> '9' AND a.volt_code = 'AC00101'"
+    )
+    pretty = pretty_sql(sql)
+    # 2 参数保留 IFNULL，3 参数保留 COALESCE
+    assert "IFNULL(a.amt, 0) AS 金额" in pretty
+    assert "COALESCE(a.x, a.y, 0) AS 兜底" in pretty
+    # 表别名去掉冗余 AS，列别名保留 AS
+    assert "FROM m_c_cons a" in pretty
+    assert "LEFT JOIN ac_org o" in pretty
+    assert "FROM m_c_cons AS a" not in pretty
+    # WHERE 顶层 AND 逐行换行
+    lines = [line.strip() for line in pretty.splitlines()]
+    assert any(line.startswith("AND a.status_code <> '9'") for line in lines)
+    assert any(line.startswith("AND a.volt_code = 'AC00101'") for line in lines)
+    # 与原 SQL 100% AST 语义等价
+    assert sqlglot.parse_one(sql, dialect="mysql").sql(dialect="mysql") == sqlglot.parse_one(
+        pretty, dialect="mysql"
+    ).sql(dialect="mysql")

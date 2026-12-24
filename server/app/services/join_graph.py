@@ -515,6 +515,7 @@ def _render_markdown(
         if lines:
             lines.append("")
         lines.append(MULTI_ROW_SECTION_TITLE)
+        lines.append("> 仅涉及汇总金额/电量或要求每户一行时需先聚合；明细逐行台账直接 JOIN，无需强行套 GROUP BY。")
         for table, note in multi_notes:
             lines.append(f"- {table}：{note}")
     return "\n".join(lines)
