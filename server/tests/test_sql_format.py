@@ -148,3 +148,27 @@ def test_pretty_dba_style_keeps_ifnull_drops_table_as_and_breaks_where_and():
     assert sqlglot.parse_one(sql, dialect="mysql").sql(dialect="mysql") == sqlglot.parse_one(
         pretty, dialect="mysql"
     ).sql(dialect="mysql")
+
+
+def test_pretty_doris_compatible_group_concat_current_date_and_interval():
+    sql = (
+        "SELECT bc.cons_id, GROUP_CONCAT(DISTINCT ct.mobile) AS mobiles, "
+        "GROUP_CONCAT(ct.contact_name SEPARATOR ',') AS names, "
+        "GROUP_CONCAT(DISTINCT ct.mobile SEPARATOR ';') AS semi_mobiles, "
+        "DATE_SUB(CURDATE(), INTERVAL 1 YEAR) AS one_year_ago "
+        "FROM m_c_cons_contact_rela bc JOIN m_c_contact ct ON ct.id = bc.contact_id "
+        "GROUP BY bc.cons_id"
+    )
+    pretty = pretty_sql(sql)
+    # 默认逗号分隔省略 SEPARATOR ','，兼容 Apache Doris 与 MySQL
+    assert "GROUP_CONCAT(DISTINCT ct.mobile) AS mobiles" in pretty
+    assert "GROUP_CONCAT(ct.contact_name) AS names" in pretty
+    assert "SEPARATOR ','" not in pretty
+    # 非逗号自定义分隔符原样保留
+    assert "GROUP_CONCAT(DISTINCT ct.mobile SEPARATOR ';') AS semi_mobiles" in pretty
+    # CURRENT_DATE 带括号、INTERVAL 整数不加引号
+    assert "DATE_SUB(CURRENT_DATE(), INTERVAL 1 YEAR) AS one_year_ago" in pretty
+    # 与原 SQL 100% MySQL AST 语义等价
+    assert sqlglot.parse_one(sql, dialect="mysql").sql(dialect="mysql") == sqlglot.parse_one(
+        pretty, dialect="mysql"
+    ).sql(dialect="mysql")
