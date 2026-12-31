@@ -27,7 +27,7 @@ from app.services.schema_utils import resolve_table_name, split_table_name
 logger = logging.getLogger(__name__)
 
 # 允许的业务域（docs/03 §4.5）
-VALID_DOMAINS = ("客户档案", "电费", "电量", "计量", "台区", "采集", "费控", "缴费", "其他")
+VALID_DOMAINS = ("客户档案", "电费", "电量", "电费电量", "计量", "台区", "采集", "费控", "缴费", "其他")
 
 # 案例 SQL 不允许 SELECT *（用户已确认）：否则无法建立列索引 / 按案例裁剪表结构
 SELECT_STAR_MESSAGE = "案例 SQL 请写全字段，不要用 SELECT *，否则无法建立列索引和裁剪表结构"

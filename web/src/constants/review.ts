@@ -28,6 +28,7 @@ export const EXAMPLE_DOMAIN_OPTIONS: string[] = [
   '客户档案',
   '电费',
   '电量',
+  '电费电量',
   '计量',
   '台区',
   '采集',

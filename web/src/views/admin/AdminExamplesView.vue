@@ -19,12 +19,11 @@ import {
 } from '@/api/admin'
 import { isApiNotFound, toErrorMessage } from '@/api/http'
 import type { ExampleItem, ExampleRejectedItem } from '@/api/types'
+import { EXAMPLE_DOMAIN_OPTIONS } from '@/constants/review'
 import { useKnowledgeStore } from '@/stores/knowledge'
 import { copyText } from '@/utils/clipboard'
 import { kbEmptyText, sqlBelongsToKb } from '@/utils/kb-filter'
 import { promptExampleTableChanges, promptMissingTables } from '@/utils/missing-tables'
-
-const DOMAIN_OPTIONS = ['客户档案', '电费', '电量', '计量', '台区', '采集', '费控', '缴费', '其他']
 
 const kb = useKnowledgeStore()
 const router = useRouter()
@@ -64,6 +63,23 @@ const formDialog = reactive({
 })
 
 const parsedSqlTexts = computed<string[]>(() => splitSqlTexts(importDialog.sqlInput))
+
+const domainOptions = computed<string[]>(() => {
+  const seen = new Set<string>(EXAMPLE_DOMAIN_OPTIONS)
+  const list = [...EXAMPLE_DOMAIN_OPTIONS]
+  for (const item of items.value) {
+    const d = item.domain?.trim()
+    if (d && !seen.has(d)) {
+      seen.add(d)
+      list.push(d)
+    }
+  }
+  const editing = formDialog.domain?.trim()
+  if (editing && !seen.has(editing)) {
+    list.push(editing)
+  }
+  return list
+})
 
 const sourceText = (source: string): string => {
   if (source === 'IMPORT') return '导入'
@@ -507,7 +523,7 @@ onMounted(async () => {
           @clear="applyFilters"
         />
         <el-select v-model="filters.domain" placeholder="全部业务域" clearable class="filter-select" @change="applyFilters">
-          <el-option v-for="domain in DOMAIN_OPTIONS" :key="domain" :label="domain" :value="domain" />
+          <el-option v-for="domain in domainOptions" :key="domain" :label="domain" :value="domain" />
         </el-select>
         <el-select v-model="filters.enabled" placeholder="全部状态" clearable class="filter-select" @change="applyFilters">
           <el-option label="已启用" value="true" />
@@ -668,7 +684,7 @@ onMounted(async () => {
         </el-form-item>
         <el-form-item label="业务域">
           <el-select v-model="formDialog.domain" class="domain-select">
-            <el-option v-for="domain in DOMAIN_OPTIONS" :key="domain" :label="domain" :value="domain" />
+            <el-option v-for="domain in domainOptions" :key="domain" :label="domain" :value="domain" />
           </el-select>
         </el-form-item>
         <el-form-item label="状态">
