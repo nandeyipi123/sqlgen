@@ -10,10 +10,13 @@ import re
 from dataclasses import dataclass, field
 
 from sqlalchemy import select, update
+import sqlglot
+from sqlglot import exp
 
 from app.core.db import PlatformSession
 from app.models import SqlExample
 from app.services.schema_context import schema_context
+from app.services.schema_utils import resolve_table_name, split_table_name
 from app.services.text_utils import keyword_overlap
 
 logger = logging.getLogger(__name__)
@@ -31,10 +34,6 @@ DOMAIN_KEYWORDS: dict[str, list[str]] = {
     "台区": ["台区", "线损", "供电量", "售电量", "容量"],
 }
 
-# 从 SQL 文本里提取表名（tables_used 为空时兜底）
-_TABLE_RE = re.compile(r"\b(c_[a-z0-9_]+)\b", re.I)
-
-
 @dataclass
 class ExampleHit:
     """一条命中的范例。"""
@@ -48,10 +47,38 @@ class ExampleHit:
 
 
 def _extract_tables(row: SqlExample) -> list[str]:
-    """范例用到的表：优先 tables_used，没有就从 SQL 里正则提取。"""
+    """范例用到的表：优先 tables_used，没有就用 sqlglot 从 SQL 里提取（保留 schema.table）。"""
     if row.tables_used:
         return [item.strip() for item in re.split(r"[,，\s]+", row.tables_used) if item.strip()]
-    return sorted({match.lower() for match in _TABLE_RE.findall(row.sql_text or "")})
+    text = (row.sql_text or "").strip()
+    if not text:
+        return []
+    try:
+        tree = sqlglot.parse_one(text, dialect="mysql")
+        cte_names = {
+            cte.alias.lower()
+            for cte in tree.find_all(exp.CTE)
+            if getattr(cte, "alias", None)
+        }
+        tables: set[str] = set()
+        for table in tree.find_all(exp.Table):
+            name = (table.name or "").strip()
+            if not name:
+                continue
+            if not table.db and name.lower() in cte_names:
+                continue
+            db_part = (table.db or "").strip()
+            tables.add(f"{db_part}.{name}".lower() if db_part else name.lower())
+        if tables:
+            return sorted(tables)
+    except Exception:  # noqa: BLE001 - 解析失败走正则兜底
+        pass
+    fallback: set[str] = set()
+    for match in re.finditer(r"(?is)\b(?:from|join)\s+([`\w\.]+)", text):
+        schema, bare = split_table_name(match.group(1))
+        if bare:
+            fallback.add(f"{schema}.{bare}".lower() if schema else bare.lower())
+    return sorted(fallback)
 
 
 def _domain_hit(question: str, domain: str | None) -> bool:
@@ -90,6 +117,8 @@ def search(
         table.table_name.lower(): (table.business_name or table.table_name)
         for table in schema_context.get_tables(ds_id)
     }
+    default_schema = schema_context.get_db_schema(ds_id)
+    known_names = {key: key for key in display_names}
 
     hits: list[ExampleHit] = []
     for row in row_list:
@@ -103,7 +132,14 @@ def search(
 
         # 3) 表名/字段名命中：范例用到的表，其中文名与问题有 2-gram 重合
         tables = _extract_tables(row)
-        if any(keyword_overlap(question, display_names.get(table, table)) >= 1 for table in tables):
+        table_labels = [
+            display_names.get(
+                resolve_table_name(table, known_names, default_schema) or table.lower(),
+                table,
+            )
+            for table in tables
+        ]
+        if any(keyword_overlap(question, label) >= 1 for label in table_labels):
             score += 2.0
 
         # 4) 归一化使用次数（最多加 1 分）

@@ -22,6 +22,7 @@ from sqlglot.errors import ParseError
 
 from app.core.config import settings
 from app.services.schema_context import schema_context
+from app.services.schema_utils import is_multi_schema, resolve_table_name, split_table_name
 
 logger = logging.getLogger(__name__)
 
@@ -123,7 +124,14 @@ def _available_tables_hint(whitelist: dict[str, set[str]]) -> str:
 
 def _available_columns_hint(table: str | None, whitelist: dict[str, set[str]]) -> str:
     if table:
-        columns = sorted(whitelist.get(table, set()))[:_MAX_HINT_COLUMNS]
+        cols_set = whitelist.get(table)
+        if cols_set is None:
+            table_lower = table.lower()
+            cols_set = next(
+                (cols for name, cols in whitelist.items() if name.lower() == table_lower),
+                set(),
+            )
+        columns = sorted(cols_set)[:_MAX_HINT_COLUMNS]
         return f"（{table} 的可用字段：{'、'.join(columns)}）" if columns else ""
     all_columns = sorted({column for columns in whitelist.values() for column in columns})[
         :_MAX_HINT_COLUMNS
@@ -147,7 +155,7 @@ def check(
     """
     sql = (sql or "").strip()
     if whitelist is None:
-        whitelist = schema_context.get_whitelist()
+        whitelist = schema_context.get_whitelist(ds_id)
     if not sql:
         return GuardResult(ok=False, errors=["SQL 为空"], verified=False, sql=sql)
     question = question or ""
@@ -355,17 +363,41 @@ def check(
                             f"{'、'.join(missing_orgs)}（如 org_no LIKE '{missing_orgs[0]}%'），请补充"
                         )
 
+    # 读取快照（用于多 Schema default_schema 提示和大表必填过滤字段校验）
+    snapshot = None
+    if (
+        ds_id is not None
+        or schema_context._loaded
+        or "get_snapshot" in schema_context.__dict__
+    ):
+        try:
+            snapshot = schema_context.get_snapshot(ds_id)
+        except Exception:  # noqa: BLE001 - 快照读取失败不阻断校验
+            snapshot = None
+    default_schema = snapshot.default_schema if snapshot is not None else ""
+
     # ④ 表名白名单（白名单为空时跳过，便于知识库没导入时系统仍能跑）
     if whitelist:
         known_tables = {name.lower(): name for name in whitelist}
+        multi_schema = is_multi_schema(whitelist.keys())
         for table in tables:
-            if table.lower() not in known_tables:
+            if multi_schema and "." not in table:
+                resolved = resolve_table_name(table, known_tables, default_schema)
+                if resolved:
+                    errors.append(f"表 {table} 缺少库名前缀，请写成 {resolved}")
+                else:
+                    errors.append(f"表 {table} 不在当前知识库允许范围内")
+            elif table.lower() not in known_tables:
                 errors.append(f"表 {table} 不存在{_available_tables_hint(whitelist)}")
 
         # ⑤ 字段白名单
         errors.extend(_check_columns(expression, whitelist))
     else:
         warnings.append("字段白名单为空（知识库未导入），已跳过表/字段校验")
+
+    # ⑤-b 大表必填过滤字段检查（t_table_dict.required_filter_cols）
+    if snapshot is not None:
+        errors.extend(_check_required_filters(expression, tables, snapshot))
 
     # 没写 LIMIT 只提醒，执行时外层包装（不修改原 SQL）
     if expression.find(exp.Limit) is None:
@@ -413,16 +445,39 @@ def _outer_output_names(select_expr: exp.Select) -> list[str]:
     return names
 
 
+def _table_full_name(table: exp.Table) -> str:
+    """提取表名：带库名前缀时返回 `db.table`，否则返回裸表名 `table`。"""
+    name = (table.name or "").strip()
+    if not name:
+        return ""
+    db = (table.db or "").strip()
+    return f"{db}.{name}" if db else name
+
+
+def _column_table_ref(column: exp.Column) -> str:
+    """提取列的表限定符（小写）：支持 `alias.col` 和 `schema.table.col`。"""
+    table = (column.table or "").strip()
+    if not table:
+        return ""
+    db = (column.db or "").strip()
+    return f"{db}.{table}".lower() if db else table.lower()
+
+
 def _real_tables(expression: exp.Expression) -> list[str]:
-    """提取 SQL 里真正访问的表（排除 CTE 名字）。"""
+    """提取 SQL 里真正访问的表（排除 CTE 名字；保留 schema.table 前缀）。"""
     cte_names = {cte.alias.lower() for cte in expression.find_all(exp.CTE) if cte.alias}
     tables: list[str] = []
+    seen_lower: set[str] = set()
     for table in expression.find_all(exp.Table):
-        name = table.name
-        if not name or name.lower() in cte_names:
+        name = (table.name or "").strip()
+        if not name:
             continue
-        if name not in tables:
-            tables.append(name)
+        if not table.db and name.lower() in cte_names:
+            continue
+        full = _table_full_name(table)
+        if full.lower() not in seen_lower:
+            seen_lower.add(full.lower())
+            tables.append(full)
     return tables
 
 
@@ -459,18 +514,105 @@ def _scope_bindings(
         for table in source.find_all(exp.Table):
             if table.find_ancestor(exp.Select) is not select_expr:
                 continue
-            name = table.name
+            name = (table.name or "").strip()
             if not name:
                 continue
-            if name.lower() in cte_names:
+            if not table.db and name.lower() in cte_names:
                 derived_aliases.add((table.alias_or_name or name).lower())
                 derived_aliases.add(name.lower())
                 continue
-            real_tables.add(name.lower())
-            alias_map[(table.alias_or_name or name).lower()] = name
-            alias_map[name.lower()] = name
+            full = _table_full_name(table)
+            real_tables.add(full.lower())
+            alias_map[full.lower()] = full
+            if table.alias:
+                alias_map[table.alias.lower()] = full
+            else:
+                alias_map[name.lower()] = full
 
     return alias_map, derived_aliases, real_tables
+
+
+def _check_required_filters(
+    expression: exp.Expression,
+    tables: list[str],
+    snapshot,
+) -> list[str]:
+    """大表必填过滤字段校验：引用的表若有 required_filter_cols，须至少命中一列于 WHERE 或 JOIN ON。"""
+    req_map: dict[str, tuple[str, list[str]]] = {
+        table.table_name.lower(): (table.table_name, list(table.required_filter_cols))
+        for table in getattr(snapshot, "tables", []) or []
+        if getattr(table, "required_filter_cols", None)
+    }
+    if not req_map:
+        return []
+
+    cte_names = {cte.alias.lower() for cte in expression.find_all(exp.CTE) if cte.alias}
+    scope_cache: dict[int, tuple[dict[str, str], set[str], set[str]]] = {}
+
+    def get_scope(select_expr: exp.Select) -> tuple[dict[str, str], set[str], set[str]]:
+        key = id(select_expr)
+        cached = scope_cache.get(key)
+        if cached is None:
+            cached = _scope_bindings(select_expr, cte_names)
+            scope_cache[key] = cached
+        return cached
+
+    predicate_roots: list[exp.Expression] = list(expression.find_all(exp.Where))
+    for join in expression.find_all(exp.Join):
+        on_expr = join.args.get("on")
+        if on_expr is not None:
+            predicate_roots.append(on_expr)
+
+    filtered_by_table: dict[str, set[str]] = {}
+    derived_filtered_cols: set[str] = set()
+
+    for root in predicate_roots:
+        for column in root.find_all(exp.Column):
+            col_name = (column.name or "").strip().lower()
+            if not col_name:
+                continue
+            table_ref = _column_table_ref(column)
+            scope = column.find_ancestor(exp.Select)
+            if table_ref:
+                real: str | None = None
+                is_derived = False
+                cursor = scope
+                while cursor is not None:
+                    s_aliases, s_derived, _ = get_scope(cursor)
+                    if table_ref in s_aliases:
+                        real = s_aliases[table_ref]
+                        break
+                    if table_ref in s_derived:
+                        is_derived = True
+                        break
+                    cursor = cursor.find_ancestor(exp.Select)
+                if real is not None:
+                    filtered_by_table.setdefault(real.lower(), set()).add(col_name)
+                elif is_derived:
+                    derived_filtered_cols.add(col_name)
+            else:
+                cursor = scope
+                while cursor is not None:
+                    _, s_derived, s_tables = get_scope(cursor)
+                    for tbl in s_tables:
+                        filtered_by_table.setdefault(tbl, set()).add(col_name)
+                    if s_derived:
+                        derived_filtered_cols.add(col_name)
+                    cursor = cursor.find_ancestor(exp.Select)
+
+    errors: list[str] = []
+    for table in tables:
+        entry = req_map.get(table.lower())
+        if entry is None:
+            continue
+        display_table, req_cols = entry
+        hit_cols = filtered_by_table.get(table.lower(), set()) | derived_filtered_cols
+        if not any(col.lower() in hit_cols for col in req_cols):
+            cols_text = "、".join(req_cols)
+            errors.append(
+                f"大表 {display_table} 缺少必填过滤条件（请至少按以下字段之一过滤：{cols_text}）"
+            )
+    return errors
 
 
 def _check_columns(expression: exp.Expression, whitelist: dict[str, set[str]]) -> list[str]:
@@ -482,6 +624,7 @@ def _check_columns(expression: exp.Expression, whitelist: dict[str, set[str]]) -
         table.lower(): {column.lower() for column in columns}
         for table, columns in whitelist.items()
     }
+    multi_schema = is_multi_schema(whitelist.keys())
 
     cte_names = {cte.alias.lower() for cte in expression.find_all(exp.CTE) if cte.alias}
 
@@ -493,11 +636,15 @@ def _check_columns(expression: exp.Expression, whitelist: dict[str, set[str]]) -
     }
     global_alias_map: dict[str, str] = {}
     for table in expression.find_all(exp.Table):
-        name = table.name
-        if not name or name.lower() in cte_names:
+        name = (table.name or "").strip()
+        if not name or (not table.db and name.lower() in cte_names):
             continue
-        global_alias_map[(table.alias_or_name or name).lower()] = name
-        global_alias_map[name.lower()] = name
+        full = _table_full_name(table)
+        global_alias_map[full.lower()] = full
+        if table.alias:
+            global_alias_map[table.alias.lower()] = full
+        else:
+            global_alias_map[name.lower()] = full
 
     real_tables = {name.lower() for name in _real_tables(expression)}
     union_columns: set[str] = set()
@@ -521,7 +668,7 @@ def _check_columns(expression: exp.Expression, whitelist: dict[str, set[str]]) -
         column_name = column.name
         if not column_name:
             continue
-        table_ref = (column.table or "").lower()
+        table_ref = _column_table_ref(column)
         scope = column.find_ancestor(exp.Select)
         key = (id(scope) if scope is not None else 0, table_ref, column_name.lower())
         if key in checked:
@@ -558,6 +705,9 @@ def _check_columns(expression: exp.Expression, whitelist: dict[str, set[str]]) -
                 else:
                     warnings.append(f"字段 {table_ref}.{column_name} 无法解析所属表（试跑兜底）")
                 continue
+            if multi_schema and "." not in real and real.lower() not in columns_lower:
+                # 缺少库名前缀的表已在表名白名单阶段报错，不再重复报字段不存在
+                continue
             if column_name.lower() not in columns_lower.get(real.lower(), set()):
                 errors.append(
                     f"字段 {real}.{column_name} 不存在{_available_columns_hint(real, whitelist)}"
@@ -575,6 +725,10 @@ def _check_columns(expression: exp.Expression, whitelist: dict[str, set[str]]) -
                 if s_derived:
                     has_derived = True
                 cursor = cursor.find_ancestor(exp.Select)
+            if multi_schema and visible_tables and all(
+                "." not in tbl and tbl not in columns_lower for tbl in visible_tables
+            ):
+                continue
             visible_cols: set[str] = set()
             for table in visible_tables:
                 visible_cols |= columns_lower.get(table, set())
@@ -602,14 +756,19 @@ def _degraded_check(sql: str, whitelist: dict[str, set[str]]) -> GuardResult:
         warnings.append("字段白名单为空（知识库未导入），已放行")
         return GuardResult(ok=True, warnings=warnings, parse_ok=False, verified=False, sql=sql)
 
-    # 从 FROM / JOIN 后提取表名与别名
+    # 从 FROM / JOIN 后提取表名与别名（兼容单 Schema 与多 Schema `schema.table`）
+    wl_lower = {name.lower(): name for name in whitelist}
     alias_to_table: dict[str, str] = {}
     for raw_name, raw_alias in re.findall(
         r"(?is)\b(?:from|join)\s+([`\w.]+)(?:\s+(?:as\s+)?([`\w]+))?", cleaned
     ):
-        table = raw_name.strip("`").split(".")[-1]
-        if table.lower() in {name.lower() for name in whitelist}:
+        schema_part, bare_part = split_table_name(raw_name)
+        qualified = f"{schema_part}.{bare_part}" if schema_part else bare_part
+        table = wl_lower.get(qualified.lower()) or wl_lower.get(bare_part.lower()) or bare_part
+        if table.lower() in wl_lower:
             alias_to_table[table.lower()] = table
+            if not raw_alias:
+                alias_to_table[bare_part.lower()] = table
         alias = (raw_alias or "").strip("`").lower()
         if alias and alias not in {
             "where", "on", "join", "group", "order", "limit", "having",

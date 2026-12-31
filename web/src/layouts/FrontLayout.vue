@@ -105,7 +105,7 @@ onMounted(() => {
           <span class="brand-mark">SQL</span>
           <span class="brand-text">
             <strong>SQLGen</strong>
-            <small>电力营销智能取数</small>
+            <small>数据中台智能取数</small>
           </span>
         </div>
         <el-menu class="header-menu" mode="horizontal" :default-active="activeMenu" :ellipsis="false" router>
@@ -118,7 +118,7 @@ onMounted(() => {
       </div>
 
       <div class="header-right">
-        <KnowledgeBaseSelect width="230px" />
+        <KnowledgeBaseSelect width="250px" />
         <el-tooltip :content="healthTooltip" placement="bottom-end">
           <el-tag class="health-tag" :type="healthTagType" size="small" effect="plain" @click="checkHealth">
             {{ healthText }}

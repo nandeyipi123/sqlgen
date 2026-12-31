@@ -9,11 +9,12 @@ from sqlalchemy import func, or_, select
 
 from app.core.db import PlatformSession
 from app.core.errors import BizError
-from app.models import CodeDict, ColumnDict, ColumnEnum, TableDict
+from app.models import CodeDict, ColumnDict, ColumnEnum, Datasource, TableDict
 from app.services.llm_client import llm_client
 from app.services.llm_json import parse_json_object
 from app.services.prompt_builder import load_template
 from app.services.schema_context import schema_context
+from app.services.schema_utils import bare_table_name, parse_required_filter_cols
 
 logger = logging.getLogger(__name__)
 
@@ -27,9 +28,12 @@ def _table_to_dict(row: TableDict, column_count: int, pending_count: int) -> dic
     return {
         "id": row.id,
         "dsId": row.ds_id,
+        "schemaName": row.schema_name or "",
         "tableName": row.table_name,
+        "rawTableName": bare_table_name(row.table_name),
         "businessName": row.business_name,
         "tableComment": row.table_comment,
+        "requiredFilterCols": row.required_filter_cols,
         "columnCount": column_count,
         "pendingCount": pending_count,
         "isCommon": bool(row.is_common),
@@ -92,21 +96,41 @@ def _enriched_column(row: ColumnDict) -> dict:
 
 
 # ---------- 表字典 ----------
+def list_schemas(ds_id: int) -> list[str]:
+    """返回某知识库下全部非空 schema_name（默认库 db_schema 排第一，其余按字母序）。"""
+    with PlatformSession() as db:
+        ds = db.get(Datasource, ds_id)
+        default_schema = (ds.db_schema or "").strip() if ds is not None else ""
+        rows = db.scalars(
+            select(TableDict.schema_name)
+            .where(TableDict.ds_id == ds_id, TableDict.schema_name != "")
+            .distinct()
+        ).all()
+    schemas = {(name or "").strip() for name in rows if (name or "").strip()}
+    return sorted(
+        schemas,
+        key=lambda s: (0 if default_schema and s.lower() == default_schema.lower() else 1, s.lower()),
+    )
+
+
 def list_tables(
     page: int = 1,
     size: int = 20,
     keyword: str | None = None,
     review_status: int | None = None,
     ds_id: int | None = None,
+    schema_name: str | None = None,
 ) -> dict:
     """表列表：带字段数、待审字段数；ds_id 为空表示所有知识库。"""
     page = max(page, 1)
-    # 表池页一次展示全部表（M18 数仓导入后 251 张，不能再用 100 的上限截断）
-    size = min(max(size, 1), 500)
+    # 多 Schema 场景表数可能超过 500，上限放宽至 1000
+    size = min(max(size, 1), 1000)
     with PlatformSession() as db:
         stmt = select(TableDict)
         if ds_id is not None:
             stmt = stmt.where(TableDict.ds_id == ds_id)
+        if schema_name:
+            stmt = stmt.where(TableDict.schema_name == schema_name.strip())
         if keyword:
             like = f"%{keyword.strip()}%"
             stmt = stmt.where(
@@ -155,8 +179,9 @@ def update_table(
     business_name: str | None = None,
     is_common: bool | None = None,
     pool_status: int | None = None,
+    required_filter_cols: str | None = None,
 ) -> dict:
-    """修改表的中文名 / 常用标记 / 表池状态。"""
+    """修改表的中文名 / 常用标记 / 表池状态 / 大表必填过滤字段。"""
     with PlatformSession() as db:
         row = db.get(TableDict, table_id)
         if row is None:
@@ -169,6 +194,9 @@ def update_table(
             if pool_status not in (0, 1, 2):
                 raise BizError("表池状态只能是 0未纳入 / 1核心表 / 2关注")
             row.pool_status = pool_status
+        if required_filter_cols is not None:
+            parsed = parse_required_filter_cols(required_filter_cols)
+            row.required_filter_cols = ",".join(parsed) if parsed else None
         db.commit()
         counts = db.execute(
             select(func.count(ColumnDict.id)).where(
@@ -194,6 +222,7 @@ def list_columns(
     page: int = 1,
     size: int = 100,
     ds_id: int | None = None,
+    schema_name: str | None = None,
 ) -> dict:
     """字段列表（含 AI 建议）；ds_id 指定知识库，避免未来同名表串库。"""
     page = max(page, 1)
@@ -202,6 +231,13 @@ def list_columns(
         stmt = select(ColumnDict)
         if ds_id is not None:
             stmt = stmt.where(ColumnDict.ds_id == ds_id)
+        if schema_name:
+            schema_tables = select(TableDict.table_name).where(
+                TableDict.schema_name == schema_name.strip()
+            )
+            if ds_id is not None:
+                schema_tables = schema_tables.where(TableDict.ds_id == ds_id)
+            stmt = stmt.where(ColumnDict.table_name.in_(schema_tables))
         if table_name:
             stmt = stmt.where(ColumnDict.table_name == table_name)
         if review_status is not None:
@@ -445,13 +481,18 @@ def ai_suggest(table_names: list[str] | None = None) -> dict:
 
 # ---------- 前台只读字典 ----------
 def public_tables(
-    keyword: str | None = None, common_only: bool = False, ds_id: int | None = None
+    keyword: str | None = None,
+    common_only: bool = False,
+    ds_id: int | None = None,
+    schema_name: str | None = None,
 ) -> dict:
     """前台查表列表（只查当前知识库）。"""
     with PlatformSession() as db:
         stmt = select(TableDict)
         if ds_id is not None:
             stmt = stmt.where(TableDict.ds_id == ds_id)
+        if schema_name:
+            stmt = stmt.where(TableDict.schema_name == schema_name.strip())
         if keyword:
             like = f"%{keyword.strip()}%"
             stmt = stmt.where(
@@ -467,9 +508,12 @@ def public_tables(
         items = [
             {
                 "dsId": row.ds_id,
+                "schemaName": row.schema_name or "",
                 "tableName": row.table_name,
+                "rawTableName": bare_table_name(row.table_name),
                 "displayName": row.business_name or row.table_name,
                 "tableComment": row.table_comment,
+                "requiredFilterCols": row.required_filter_cols,
                 "columnCount": int(counts.get(row.table_name, 0)),
                 "isCommon": bool(row.is_common),
             }
@@ -540,13 +584,16 @@ def public_table_columns(
 
 
 def public_search_columns(
-    keyword: str | None = None, limit: int = 50, ds_id: int | None = None
+    keyword: str | None = None,
+    limit: int = 50,
+    ds_id: int | None = None,
+    schema_name: str | None = None,
 ) -> dict:
     """跨表搜字段（前台字段速查），只查当前知识库。"""
     limit = min(max(limit, 1), 200)
     with PlatformSession() as db:
         stmt = (
-            select(ColumnDict, TableDict.business_name)
+            select(ColumnDict, TableDict.business_name, TableDict.schema_name)
             .join(TableDict, TableDict.table_name == ColumnDict.table_name)
             .where(ColumnDict.ds_id == TableDict.ds_id)
             .order_by(ColumnDict.table_name, ColumnDict.id)
@@ -554,6 +601,8 @@ def public_search_columns(
         )
         if ds_id is not None:
             stmt = stmt.where(ColumnDict.ds_id == ds_id)
+        if schema_name:
+            stmt = stmt.where(TableDict.schema_name == schema_name.strip())
         if keyword:
             like = f"%{keyword.strip()}%"
             stmt = stmt.where(
@@ -563,13 +612,15 @@ def public_search_columns(
         items = [
             {
                 "dsId": column.ds_id,
+                "schemaName": table_schema or "",
                 "tableName": column.table_name,
+                "rawTableName": bare_table_name(column.table_name),
                 "tableDisplayName": table_display or column.table_name,
                 "columnName": column.column_name,
                 "columnDisplayName": column.business_name or "-",
                 "dataType": column.data_type,
             }
-            for column, table_display in rows
+            for column, table_display, table_schema in rows
         ]
     return {"list": items}
 

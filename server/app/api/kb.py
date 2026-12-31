@@ -38,11 +38,27 @@ def list_knowledge_bases(token: TokenInfo = Depends(require_any_token)):
                 .group_by(TableDict.ds_id)
             ).all()
         )
+        schema_rows = db.execute(
+            select(TableDict.ds_id, TableDict.schema_name)
+            .where(TableDict.schema_name != "")
+            .distinct()
+        ).all()
+    schemas_by_ds: dict[int, set[str]] = {}
+    for ds_id_val, schema_name in schema_rows:
+        cleaned = (schema_name or "").strip()
+        if cleaned:
+            schemas_by_ds.setdefault(int(ds_id_val), set()).add(cleaned)
     items = []
     for row in rows:
         effective = (row.exec_verify_mode or global_mode).upper()
         if effective not in EXEC_MODES:
             effective = "AUTO"
+        raw_schemas = schemas_by_ds.get(row.id, set())
+        default_schema = (row.db_schema or "").strip()
+        ordered_schemas = sorted(
+            raw_schemas,
+            key=lambda s: (0 if default_schema and s.lower() == default_schema.lower() else 1, s.lower()),
+        )
         items.append(
             {
                 "id": row.id,
@@ -54,6 +70,9 @@ def list_knowledge_bases(token: TokenInfo = Depends(require_any_token)):
                 # 库级档位（null=继承全局）与最终生效档位
                 "execVerifyMode": row.exec_verify_mode,
                 "effectiveExecVerifyMode": effective,
+                # 多 Schema 支持
+                "schemas": ordered_schemas,
+                "schemaCount": len(ordered_schemas),
             }
         )
     return api_success(items)

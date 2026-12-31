@@ -21,6 +21,7 @@ from app.models import Glossary, PromptTemplate
 from app.services import example_match, example_service
 from app.services.example_service import ExampleHit
 from app.services.schema_context import KEY_COLUMNS, schema_context
+from app.services.schema_utils import resolve_table_name
 from app.services.text_utils import estimate_tokens
 
 logger = logging.getLogger(__name__)
@@ -177,13 +178,14 @@ def _merge_case_table_columns(
     """命中案例引用列闭包并集；只保留核心池表。"""
     whitelist = schema_context.get_whitelist(ds_id)
     pool_names = {name.lower(): name for name in whitelist}
+    default_schema = schema_context.get_db_schema(ds_id)
     merged: dict[str, set[str]] = {}
     for example in match.matched:
         referenced = example.referenced or example_match.extract_referenced_columns(
             example.sql_text, ds_id
         )
         for table_name, columns in referenced.items():
-            actual = pool_names.get(table_name.lower())
+            actual = resolve_table_name(table_name, pool_names, default_schema)
             if actual is None:
                 logger.warning(
                     "案例 %s 引用的表 %s 不在核心池，跳过（不自动改池）", example.id, table_name
@@ -196,18 +198,22 @@ def _merge_case_table_columns(
 def _key_columns_for(table_name: str, ds_id: int | None) -> set[str]:
     """某表在字典里存在且属于 KEY_COLUMNS 的列；没有键列时退回第一列。"""
     key_names = {name.lower() for name in KEY_COLUMNS}
-    for table in schema_context.get_tables(ds_id):
-        if table.table_name.lower() != table_name.lower():
-            continue
-        keys = {
-            column.column_name
-            for column in table.columns
-            if column.column_name.lower() in key_names
-        }
-        if keys:
-            return keys
-        return {table.columns[0].column_name} if table.columns else set()
-    return set()
+    tables = schema_context.get_tables(ds_id)
+    lookup = {table.table_name.lower(): table for table in tables}
+    resolved = resolve_table_name(
+        table_name, {key: key for key in lookup}, schema_context.get_db_schema(ds_id)
+    )
+    table = lookup.get(resolved) if resolved else None
+    if table is None:
+        return set()
+    keys = {
+        column.column_name
+        for column in table.columns
+        if column.column_name.lower() in key_names
+    }
+    if keys:
+        return keys
+    return {table.columns[0].column_name} if table.columns else set()
 
 
 def _case_example_hits(
@@ -280,6 +286,7 @@ def _plan_table_columns(
     if not plan_tables:
         return {}
     pool_names = {name.lower(): name for name in schema_context.get_whitelist(ds_id)}
+    default_schema = schema_context.get_db_schema(ds_id)
     columns_by_table = {
         table.table_name.lower(): {
             column.column_name for column in table.columns
@@ -289,7 +296,7 @@ def _plan_table_columns(
     }
     result: dict[str, set[str]] = {}
     for raw_name in plan_tables:
-        actual = pool_names.get(str(raw_name).lower())
+        actual = resolve_table_name(str(raw_name), pool_names, default_schema)
         if actual is None:
             continue
         cols = columns_by_table.get(actual.lower())
@@ -333,12 +340,13 @@ def build_generate_messages(
     plan_columns = _plan_table_columns(plan_tables, ds_id)
     # 追问微调：只保留属于当前 ds_id 核心池的上一轮表名（去重保序）
     prev_core: list[str] = []
+    default_schema = schema_context.get_db_schema(ds_id)
     if prev_tables:
         prev_pool_names = {
             name.lower(): name for name in schema_context.get_whitelist(ds_id)
         }
         for raw_name in prev_tables:
-            actual = prev_pool_names.get(str(raw_name).strip().lower())
+            actual = resolve_table_name(str(raw_name), prev_pool_names, default_schema)
             if actual and actual not in prev_core:
                 prev_core.append(actual)
 
@@ -367,14 +375,18 @@ def build_generate_messages(
                                 glossary_tables=glossary_tables,
                             )
                             for table_name, columns in recalled.items():
-                                actual = pool_names.get(table_name.lower())
+                                actual = resolve_table_name(
+                                    table_name, pool_names, default_schema
+                                )
                                 if actual is None:
                                     continue
                                 merged.setdefault(actual, set()).update(columns)
                         # O6-1：命中口径的关联表（核心池内）并入闭包；已有表补键
                         related_core: list[str] = []
                         for raw_name in glossary_tables:
-                            actual = pool_names.get(raw_name.lower())
+                            actual = resolve_table_name(
+                                raw_name, pool_names, default_schema
+                            )
                             if actual is None:
                                 continue
                             related_core.append(actual)

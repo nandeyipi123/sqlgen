@@ -19,6 +19,7 @@ from sqlglot import exp
 from app.core.db import PlatformSession
 from app.models import Glossary, SqlExample
 from app.services.schema_context import POOL_CORE, schema_context
+from app.services.schema_utils import resolve_table_name
 from app.services.text_utils import bigrams, keyword_overlap
 
 logger = logging.getLogger(__name__)
@@ -304,20 +305,44 @@ def extract_referenced_columns(sql: str, ds_id: int | None = None) -> dict[str, 
     if _has_star_projection(select_expr):
         return {}
 
+    lookup_names = {key: key for key in lookup}
+    default_schema = getattr(snapshot, "default_schema", "") or getattr(snapshot, "db_schema", "") or ""
+    cte_names = {
+        cte.alias.lower()
+        for cte in tree.find_all(exp.CTE)
+        if getattr(cte, "alias", None)
+    }
+
+    def resolve_ast_table(table: exp.Table) -> str | None:
+        name = (table.name or "").strip()
+        if not name:
+            return None
+        if not table.db and name.lower() in cte_names:
+            return None
+        db_part = (table.db or "").strip()
+        raw = f"{db_part}.{name}" if db_part else name
+        key = resolve_table_name(raw, lookup_names, default_schema)
+        return lookup[key].table_name if key else None
+
     alias_to_table: dict[str, str] = {}
-    derived_aliases: set[str] = set()
+    derived_aliases: set[str] = set(cte_names)
     for subquery in tree.find_all(exp.Subquery):
         alias = (subquery.alias or "").lower()
         if alias:
             derived_aliases.add(alias)
     for table in tree.find_all(exp.Table):
-        name = table.name
-        if not name or name.lower() not in lookup:
+        actual = resolve_ast_table(table)
+        if not actual:
             continue
-        actual = lookup[name.lower()].table_name
-        alias_to_table[name.lower()] = actual
-        alias = table.alias_or_name or name
-        alias_to_table[alias.lower()] = actual
+        name = (table.name or "").strip()
+        db_part = (table.db or "").strip()
+        full_lower = f"{db_part}.{name}".lower() if db_part else name.lower()
+        alias_to_table[full_lower] = actual
+        alias_to_table[actual.lower()] = actual
+        if table.alias:
+            alias_to_table[table.alias.lower()] = actual
+        else:
+            alias_to_table[name.lower()] = actual
 
     owners: dict[str, list[str]] = {}
     for table in lookup.values():
@@ -325,40 +350,78 @@ def extract_referenced_columns(sql: str, ds_id: int | None = None) -> dict[str, 
             owners.setdefault(column.column_name.lower(), []).append(table.table_name)
 
     # 整条 SQL AST 中真实出现的表（只包含当前知识库字典里存在的表）
-    sql_tables: set[str] = {
-        lookup[table.name.lower()].table_name
-        for table in tree.find_all(exp.Table)
-        if table.name and table.name.lower() in lookup
-    }
+    sql_tables: set[str] = set()
+    for table in tree.find_all(exp.Table):
+        actual = resolve_ast_table(table)
+        if actual:
+            sql_tables.add(actual)
 
-    def scope_tables(select_expr: exp.Select) -> list[str]:
-        """当前 SELECT 直接 FROM/JOIN 的表（不含子查询里的表）。"""
-        nodes: list[exp.Table] = []
-        from_expr = select_expr.args.get("from_") or select_expr.args.get("from")
+    scope_binding_cache: dict[int, tuple[dict[str, str], set[str], list[str]]] = {}
+
+    def scope_bindings(select_node: exp.Select) -> tuple[dict[str, str], set[str], list[str]]:
+        """当前 SELECT 直接 FROM/JOIN 的别名映射、派生表别名与真实表列表（不含嵌套子查询内部）。"""
+        cache_key = id(select_node)
+        cached = scope_binding_cache.get(cache_key)
+        if cached is not None:
+            return cached
+        sources: list[exp.Expression] = []
+        from_expr = select_node.args.get("from_") or select_node.args.get("from")
         if from_expr is not None:
-            nodes.extend(from_expr.find_all(exp.Table))
-        for join in select_expr.args.get("joins") or []:
-            nodes.extend(join.find_all(exp.Table))
-        result: list[str] = []
-        for table in nodes:
-            if table.find_ancestor(exp.Select) is not select_expr:
-                continue
-            name = table.name
-            if name and name.lower() in lookup:
-                result.append(lookup[name.lower()].table_name)
-        return result
+            sources.append(from_expr)
+        for join in select_node.args.get("joins") or []:
+            sources.append(join)
 
-    def scope_derived_outputs(select_expr: exp.Select) -> set[str]:
+        s_aliases: dict[str, str] = {}
+        s_derived: set[str] = set(cte_names)
+        s_tables: list[str] = []
+        for source in sources:
+            for subquery in source.find_all(exp.Subquery):
+                if subquery.find_ancestor(exp.Select) is not select_node:
+                    continue
+                if subquery.alias:
+                    s_derived.add(subquery.alias.lower())
+            for table in source.find_all(exp.Table):
+                if table.find_ancestor(exp.Select) is not select_node:
+                    continue
+                name = (table.name or "").strip()
+                if not name:
+                    continue
+                if not table.db and name.lower() in cte_names:
+                    s_derived.add((table.alias_or_name or name).lower())
+                    s_derived.add(name.lower())
+                    continue
+                actual = resolve_ast_table(table)
+                if not actual:
+                    continue
+                s_tables.append(actual)
+                db_part = (table.db or "").strip()
+                full_lower = f"{db_part}.{name}".lower() if db_part else name.lower()
+                s_aliases[full_lower] = actual
+                s_aliases[actual.lower()] = actual
+                if table.alias:
+                    s_aliases[table.alias.lower()] = actual
+                else:
+                    s_aliases[name.lower()] = actual
+
+        result_tuple = (s_aliases, s_derived, s_tables)
+        scope_binding_cache[cache_key] = result_tuple
+        return result_tuple
+
+    def scope_tables(select_node: exp.Select) -> list[str]:
+        """当前 SELECT 直接 FROM/JOIN 的表（不含子查询里的表）。"""
+        return scope_bindings(select_node)[2]
+
+    def scope_derived_outputs(select_node: exp.Select) -> set[str]:
         """当前 SELECT 直接引用的子查询(Derived Table)的输出列名（归一化）。"""
         nodes: list[exp.Subquery] = []
-        from_expr = select_expr.args.get("from_") or select_expr.args.get("from")
+        from_expr = select_node.args.get("from_") or select_node.args.get("from")
         if from_expr is not None:
             nodes.extend(from_expr.find_all(exp.Subquery))
-        for join in select_expr.args.get("joins") or []:
+        for join in select_node.args.get("joins") or []:
             nodes.extend(join.find_all(exp.Subquery))
         outputs: set[str] = set()
         for subquery in nodes:
-            if subquery.find_ancestor(exp.Select) is not select_expr:
+            if subquery.find_ancestor(exp.Select) is not select_node:
                 continue
             sub = subquery.find(exp.Select)
             if sub is None:
@@ -382,17 +445,37 @@ def extract_referenced_columns(sql: str, ds_id: int | None = None) -> dict[str, 
         referenced.setdefault(table.table_name, set()).add(actual)
 
     for column in tree.find_all(exp.Column):
-        qualifier = column.table
+        col_table = (column.table or "").strip()
+        col_db = (column.db or "").strip()
+        qualifier = f"{col_db}.{col_table}" if col_db and col_table else col_table
         column_name = column.name
         if not column_name:
             continue
         if qualifier:
-            if qualifier.lower() in derived_aliases:
+            q_lower = qualifier.lower()
+            table_name: str | None = None
+            is_derived = False
+            scope = column.find_ancestor(exp.Select)
+            while scope is not None:
+                s_aliases, s_derived, _ = scope_bindings(scope)
+                if q_lower in s_aliases:
+                    table_name = s_aliases[q_lower]
+                    break
+                if q_lower in s_derived:
+                    is_derived = True
+                    break
+                scope = scope.find_ancestor(exp.Select)
+            if is_derived:
                 # 引用派生表别名（如子查询 x.qf_amt），底层字段由其内部查询负责
                 continue
-            table_name = alias_to_table.get(qualifier.lower())
-            if table_name is None and qualifier.lower() in lookup:
-                table_name = lookup[qualifier.lower()].table_name
+            if table_name is None:
+                if q_lower in derived_aliases:
+                    continue
+                table_name = alias_to_table.get(q_lower)
+                if table_name is None:
+                    resolved_key = resolve_table_name(qualifier, lookup_names, default_schema)
+                    if resolved_key:
+                        table_name = lookup[resolved_key].table_name
             if table_name:
                 add(table_name, column_name)
         else:
@@ -664,6 +747,23 @@ def match_examples(
             continue
         break
 
+    snapshot = None
+    if schema_context._loaded or "get_snapshot" in schema_context.__dict__:
+        try:
+            snapshot = schema_context.get_snapshot(ds_id)
+        except Exception:  # noqa: BLE001
+            snapshot = None
+
+    def _normalize_referenced(raw_ref: dict[str, set[str]]) -> dict[str, set[str]]:
+        if not raw_ref or snapshot is None or not snapshot.is_multi_schema:
+            return raw_ref
+        known = {t.table_name.lower(): t.table_name for t in snapshot.tables}
+        normalized_ref: dict[str, set[str]] = {}
+        for tbl, cols in raw_ref.items():
+            resolved = resolve_table_name(tbl, known, snapshot.default_schema) or tbl
+            normalized_ref.setdefault(resolved, set()).update(cols)
+        return normalized_ref
+
     matched = [
         MatchedExample(
             id=item["example"].id,
@@ -673,7 +773,7 @@ def match_examples(
             score=round(3.0 * len(item["covered"]) + item["q_sim"], 2),
             covered=item["covered"],
             missing=item["missing"],
-            referenced=item["example"].referenced,
+            referenced=_normalize_referenced(item["example"].referenced),
         )
         for item in selected
     ]

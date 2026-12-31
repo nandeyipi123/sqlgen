@@ -28,12 +28,15 @@ const keyword = ref('')
 const scopeFilter = ref<GlossaryScopeFilter>('ds')
 const items = ref<GlossaryItem[]>([])
 const total = ref(0)
+let loadSeq = 0
 
 const dialog = reactive({
   visible: false,
   isEdit: false,
   editId: 0,
-  /** 作用域：GLOBAL 全局 / KB 当前知识库 */
+  /** 编辑原条目所属业务系统（all 视图下编辑时避免误改所属系统） */
+  originalDsId: 0,
+  /** 作用域：GLOBAL 全局 / KB 当前业务系统 */
   scope: 'KB' as 'GLOBAL' | 'KB',
   columns: {} as Record<string, string>,
   form: {
@@ -55,20 +58,24 @@ function handleError(error: unknown, action: string): void {
 }
 
 async function loadList(): Promise<void> {
+  const seq = ++loadSeq
   loading.value = true
   try {
     const result = await getGlossaryListByScope(scopeFilter.value, kb.currentKbId, keyword.value.trim())
+    if (seq !== loadSeq) return
     items.value = result.list
     total.value = result.total
     pending.value = false
   } catch (error) {
+    if (seq !== loadSeq) return
     handleError(error, '加载口径列表')
   } finally {
-    loading.value = false
+    if (seq === loadSeq) loading.value = false
   }
 }
 
 function resetForm(): void {
+  dialog.originalDsId = kb.currentKbId
   dialog.scope = 'KB'
   dialog.form = {
     term: '',
@@ -91,7 +98,8 @@ function openEdit(row: unknown): void {
   const item = row as GlossaryItem
   dialog.isEdit = true
   dialog.editId = item.id
-  dialog.scope = item.dsId === 0 ? 'GLOBAL' : 'KB'
+  dialog.originalDsId = typeof item.dsId === 'number' && item.dsId > 0 ? item.dsId : kb.currentKbId
+  dialog.scope = item.dsId === 0 || item.scope === 'GLOBAL' ? 'GLOBAL' : 'KB'
   dialog.form = {
     term: item.term,
     synonyms: item.synonyms ?? '',
@@ -122,8 +130,9 @@ function validate(): boolean {
 async function submitForm(): Promise<void> {
   if (!validate()) return
   saving.value = true
+  const targetDsId = dialog.isEdit && dialog.originalDsId > 0 ? dialog.originalDsId : kb.currentKbId
   const payload: GlossaryPayload = {
-    dsId: dialog.scope === 'GLOBAL' ? 0 : kb.currentKbId,
+    dsId: dialog.scope === 'GLOBAL' ? 0 : targetDsId,
     term: dialog.form.term.trim(),
     synonyms: dialog.form.synonyms.trim(),
     definition: dialog.form.definition.trim(),
@@ -240,9 +249,9 @@ onMounted(() => {
     <el-card shadow="never" class="search-card">
       <div class="search-bar">
         <el-radio-group v-model="scopeFilter" size="small" @change="loadList">
-          <el-radio-button value="ds">本库</el-radio-button>
+          <el-radio-button value="ds">本系统</el-radio-button>
           <el-radio-button value="global">全局</el-radio-button>
-          <el-radio-button value="all">全部库</el-radio-button>
+          <el-radio-button value="all">全部系统</el-radio-button>
         </el-radio-group>
         <el-input
           v-model="keyword"
@@ -255,7 +264,7 @@ onMounted(() => {
         />
         <el-button type="primary" @click="loadList">搜索</el-button>
         <el-button @click="resetSearch">重置</el-button>
-        <el-tag size="small" type="info" effect="plain">当前库：{{ kb.kbName(kb.currentKbId) }}</el-tag>
+        <el-tag size="small" type="info" effect="plain">当前系统：{{ kb.kbName(kb.currentKbId) }}</el-tag>
         <span class="count-hint">共 {{ total }} 条口径</span>
       </div>
     </el-card>
@@ -268,10 +277,10 @@ onMounted(() => {
         size="small"
         :empty-text="kbEmptyText(kb.kbName(kb.currentKbId), '口径')"
       >
-        <el-table-column label="作用域" width="110" align="center">
+        <el-table-column label="作用域" width="140" align="center">
           <template #default="{ row }">
-            <el-tag size="small" :type="row.scope === 'GLOBAL' ? 'warning' : 'info'" effect="plain">
-              {{ row.scope === 'GLOBAL' ? '全局' : '本库' }}
+            <el-tag size="small" :type="row.scope === 'GLOBAL' || row.dsId === 0 ? 'warning' : 'info'" effect="plain">
+              {{ row.scope === 'GLOBAL' || row.dsId === 0 ? '全局' : kb.kbName(row.dsId ?? kb.currentKbId) }}
             </el-tag>
           </template>
         </el-table-column>
@@ -359,10 +368,10 @@ onMounted(() => {
         </el-form-item>
         <el-form-item label="作用域">
           <el-radio-group v-model="dialog.scope">
-            <el-radio value="GLOBAL">全局（所有知识库生效）</el-radio>
-            <el-radio value="KB">本库（仅 {{ kb.kbName(kb.currentKbId) }}）</el-radio>
+            <el-radio value="GLOBAL">全局（所有业务系统生效）</el-radio>
+            <el-radio value="KB">本系统（仅 {{ kb.kbName(dialog.isEdit && dialog.originalDsId > 0 ? dialog.originalDsId : kb.currentKbId) }}）</el-radio>
           </el-radio-group>
-          <span class="form-hint">全局口径对所有知识库生效；本库口径只在所选知识库生效</span>
+          <span class="form-hint">全局口径对所有业务系统生效；本系统口径只在所选系统生效</span>
         </el-form-item>
         <el-form-item label="启用">
           <el-switch v-model="dialog.form.enabled" />

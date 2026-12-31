@@ -37,6 +37,9 @@ const aiLoading = ref(false)
 const aiRowId = ref<number | null>(null)
 const items = ref<ExampleItem[]>([])
 const total = ref(0)
+const page = ref(1)
+const pageSize = ref(100)
+let loadSeq = 0
 
 const filters = reactive({
   keyword: '',
@@ -99,6 +102,7 @@ function handleError(error: unknown, action: string): void {
 }
 
 async function loadList(): Promise<void> {
+  const seq = ++loadSeq
   loading.value = true
   try {
     const result = await getExampleList({
@@ -106,24 +110,44 @@ async function loadList(): Promise<void> {
       domain: filters.domain === '' ? undefined : filters.domain,
       enabled: filters.enabled === '' ? undefined : filters.enabled === 'true',
       dsId: kb.currentKbId,
-      size: 200,
+      page: page.value,
+      size: pageSize.value,
     })
+    if (seq !== loadSeq) return
     items.value = result.dsScoped
       ? result.list
       : result.list.filter((item) => sqlBelongsToKb(item.sqlText, kb.currentKbId))
     total.value = result.dsScoped ? result.total : items.value.length
     pending.value = false
   } catch (error) {
+    if (seq !== loadSeq) return
     handleError(error, '加载范例列表')
   } finally {
-    loading.value = false
+    if (seq === loadSeq) loading.value = false
   }
+}
+
+function applyFilters(): void {
+  page.value = 1
+  void loadList()
+}
+
+function handlePageChange(nextPage: number): void {
+  page.value = nextPage
+  void loadList()
+}
+
+function handleSizeChange(nextSize: number): void {
+  pageSize.value = nextSize
+  page.value = 1
+  void loadList()
 }
 
 function resetFilters(): void {
   filters.keyword = ''
   filters.domain = ''
   filters.enabled = ''
+  page.value = 1
   void loadList()
 }
 
@@ -424,6 +448,7 @@ async function copySql(sql: string): Promise<void> {
 watch(
   () => kb.currentKbId,
   () => {
+    page.value = 1
     void loadList()
   },
 )
@@ -440,7 +465,7 @@ onMounted(async () => {
       <div>
         <h2 class="page-title">范例库</h2>
         <p class="page-subtitle">把你们写过的 SQL 存进来，下次遇到同类问题，模型照着你们的写法生成。</p>
-        <el-tag class="kb-tag" size="small" type="info" effect="plain">知识库：{{ kb.kbName(kb.currentKbId) }}</el-tag>
+        <el-tag class="kb-tag" size="small" type="info" effect="plain">业务系统：{{ kb.kbName(kb.currentKbId) }}</el-tag>
       </div>
       <div class="header-actions">
         <el-button :icon="Refresh" :loading="loading" @click="loadList">刷新</el-button>
@@ -478,17 +503,17 @@ onMounted(async () => {
           clearable
           :prefix-icon="Search"
           placeholder="搜索问题描述 / SQL"
-          @keydown.enter="loadList"
-          @clear="loadList"
+          @keydown.enter="applyFilters"
+          @clear="applyFilters"
         />
-        <el-select v-model="filters.domain" placeholder="全部业务域" clearable class="filter-select" @change="loadList">
+        <el-select v-model="filters.domain" placeholder="全部业务域" clearable class="filter-select" @change="applyFilters">
           <el-option v-for="domain in DOMAIN_OPTIONS" :key="domain" :label="domain" :value="domain" />
         </el-select>
-        <el-select v-model="filters.enabled" placeholder="全部状态" clearable class="filter-select" @change="loadList">
+        <el-select v-model="filters.enabled" placeholder="全部状态" clearable class="filter-select" @change="applyFilters">
           <el-option label="已启用" value="true" />
           <el-option label="已停用" value="false" />
         </el-select>
-        <el-button type="primary" @click="loadList">筛选</el-button>
+        <el-button type="primary" @click="applyFilters">筛选</el-button>
         <el-button @click="resetFilters">重置</el-button>
         <span class="count-hint">共 {{ total }} 条范例</span>
       </div>
@@ -526,7 +551,7 @@ onMounted(async () => {
             <span v-else class="muted">—</span>
           </template>
         </el-table-column>
-        <el-table-column label="所属库" width="130">
+        <el-table-column label="所属系统" width="140">
           <template #default="{ row }">
             <el-tag size="small" type="info" effect="plain">{{ kb.kbName(row.dsId ?? kb.currentKbId) }}</el-tag>
           </template>
@@ -569,6 +594,18 @@ onMounted(async () => {
           </template>
         </el-table-column>
       </el-table>
+      <div v-if="total > pageSize" class="pagination-wrap">
+        <el-pagination
+          v-model:current-page="page"
+          v-model:page-size="pageSize"
+          :total="total"
+          :page-sizes="[50, 100, 200]"
+          layout="total, sizes, prev, pager, next"
+          small
+          @current-change="handlePageChange"
+          @size-change="handleSizeChange"
+        />
+      </div>
     </el-card>
 
     <!-- 批量导入 -->
@@ -760,5 +797,11 @@ onMounted(async () => {
 
 .verified-switch {
   margin-left: 16px;
+}
+
+.pagination-wrap {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 14px;
 }
 </style>

@@ -30,6 +30,7 @@ from app.services.exec_verifier import ExecResult, explain, verify
 from app.services.llm_client import LlmResult, estimate_cost, llm_client
 from app.services.llm_json import normalize_llm_sql_json, parse_json_object
 from app.services.schema_context import schema_context
+from app.services.schema_utils import bare_table_name, resolve_table_name
 from app.services.sql_format import pretty_sql
 
 logger = logging.getLogger(__name__)
@@ -326,7 +327,9 @@ def run(
                 )
                 if plan_result.ok:
                     plan_tables = _parse_plan_tables(
-                        plan_result.content, schema_context.get_whitelist(ds_id)
+                        plan_result.content,
+                        schema_context.get_whitelist(ds_id),
+                        default_schema=schema_context.get_db_schema(ds_id),
                     )
                 logger.info(
                     "两阶段规划 PLAN_TABLES：触发（case_hit=%s，missing=%s，requested=%s，core=%s），"
@@ -426,7 +429,7 @@ def run(
         except Exception:  # noqa: BLE001
             requested_columns = []
         org_numbers = sql_guard.extract_org_nos(effective_question)
-        has_ac_org = any(name.lower() == "ac_org" for name in whitelist)
+        has_ac_org = any(bare_table_name(name).lower() == "ac_org" for name in whitelist)
         strict_standard = bool(
             (requested_columns or org_numbers) and (ds_id != 1 or has_ac_org)
         )
@@ -669,7 +672,11 @@ def _extract_schema_tables(schema_text: str) -> list[str]:
     return re.findall(r"^### (\S+)", schema_text or "", flags=re.MULTILINE)
 
 
-def _parse_plan_tables(content: str, whitelist: dict[str, set[str]]) -> list[str]:
+def _parse_plan_tables(
+    content: str,
+    whitelist: dict[str, set[str]],
+    default_schema: str = "",
+) -> list[str]:
     """解析 PLAN_TABLES 返回的 JSON，过滤核心池合法表名（最多 8 张、保序去重）。"""
     parsed = parse_json_object(content or "")
     if not isinstance(parsed, dict):
@@ -680,7 +687,7 @@ def _parse_plan_tables(content: str, whitelist: dict[str, set[str]]) -> list[str
     pool = {name.lower(): name for name in whitelist}
     result: list[str] = []
     for raw in raw_tables:
-        actual = pool.get(str(raw).strip().lower())
+        actual = resolve_table_name(str(raw), pool, default_schema)
         if actual and actual not in result:
             result.append(actual)
         if len(result) >= 8:
@@ -820,9 +827,12 @@ def _call_repair(
     ) -> list[dict]:
         # O10 + O7：候选表全量字段；图谱补桥接表并附 JOIN 关系段
         schema_tables = {table.table_name.lower(): table for table in schema_context.get_tables(ds_id)}
+        schema_table_names = {key: key for key in schema_tables}
+        default_schema = schema_context.get_db_schema(ds_id)
         table_cols: dict[str, set[str]] = {}
         for name in tables:
-            table = schema_tables.get(name.lower())
+            resolved_key = resolve_table_name(name, schema_table_names, default_schema)
+            table = schema_tables.get(resolved_key) if resolved_key else None
             if table is not None:
                 table_cols[table.table_name] = {
                     column.column_name for column in table.columns

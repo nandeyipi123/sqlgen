@@ -85,6 +85,146 @@ def verify(sql: str, ds_id: int | None = None) -> ExecResult:
     )
 
 
+_STRING_AGG_CALL_RE = re.compile(r"\bSTRING_AGG\s*\(", re.IGNORECASE)
+_SEP_ORDER_BY_RE = re.compile(
+    r"^\s*('(?:[^'\\]|\\.|'')*')\s*(ORDER\s+BY\s+.+)?\s*$", re.IGNORECASE | re.DOTALL
+)
+
+
+def _split_top_level_args(text: str) -> list[str]:
+    """按顶层逗号拆分函数参数（忽略嵌套括号与字符串字面量内的逗号）。"""
+    args: list[str] = []
+    depth = 0
+    quote: str | None = None
+    start = 0
+    i = 0
+    length = len(text)
+    while i < length:
+        ch = text[i]
+        if quote is not None:
+            if ch == "\\" and i + 1 < length:
+                i += 2
+                continue
+            if ch == quote:
+                if quote == "'" and i + 1 < length and text[i + 1] == "'":
+                    i += 2
+                    continue
+                quote = None
+        else:
+            if ch in ("'", '"'):
+                quote = ch
+            elif ch == "(":
+                depth += 1
+            elif ch == ")":
+                depth = max(depth - 1, 0)
+            elif ch == "," and depth == 0:
+                args.append(text[start:i])
+                start = i + 1
+        i += 1
+    args.append(text[start:])
+    return args
+
+
+def _find_matching_paren(text: str, open_idx: int) -> int:
+    """找到 open_idx 处 `(` 对应的闭括号下标；找不到返回 -1。"""
+    depth = 0
+    quote: str | None = None
+    i = open_idx
+    length = len(text)
+    while i < length:
+        ch = text[i]
+        if quote is not None:
+            if ch == "\\" and i + 1 < length:
+                i += 2
+                continue
+            if ch == quote:
+                if quote == "'" and i + 1 < length and text[i + 1] == "'":
+                    i += 2
+                    continue
+                quote = None
+        else:
+            if ch in ("'", '"'):
+                quote = ch
+            elif ch == "(":
+                depth += 1
+            elif ch == ")":
+                depth -= 1
+                if depth == 0:
+                    return i
+        i += 1
+    return -1
+
+
+def _inside_quote(text: str, pos: int) -> bool:
+    """判断 pos 是否位于单/双引号字符串字面量内部。"""
+    quote: str | None = None
+    i = 0
+    while i < pos:
+        ch = text[i]
+        if quote is not None:
+            if ch == "\\" and i + 1 < pos:
+                i += 2
+                continue
+            if ch == quote:
+                if quote == "'" and i + 1 < pos and text[i + 1] == "'":
+                    i += 2
+                    continue
+                quote = None
+        elif ch in ("'", '"'):
+            quote = ch
+        i += 1
+    return quote is not None
+
+
+def _prepare_sql_for_mysql_explain(sql: str) -> str:
+    """仅用于 MySQL EXPLAIN 阶段（绝不改写返回给用户的 SQL）。
+
+    把 GaussDB/Postgres 风格的 `STRING_AGG(DISTINCT expr, ',')` / `STRING_AGG(expr, ',')`
+    改写为 MySQL 8.0 可 EXPLAIN 的 `GROUP_CONCAT(...)`。
+    """
+    if not sql or "string_agg" not in sql.lower():
+        return sql
+
+    out = sql
+    pos = 0
+    while True:
+        match = _STRING_AGG_CALL_RE.search(out, pos)
+        if match is None:
+            break
+        if _inside_quote(out, match.start()):
+            pos = match.end()
+            continue
+        open_idx = match.end() - 1
+        close_idx = _find_matching_paren(out, open_idx)
+        if close_idx == -1:
+            pos = match.end()
+            continue
+
+        inner = out[open_idx + 1 : close_idx]
+        args = _split_top_level_args(inner)
+        if len(args) != 2:
+            pos = match.end()
+            continue
+
+        expr_part = _prepare_sql_for_mysql_explain(args[0].strip())
+        sep_match = _SEP_ORDER_BY_RE.match(args[1])
+        if sep_match:
+            sep_lit = sep_match.group(1)
+            order_by = (sep_match.group(2) or "").strip()
+            parts = [expr_part]
+            if order_by:
+                parts.append(order_by)
+            if sep_lit != "','":
+                parts.append(f"SEPARATOR {sep_lit}")
+            replacement = f"GROUP_CONCAT({' '.join(parts)})"
+        else:
+            replacement = f"GROUP_CONCAT({expr_part})"
+
+        out = out[: match.start()] + replacement + out[close_idx + 1 :]
+        pos = match.start() + len(replacement)
+    return out
+
+
 def explain(sql: str, ds_id: int | None = None) -> ExecResult:
     """只执行 EXPLAIN（SCHEMA 档位）：验证表/字段/语法存在，**不执行、不返回数据**。
 
@@ -92,7 +232,7 @@ def explain(sql: str, ds_id: int | None = None) -> ExecResult:
     返回 ExecResult.ok=True 表示结构校验通过；rows/columns 恒为空。
     """
     started = time.perf_counter()
-    body = sql.strip().rstrip(";").strip()
+    body = _prepare_sql_for_mysql_explain(sql.strip().rstrip(";").strip())
     statement = f"EXPLAIN {body}"
 
     try:

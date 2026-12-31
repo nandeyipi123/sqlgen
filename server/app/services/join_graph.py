@@ -45,6 +45,8 @@ from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from app.services.schema_utils import bare_table_name, is_multi_schema, split_table_name
+
 logger = logging.getLogger(__name__)
 
 # server/app/services/join_graph.py -> 项目根目录
@@ -63,9 +65,10 @@ MAX_MULTI_ROW_NOTES = 8
 JOIN_SECTION_TITLE = "## 表关联关系（JOIN 必须严格遵循，禁止臆造关联键）"
 MULTI_ROW_SECTION_TITLE = "## 多行表防翻倍提示（1:N 从表请先聚合，避免行翻倍）"
 
-# 从 on 解析关联键的兜底正则（人工编辑 JSON 未写 keys 时用）
+# 从 on 解析关联键的兜底正则（人工编辑 JSON 未写 keys 时用；支持可选 schema. 前缀）
 _KEY_EQ_RE = re.compile(
-    r"([A-Za-z_]\w*)\.([A-Za-z_]\w*)\s*=\s*([A-Za-z_]\w*)\.([A-Za-z_]\w*)"
+    r"([A-Za-z_]\w*(?:\.[A-Za-z_]\w*)?)\.([A-Za-z_]\w*)\s*=\s*"
+    r"([A-Za-z_]\w*(?:\.[A-Za-z_]\w*)?)\.([A-Za-z_]\w*)"
 )
 
 
@@ -312,12 +315,18 @@ def get_graph(
         return None
     if schema_lower in graph.ds_schemas:
         return graph
+    if schema_lower == "wj_pro_epmp" and (graph.ds_schemas & {"epmp_mock", "epmp"}):
+        return graph
     if (
         table_names
         and schema_lower != "demo_marketing"
         and graph.ds_schemas & {"epmp_mock", "epmp"}
     ):
-        table_set = {str(name).strip().lower() for name in table_names if str(name).strip()}
+        table_set = {
+            bare_table_name(str(name)).lower()
+            for name in table_names
+            if str(name).strip()
+        }
         if {"m_c_cons", "m_p_code"} <= table_set:
             return graph
     return None
@@ -521,6 +530,88 @@ def _render_markdown(
     return "\n".join(lines)
 
 
+def _detect_qual_prefix(table_names: Iterable[str], db_schema: str) -> str:
+    """当输入表名含 `schema.` 前缀时，确定图谱里裸表名应映射到的默认 schema 前缀。"""
+    input_schemas = {
+        split_table_name(str(name))[0].lower()
+        for name in table_names
+        if "." in str(name)
+    }
+    input_schemas.discard("")
+    schema_lower = (db_schema or "").strip().lower()
+    if schema_lower and schema_lower in input_schemas:
+        return schema_lower
+    if len(input_schemas) == 1:
+        return next(iter(input_schemas))
+    if "wj_pro_epmp" in input_schemas:
+        return "wj_pro_epmp"
+    if schema_lower:
+        return schema_lower
+    return sorted(input_schemas)[0] if input_schemas else ""
+
+
+def _qualify_on_clause(
+    on: str,
+    raw_left: str,
+    raw_right: str,
+    qual_left: str,
+    qual_right: str,
+) -> str:
+    """把 ON 子句里的裸表名替换为带 schema 前缀的表名（已带前缀的不改动）。"""
+    result = on
+    replacements = [
+        (raw, qual)
+        for raw, qual in ((raw_left, qual_left), (raw_right, qual_right))
+        if raw and qual and raw != qual and "." not in raw
+    ]
+    replacements.sort(key=lambda item: len(item[0]), reverse=True)
+    for raw, qual in replacements:
+        pattern = re.compile(rf"(?<![A-Za-z0-9_.]){re.escape(raw)}(?=\.)", re.IGNORECASE)
+        result = pattern.sub(qual, result)
+    return result
+
+
+def _qualify_graph(graph: JoinGraph, default_schema: str) -> JoinGraph:
+    """把图谱中的裸表名映射到 `default_schema.<table_name>`，显式 `schema.table` 保持原样。"""
+    prefix = (default_schema or "").strip().lower()
+    if not prefix:
+        return graph
+
+    def qual(name: str) -> str:
+        lowered = (name or "").strip().lower()
+        if not lowered or "." in lowered:
+            return lowered
+        return f"{prefix}.{lowered}"
+
+    qualified_relations: list[JoinRelation] = []
+    for rel in graph.relations:
+        q_left = qual(rel.left_table)
+        q_right = qual(rel.right_table)
+        q_on = _qualify_on_clause(rel.on, rel.left_table, rel.right_table, q_left, q_right)
+        qualified_relations.append(
+            JoinRelation(
+                left_table=q_left,
+                right_table=q_right,
+                on=q_on,
+                cardinality=rel.cardinality,
+                note=rel.note,
+                support=rel.support,
+                verified=rel.verified,
+                keys=list(rel.keys),
+                source=rel.source,
+            )
+        )
+    qualified_multi = {qual(table): note for table, note in graph.multi_row_tables.items()}
+    qualified_bridges = {qual(table) for table in graph.bridge_tables}
+    return JoinGraph(
+        ds_schema=graph.ds_schema,
+        relations=qualified_relations,
+        multi_row_tables=qualified_multi,
+        bridge_tables=qualified_bridges,
+        ds_schemas=set(graph.ds_schemas),
+    )
+
+
 def build_for_tables(
     table_columns: Mapping[str, Iterable[str]] | Iterable[str] | None,
     ds_id: int | None = None,
@@ -570,6 +661,13 @@ def build_for_tables(
     tables_lower = {name.lower() for name in normalized}
     if len(tables_lower) < 2:
         return normalized, "", []
+
+    # 多 Schema 适配：输入表名带 `schema.` 前缀时，把图谱里的裸表名映射到默认 schema，
+    # 同时保留图谱里已显式声明 `schema.table` 的跨库边。
+    if is_multi_schema(normalized.keys()):
+        qual_prefix = _detect_qual_prefix(normalized.keys(), schema)
+        if qual_prefix:
+            graph = _qualify_graph(graph, qual_prefix)
 
     selected_all, _bridge_tables = _select_relations(
         graph,

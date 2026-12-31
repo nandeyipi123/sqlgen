@@ -26,32 +26,76 @@ export interface DictColumnsResult {
 }
 
 /**
+ * 查询当前业务系统下所有非空 schema（默认库排最前）
+ * 旧后端无此接口时降级返回空数组，不影响单库体验。
+ */
+export async function getPublicSchemas(dsId?: number): Promise<string[]> {
+  try {
+    const params: Record<string, number> = {}
+    if (dsId !== undefined) params.dsId = dsId
+    const raw = await request<unknown>({
+      url: '/dict/schemas',
+      method: 'get',
+      params,
+      silent: true,
+    })
+    if (Array.isArray(raw)) {
+      return raw.filter((item): item is string => typeof item === 'string' && item.trim() !== '')
+    }
+    if (raw !== null && typeof raw === 'object') {
+      const record = raw as Record<string, unknown>
+      const list = Array.isArray(record.list) ? record.list : Array.isArray(record.schemas) ? record.schemas : []
+      return list.filter((item): item is string => typeof item === 'string' && item.trim() !== '')
+    }
+    return []
+  } catch (error) {
+    if (isApiNotFound(error) || isUnsupportedParamError(error)) {
+      return []
+    }
+    throw error
+  }
+}
+
+/**
  * 搜表（表名 / 中文名）
  * 传 dsId 时若后端返回 400「不支持的查询参数」→ 降级重试不带 dsId，由页面按前缀兜底。
  */
-export async function getDictTables(keyword = '', commonOnly = false, dsId?: number): Promise<DictTablesResult> {
+export async function getDictTables(
+  keyword = '',
+  commonOnly = false,
+  dsId?: number,
+  schemaName?: string,
+): Promise<DictTablesResult> {
+  const normalizedSchema = schemaName?.trim() ?? ''
   if (dsId !== undefined) {
     try {
+      const params: Record<string, string | number | boolean> = { keyword, commonOnly, dsId }
+      if (normalizedSchema !== '') params.schemaName = normalizedSchema
       const result = await request<{ list: DictTable[] }>({
         url: '/dict/tables',
         method: 'get',
-        params: { keyword, commonOnly, dsId },
+        params,
         silent: true,
       })
       return { list: result.list, dsScoped: true }
     } catch (error) {
       if (!isUnsupportedParamError(error)) throw error
-      console.warn('[dict] 后端暂不支持 dsId，已降级为按表名前缀过滤知识库', error)
+      console.warn('[dict] 后端暂不支持 dsId/schemaName，已降级为按表名前缀过滤业务系统', error)
     }
   }
+  const params: Record<string, string | boolean> = { keyword, commonOnly }
+  if (normalizedSchema !== '') params.schemaName = normalizedSchema
   const result = await request<{ list: DictTable[] }>({
     url: '/dict/tables',
     method: 'get',
-    params: { keyword, commonOnly },
+    params,
     silent: true,
   })
   return { list: result.list, dsScoped: false }
 }
+
+/** 别名导出，与契约命名保持一致 */
+export const getPublicTables = getDictTables
 
 /**
  * 某张表的全部字段
@@ -85,29 +129,42 @@ export async function getDictTableColumns(
 }
 
 /** 跨表搜字段（字段名 / 中文名） */
-export async function searchDictColumns(keyword: string, limit = 50, dsId?: number): Promise<DictColumnsResult> {
+export async function searchDictColumns(
+  keyword: string,
+  limit = 50,
+  dsId?: number,
+  schemaName?: string,
+): Promise<DictColumnsResult> {
+  const normalizedSchema = schemaName?.trim() ?? ''
   if (dsId !== undefined) {
     try {
+      const params: Record<string, string | number> = { keyword, limit, dsId }
+      if (normalizedSchema !== '') params.schemaName = normalizedSchema
       const result = await request<{ list: DictColumnSearchItem[] }>({
         url: '/dict/columns',
         method: 'get',
-        params: { keyword, limit, dsId },
+        params,
         silent: true,
       })
       return { list: result.list, dsScoped: true }
     } catch (error) {
       if (!isUnsupportedParamError(error)) throw error
-      console.warn('[dict] 后端暂不支持 dsId，已降级为按表名前缀过滤知识库', error)
+      console.warn('[dict] 后端暂不支持 dsId/schemaName，已降级为按表名前缀过滤业务系统', error)
     }
   }
+  const params: Record<string, string | number> = { keyword, limit }
+  if (normalizedSchema !== '') params.schemaName = normalizedSchema
   const result = await request<{ list: DictColumnSearchItem[] }>({
     url: '/dict/columns',
     method: 'get',
-    params: { keyword, limit },
+    params,
     silent: true,
   })
   return { list: result.list, dsScoped: false }
 }
+
+/** 别名导出，与契约命名保持一致 */
+export const searchPublicColumns = searchDictColumns
 
 // ---------------------------------------------------------------------------
 // M15：前台枚举速查 / 组织速查

@@ -254,11 +254,17 @@ export interface SessionMessagesResult {
 
 export interface DictTable {
   tableName: string
+  /** 所属库名（多库业务系统返回，如 wj_pro_epmp） */
+  schemaName?: string
+  /** 不含库前缀的原始表名（如 m_c_cons） */
+  rawTableName?: string
   displayName: string
   tableComment: string | null
   columnCount: number
   isCommon: boolean
 }
+
+export type PublicTableItem = DictTable
 
 export interface DictColumn {
   columnName: string
@@ -276,6 +282,10 @@ export interface DictTableColumns {
 
 export interface DictColumnSearchItem {
   tableName: string
+  /** 所属库名（多库业务系统返回） */
+  schemaName?: string
+  /** 不含库前缀的原始表名 */
+  rawTableName?: string
   tableDisplayName: string
   columnName: string
   columnDisplayName: string
@@ -293,6 +303,10 @@ export interface AdminDictTable {
   id: number
   dsId: number
   tableName: string
+  /** 所属库名（多库业务系统返回，如 wj_pro_epmp） */
+  schemaName?: string
+  /** 不含库前缀的原始表名（如 m_c_cons） */
+  rawTableName?: string
   businessName: string | null
   tableComment: string | null
   columnCount: number
@@ -302,7 +316,19 @@ export interface AdminDictTable {
   poolStatus?: number
   /** 元数据来源：SQL / DDL / SQL+DDL */
   source?: string
+  /** 强制过滤列（逗号分隔，用于超大分区表等防全表扫描） */
+  requiredFilterCols?: string | null
   syncAt: string
+}
+
+export type TableDictItem = AdminDictTable
+
+/** PUT /api/admin/dict/tables/{id} 请求体 */
+export interface TableUpdatePayload {
+  businessName?: string
+  poolStatus?: number
+  isCommon?: boolean
+  requiredFilterCols?: string | null
 }
 
 export interface AdminDictColumn {
@@ -581,7 +607,13 @@ export interface KnowledgeBase {
   poolTableCount: number
   isDefault: boolean
   enabled: boolean
+  /** 该业务系统包含的数据库 schema 列表（多库系统返回） */
+  schemas?: string[]
+  /** 该业务系统包含的数据库 schema 数量 */
+  schemaCount?: number
 }
+
+export type KnowledgeBaseItem = KnowledgeBase
 
 // ---------------------------------------------------------------------------
 // 组织字典（M5）

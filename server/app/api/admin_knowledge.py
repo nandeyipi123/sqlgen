@@ -23,6 +23,8 @@ class TableUpdate(CamelModel):
     is_common: bool | None = None
     # 表池状态：0未纳入 1核心表(注入prompt) 2关注(可见不注入)
     pool_status: int | None = None
+    # 大表必填过滤字段（逗号分隔，空串清空，不传不更新）
+    required_filter_cols: str | None = None
 
 
 class ColumnUpdate(CamelModel):
@@ -102,6 +104,13 @@ class GlossaryUpdate(CamelModel):
 
 
 # ---------- 表字典 ----------
+@router.get("/dict/schemas", summary="知识库 Schema 列表")
+def list_dict_schemas(request: Request):
+    filters = QueryFilters(request, {"ds_id": ("dsId", "ds_id")})
+    ds_id = ensure_ds_id(filters.int("ds_id"))
+    return api_success(dict_service.list_schemas(ds_id))
+
+
 @router.get("/dict/tables", summary="表字典列表")
 def list_dict_tables(request: Request):
     filters = QueryFilters(
@@ -112,6 +121,7 @@ def list_dict_tables(request: Request):
             "keyword": ("keyword",),
             "review_status": ("reviewStatus", "review_status"),
             "ds_id": ("dsId", "ds_id"),
+            "schema_name": ("schemaName", "schema_name"),
         },
     )
     return api_success(
@@ -121,15 +131,20 @@ def list_dict_tables(request: Request):
             filters.str("keyword"),
             filters.int("review_status"),
             filters.int("ds_id"),
+            schema_name=filters.str("schema_name"),
         )
     )
 
 
-@router.put("/dict/tables/{table_id}", summary="修改表中文名/常用标记/表池状态")
+@router.put("/dict/tables/{table_id}", summary="修改表中文名/常用标记/表池状态/必填过滤字段")
 def update_dict_table(table_id: int, request: TableUpdate):
     return api_success(
         dict_service.update_table(
-            table_id, request.business_name, request.is_common, request.pool_status
+            table_id,
+            request.business_name,
+            request.is_common,
+            request.pool_status,
+            required_filter_cols=request.required_filter_cols,
         )
     )
 
@@ -146,6 +161,7 @@ def list_dict_columns(request: Request):
             "page": ("page",),
             "size": ("size",),
             "ds_id": ("dsId", "ds_id"),
+            "schema_name": ("schemaName", "schema_name"),
         },
     )
     # dsId 不传 = 默认知识库（避免未来同名表跨库串数据）
@@ -161,6 +177,7 @@ def list_dict_columns(request: Request):
             filters.int("page", 1) or 1,
             filters.int("size", 100) or 100,
             ds_id,
+            schema_name=filters.str("schema_name"),
         )
     )
 

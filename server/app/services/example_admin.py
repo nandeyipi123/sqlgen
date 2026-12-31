@@ -17,11 +17,12 @@ from sqlglot import exp
 
 from app.core.db import PlatformSession
 from app.core.errors import BizError
-from app.models import ChatMessage, ChatSession, ColumnDict, SqlExample, TableDict
+from app.models import ChatMessage, ChatSession, ColumnDict, Datasource, SqlExample, TableDict
 from app.services.llm_client import llm_client
 from app.services.llm_json import parse_json_object
 from app.services.prompt_builder import load_template
 from app.services.schema_context import schema_context
+from app.services.schema_utils import resolve_table_name, split_table_name
 
 logger = logging.getLogger(__name__)
 
@@ -495,7 +496,7 @@ def ai_describe(ids: list[int] | None = None, ds_id: int | None = None) -> dict:
 
 # ---------- 表引用 / 缺表提示 / 同步表池（M19） ----------
 def _extract_tables(sql: str) -> set[str]:
-    """从一条 SQL 里取引用表（小写去重）；解析失败降级正则 from|join。"""
+    """从一条 SQL 里取引用表（小写去重，带库名前缀时保留 `schema.table`）；解析失败降级正则。"""
     text = (sql or "").strip()
     if not text:
         return set()
@@ -506,19 +507,50 @@ def _extract_tables(sql: str) -> set[str]:
             for cte in tree.find_all(exp.CTE)
             if getattr(cte, "alias", None)
         }
-        tables = {
-            table.name.lower()
-            for table in tree.find_all(exp.Table)
-            if table.name and table.name.lower() not in cte_names
-        }
+        tables: set[str] = set()
+        for table in tree.find_all(exp.Table):
+            name = (table.name or "").strip()
+            if not name:
+                continue
+            if not table.db and name.lower() in cte_names:
+                continue
+            db = (table.db or "").strip()
+            tables.add(f"{db}.{name}".lower() if db else name.lower())
         if tables:
             return tables
     except Exception:  # noqa: BLE001 - 解析失败走正则兜底
         pass
-    return {
-        match.group(1).strip("`").split(".")[-1].strip("`").lower()
-        for match in re.finditer(r"(?is)\b(?:from|join)\s+([`\w\.]+)", text)
-    }
+    fallback: set[str] = set()
+    for match in re.finditer(r"(?is)\b(?:from|join)\s+([`\w\.]+)", text):
+        schema, bare = split_table_name(match.group(1))
+        if not bare:
+            continue
+        fallback.add(f"{schema}.{bare}".lower() if schema else bare.lower())
+    return fallback
+
+
+def _default_schema_for(db, ds_id: int) -> str:
+    """查数据源默认 schema（Datasource.db_schema），不存在返回空串。"""
+    ds = db.get(Datasource, ds_id)
+    return (ds.db_schema or "").strip() if ds is not None else ""
+
+
+def _resolve_referenced_tables(
+    referenced: set[str],
+    known_lower,
+    default_schema: str = "",
+) -> tuple[set[str], list[str]]:
+    """把 SQL 提取的表名解析到当前 ds 字典里的规范小写表名，返回 (已匹配集合, 缺失列表)。"""
+    known_map = {str(key).lower(): str(key).lower() for key in known_lower}
+    matched: set[str] = set()
+    missing: set[str] = set()
+    for name in referenced:
+        resolved = resolve_table_name(name, known_map, default_schema)
+        if resolved is not None:
+            matched.add(resolved)
+        else:
+            missing.add(name)
+    return matched, sorted(missing)
 
 
 def _empty_pool_info() -> dict:
@@ -551,8 +583,9 @@ def _classify_example_tables(
 
     rows = db.scalars(select(TableDict).where(TableDict.ds_id == ds_id)).all()
     known = {row.table_name.lower(): row for row in rows}
-    missing = sorted(name for name in referenced if name not in known)
-    candidates = sorted(name for name in referenced if name in known)
+    default_schema = _default_schema_for(db, ds_id)
+    matched, missing = _resolve_referenced_tables(referenced, known.keys(), default_schema)
+    candidates = sorted(matched)
 
     # 引用表的字段数（表名大小写不敏感；以 t_column_dict 实际行数为准）
     column_counts: dict[str, int] = {}
@@ -602,7 +635,9 @@ def missing_tables(ds_id: int, sql_texts: list[str]) -> list[str]:
                 select(TableDict.table_name).where(TableDict.ds_id == ds_id)
             ).all()
         }
-    return sorted(referenced - known)
+        default_schema = _default_schema_for(db, ds_id)
+    _matched, missing = _resolve_referenced_tables(referenced, known, default_schema)
+    return missing
 
 
 def sync_table_pool(ds_id: int, apply: bool = False) -> dict:
@@ -623,19 +658,22 @@ def sync_table_pool(ds_id: int, apply: bool = False) -> dict:
             referenced |= _extract_tables(sql)
         rows = db.scalars(select(TableDict).where(TableDict.ds_id == ds_id)).all()
         known = {row.table_name.lower(): row for row in rows}
-        pool_in = sorted(name for name in referenced if name in known)
+        default_schema = _default_schema_for(db, ds_id)
+        matched, missing = _resolve_referenced_tables(
+            referenced, known.keys(), default_schema
+        )
+        pool_in = sorted(matched)
         pool_out = sorted(
             name
             for name, row in known.items()
-            if row.pool_status == 1 and name not in referenced
+            if row.pool_status == 1 and name not in matched
         )
-        missing = sorted(name for name in referenced if name not in known)
         before_pool = sum(1 for row in rows if row.pool_status == 1)
         before = {"pool": before_pool, "totalTables": len(rows)}
 
         if apply:
             for name, row in known.items():
-                row.pool_status = 1 if name in referenced else 0
+                row.pool_status = 1 if name in matched else 0
             db.commit()
             after_pool = sum(1 for row in rows if row.pool_status == 1)
             after = {"pool": after_pool, "totalTables": len(rows)}

@@ -14,6 +14,13 @@ from app.services import dict_service
 router = APIRouter(prefix="/dict", tags=["字典查询"], dependencies=[Depends(require_user)])
 
 
+@router.get("/schemas", summary="知识库 Schema 列表")
+def list_schemas(request: Request):
+    filters = QueryFilters(request, {"ds_id": ("dsId", "ds_id")})
+    ds_id = ensure_ds_id(filters.int("ds_id"))
+    return api_success(dict_service.list_schemas(ds_id))
+
+
 @router.get("/tables", summary="搜表")
 def list_tables(request: Request):
     filters = QueryFilters(
@@ -22,11 +29,17 @@ def list_tables(request: Request):
             "keyword": ("keyword",),
             "common_only": ("commonOnly", "common_only"),
             "ds_id": ("dsId", "ds_id"),
+            "schema_name": ("schemaName", "schema_name"),
         },
     )
     ds_id = ensure_ds_id(filters.int("ds_id"))
     return api_success(
-        dict_service.public_tables(filters.str("keyword"), filters.bool("common_only"), ds_id)
+        dict_service.public_tables(
+            filters.str("keyword"),
+            filters.bool("common_only"),
+            ds_id,
+            schema_name=filters.str("schema_name"),
+        )
     )
 
 
@@ -47,12 +60,16 @@ def search_columns(request: Request):
             "keyword": ("keyword",),
             "limit": ("limit",),
             "ds_id": ("dsId", "ds_id"),
+            "schema_name": ("schemaName", "schema_name"),
         },
     )
     ds_id = ensure_ds_id(filters.int("ds_id"))
     return api_success(
         dict_service.public_search_columns(
-            filters.str("keyword"), filters.int("limit", 50) or 50, ds_id
+            filters.str("keyword"),
+            filters.int("limit", 50) or 50,
+            ds_id,
+            schema_name=filters.str("schema_name"),
         )
     )
 

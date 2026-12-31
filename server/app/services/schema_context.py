@@ -21,6 +21,13 @@ from app.core.config import settings
 from app.core.db import PlatformSession
 from app.models import CodeDict, ColumnDict, ColumnEnum, Datasource, Glossary, OrgDict, TableDict
 from app.services.enum_mapping import code_type_candidates, resolve_column_codes
+from app.services.schema_utils import (
+    bare_table_name,
+    is_multi_schema,
+    parse_required_filter_cols,
+    resolve_table_name,
+    split_table_name,
+)
 from app.services.text_utils import bigrams, estimate_tokens, keyword_overlap
 
 logger = logging.getLogger(__name__)
@@ -171,6 +178,8 @@ class TableSchema:
     is_common: int
     pool_status: int
     columns: list[ColumnSchema] = field(default_factory=list)
+    schema_name: str = ""
+    required_filter_cols: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -208,6 +217,21 @@ class KbSnapshot:
     orgs: list[OrgSchema] = field(default_factory=list)
     # 单位名 2~4 字片段 -> 出现在多少个单位名里（用于排除"坝供/电所"这类共性片段）
     org_window_freq: dict[str, int] = field(default_factory=dict)
+    # 多 Schema 支持：默认 Schema（取自 Datasource.db_schema）及是否多 Schema 知识库
+    default_schema: str = ""
+    is_multi_schema: bool = False
+
+    def __post_init__(self) -> None:
+        if not self.default_schema and self.db_schema:
+            self.default_schema = self.db_schema
+        if not self.is_multi_schema:
+            self.is_multi_schema = is_multi_schema(
+                table.table_name for table in self.tables
+            ) or any(bool(table.schema_name) for table in self.tables)
+
+
+# 兼容别名
+SchemaSnapshot = KbSnapshot
 
 
 def _camel(text: str) -> str:
@@ -431,6 +455,12 @@ class SchemaContext:
         whitelist: dict[str, set[str]] = {}
         order: dict[str, int] = {}
         for index, row in enumerate(table_rows):
+            row_schema = (getattr(row, "schema_name", None) or "").strip()
+            if not row_schema and "." in (row.table_name or ""):
+                row_schema, _ = split_table_name(row.table_name)
+            req_filters = parse_required_filter_cols(
+                getattr(row, "required_filter_cols", None)
+            )
             table = TableSchema(
                 ds_id=ds.id,
                 table_name=row.table_name,
@@ -439,12 +469,17 @@ class SchemaContext:
                 is_common=row.is_common,
                 pool_status=row.pool_status,
                 columns=columns_map.get(row.table_name, []),
+                schema_name=row_schema,
+                required_filter_cols=req_filters,
             )
             tables.append(table)
             order[row.table_name.lower()] = index
             if row.pool_status == POOL_CORE:
                 whitelist[row.table_name] = {column.column_name for column in table.columns}
 
+        multi = is_multi_schema(table.table_name for table in tables) or any(
+            bool(table.schema_name) for table in tables
+        )
         return KbSnapshot(
             ds_id=ds.id,
             name=ds.name,
@@ -459,6 +494,8 @@ class SchemaContext:
             table_order=order,
             orgs=orgs,
             org_window_freq=_org_window_freq(orgs),
+            default_schema=ds.db_schema or "",
+            is_multi_schema=multi,
         )
 
     def ensure_loaded(self) -> None:
@@ -512,10 +549,17 @@ class SchemaContext:
         return snapshot.db_schema if snapshot else ""
 
     def get_table_display_name(self, table_name: str, ds_id: int | None = None) -> str:
-        """表的中文名（没有则返回原表名）。"""
-        for table in self.get_tables(ds_id):
-            if table.table_name.lower() == table_name.lower():
-                return table.business_name or table.table_name
+        """表的中文名（没有则返回原表名）；兼容裸表名与 schema.table。"""
+        snapshot = self.get_snapshot(ds_id)
+        if snapshot is None:
+            return table_name
+        lookup = {table.table_name.lower(): table for table in snapshot.tables}
+        resolved = resolve_table_name(
+            table_name, {key: key for key in lookup}, snapshot.default_schema
+        )
+        if resolved and resolved in lookup:
+            table = lookup[resolved]
+            return table.business_name or table.table_name
         return table_name
 
     # ---------- 召回 ----------
@@ -539,7 +583,9 @@ class SchemaContext:
             score = 0
             if table.business_name:
                 score += 2 * keyword_overlap(question, table.business_name)
-            if table.table_name.lower() in question.lower():
+            q_lower = question.lower()
+            bare_lower = bare_table_name(table.table_name).lower()
+            if table.table_name.lower() in q_lower or (bare_lower and bare_lower in q_lower):
                 score += 3
             score += sum(
                 1
@@ -628,9 +674,16 @@ class SchemaContext:
         ]
         if not usable:
             return {}
-        preferred_tables = {
-            str(name).lower() for name in (table_columns or {}).keys()
-        } | {str(name).lower() for name in (glossary_tables or [])}
+        usable_names = {table.table_name.lower(): table.table_name.lower() for table in usable}
+        preferred_tables: set[str] = set()
+        for raw_name in list((table_columns or {}).keys()) + list(glossary_tables or []):
+            resolved = resolve_table_name(
+                str(raw_name), usable_names, snapshot.default_schema
+            )
+            if resolved:
+                preferred_tables.add(resolved)
+            else:
+                preferred_tables.add(str(raw_name).lower())
         order = {table.table_name.lower(): index for index, table in enumerate(snapshot.tables)}
 
         def synonym_match(target: str, group: set[str]) -> bool:
@@ -825,6 +878,21 @@ class SchemaContext:
         }
         return merged, markdown or "", relations or []
 
+    def _resolve_pinned_table(
+        self,
+        snapshot: KbSnapshot,
+        lookup: dict[str, TableSchema],
+        bare_name: str,
+    ) -> TableSchema | None:
+        """解析常驻字典表：多 Schema 模式下严格只匹配 default_schema，防止命中同名异库表。"""
+        if snapshot.is_multi_schema:
+            if snapshot.default_schema:
+                table = lookup.get(f"{snapshot.default_schema}.{bare_name}".lower())
+                if table is not None:
+                    return table
+            return lookup.get(bare_name.lower())
+        return lookup.get(bare_name.lower())
+
     def _pinned_columns_for(
         self,
         snapshot: KbSnapshot,
@@ -835,17 +903,18 @@ class SchemaContext:
 
         显式传 table_names（修复阶段指定表）时不强加任何常驻表；
         只有核心池存在该表才生效（示例库 ds1 没有 ac_org/m_p_code → 零影响）。
+        多 Schema 模式下只匹配 default_schema（如 wj_pro_epmp.ac_org），绝不误中其它 schema 的同名表。
         """
         if table_names:
             return {}
         lookup = {table.table_name.lower(): table for table in snapshot.tables}
         pinned: dict[str, set[str]] = {}
         for raw_name, columns in PINNED_DICT_TABLES.items():
-            table = lookup.get(raw_name.lower())
+            table = self._resolve_pinned_table(snapshot, lookup, raw_name)
             if table is not None and table.pool_status == POOL_CORE and table.columns:
                 pinned[table.table_name] = set(columns)
         if question and any(word in question for word in PINNED_CONS_KEYWORDS):
-            table = lookup.get(PINNED_CONS_TABLE.lower())
+            table = self._resolve_pinned_table(snapshot, lookup, PINNED_CONS_TABLE)
             if table is not None and table.pool_status == POOL_CORE and table.columns:
                 pinned[table.table_name] = set(PINNED_CONS_CORE_COLUMNS)
         return pinned
@@ -911,8 +980,8 @@ class SchemaContext:
         trim_map: dict[str, set[str]] = {}
         for name, columns in pinned.items():
             key = name.lower()
-            if key in pinned_dict_names:
-                # ac_org / m_p_code：始终只渲染精简列
+            if bare_table_name(key).lower() in pinned_dict_names:
+                # ac_org / m_p_code（含多 Schema 下的 default_schema.ac_org）：始终只渲染精简列
                 trim_map[key] = set(columns)
             elif key not in selected_names:
                 # m_c_cons 未被召回/案例选中时才按常驻核心列裁剪
@@ -967,8 +1036,12 @@ class SchemaContext:
                 rendered_cols, snapshot.ds_id
             )
             rendered_names = {table.table_name.lower() for table in rendered_tables}
+            lookup_names = {key: key for key in lookup}
             for raw_name, raw_cols in (graph_columns or {}).items():
-                key = str(raw_name).lower()
+                resolved_key = resolve_table_name(
+                    str(raw_name), lookup_names, snapshot.default_schema
+                )
+                key = resolved_key or str(raw_name).lower()
                 if key in rendered_names:
                     continue
                 table = lookup.get(key)
@@ -1022,12 +1095,16 @@ class SchemaContext:
     ) -> str | None:
         """案例驱动：强制表只渲染引用列闭包，再补兜底表（预算超限先丢兜底）。"""
         lookup = {table.table_name.lower(): table for table in snapshot.tables}
+        lookup_names = {key: key for key in lookup}
 
         # 先收案例强制表（必须核心池），再并入 O4 常驻字典表
         case_columns: dict[str, set[str]] = {}
         case_order: list[str] = []
         for raw_name, raw_columns in table_columns.items():
-            table = lookup.get(str(raw_name).lower())
+            resolved_key = resolve_table_name(
+                str(raw_name), lookup_names, snapshot.default_schema
+            )
+            table = lookup.get(resolved_key) if resolved_key else None
             if table is None:
                 logger.warning("案例表 %s 不在当前知识库字典里，已跳过", raw_name)
                 continue
@@ -1065,7 +1142,10 @@ class SchemaContext:
         )
         bridge_tables: list[str] = []
         for raw_name, raw_cols in graph_columns.items():
-            table = lookup.get(str(raw_name).lower())
+            resolved_key = resolve_table_name(
+                str(raw_name), lookup_names, snapshot.default_schema
+            )
+            table = lookup.get(resolved_key) if resolved_key else None
             if table is None or table.pool_status != POOL_CORE or not table.columns:
                 continue
             key = table.table_name
@@ -1095,7 +1175,10 @@ class SchemaContext:
             priority: list[TableSchema] = []
             seen = set(forced_names)
             for raw_name in extra_tables:
-                table = lookup.get(str(raw_name).lower())
+                resolved_key = resolve_table_name(
+                    str(raw_name), lookup_names, snapshot.default_schema
+                )
+                table = lookup.get(resolved_key) if resolved_key else None
                 if (
                     table is not None
                     and table.pool_status == POOL_CORE
@@ -1190,7 +1273,16 @@ class SchemaContext:
             return []
 
         if table_names:
-            wanted = {name.lower() for name in table_names}
+            usable_names = {table.table_name.lower(): table.table_name.lower() for table in usable}
+            wanted: set[str] = set()
+            for name in table_names:
+                resolved = resolve_table_name(
+                    str(name), usable_names, snapshot.default_schema
+                )
+                if resolved:
+                    wanted.add(resolved)
+                else:
+                    wanted.add(str(name).lower())
             selected = [table for table in usable if table.table_name.lower() in wanted]
             if selected:
                 return self._sort_by_priority(snapshot, selected)
@@ -1248,7 +1340,10 @@ class SchemaContext:
                     "、".join(sorted(missing)),
                 )
         title = table.business_name or table.table_name
-        lines = [f"### {table.table_name} —— {title}"]
+        header_line = f"### {table.table_name} —— {title}"
+        if table.required_filter_cols:
+            header_line += f" [大表必填过滤字段: {'/'.join(table.required_filter_cols)}]"
+        lines = [header_line]
         lines.append("| 字段 | 中文名 | 类型 | 说明 |")
         missing_cn = False
         max_inline = max(int(settings.max_inline_enum_items or 20), 1)

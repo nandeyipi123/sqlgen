@@ -71,7 +71,7 @@ export const useKnowledgeStore = defineStore('knowledge', () => {
         }
         error.value = ''
       } catch (err) {
-        error.value = toErrorMessage(err, '加载知识库列表失败')
+        error.value = toErrorMessage(err, '加载业务系统列表失败')
       } finally {
         loading.value = false
         inFlight = null
@@ -107,12 +107,12 @@ export const useKnowledgeStore = defineStore('knowledge', () => {
     sessionLock.value = null
   }
 
-  /** 展示知识库名称 */
+  /** 展示业务系统名称 */
   function kbName(kbId: number | null | undefined): string {
-    if (kbId === null || kbId === undefined) return '未知知识库'
+    if (kbId === null || kbId === undefined) return '未知系统'
     const found = list.value.find((item) => item.id === kbId)
     if (found !== undefined) return found.displayName
-    return `知识库 ${kbId}`
+    return `系统 ${kbId}`
   }
 
   return {

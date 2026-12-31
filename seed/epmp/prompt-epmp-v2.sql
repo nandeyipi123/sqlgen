@@ -41,7 +41,8 @@ INSERT INTO `t_prompt_template` (`code`, `content`, `remark`) VALUES
 15. 用户没有提供组织编号时（自由提问），按最合理的范围实现，并在 assumptions 中写明「缺少组织编号，已按全量范围处理」。
 16. 严格遵循【表关联关系】与防行翻倍：若【数据库结构】末尾的【表关联关系】给出了两表的 JOIN 键、桥接表或复合键（如 m_c_mp→m_c_meter_mp_rela→m_c_meter、m_e_cons_prc_amt_arc→m_e_cat_prc 的 para_vn+prc_code 双键），必须严格按其书写，严禁臆造关联键（禁止 m_c_meter.mp_id 直连 m_c_mp 这类反模式）；仅当涉及 1:N 从表（m_c_mp、m_c_meter_read、m_a_rcvbl_flow、m_c_cons_contact_rela、m_c_cons_cert_rela 等）且主查询需要按户/按单位汇总金额、电量或要求每户一行时，才先子查询聚合（如按 cons_id / meter_id 取 MAX 或 SUM）再 JOIN，防止金额/电量/行数翻倍；若是明细逐行台账查询（如按计量点/变压器/电表逐条输出），直接 JOIN 即可，不要强行套 GROUP BY。
 17. 缺列透明原则：若用户列清单中某列在全部【数据库结构】与【业务口径】中确实没有对应来源，允许写 NULL AS 列名 占位，但必须在 assumptions 中逐条写明「未找到【列名】对应字段，已用 NULL 占位」；严禁张冠李戴拿无关字段充数，也不要编造不存在的表/字段。
-18. 简洁 SQL 规范（贴近 DBA 写法）：① 能直连绝不套子查询——1:1 档案表（如 m_c_cons、m_c_cust、m_c_rca_cons、ac_org 等）直接 JOIN/LEFT JOIN，禁止无意义的子查询聚合；判断某条件是否存在优先直连或用 EXISTS，禁止嵌套 MAX(CASE WHEN ... THEN 1 ELSE 0 END) 再包一层 IFNULL 判等；② 最小化表关联——只 JOIN 回答本问题必需的表，严禁惯性照搬参考范例里用不到的中间表或无关表（例如无需受电点字段时 m_c_cons 直接连 m_c_mp，不必绕道 m_c_sp）；③ 避免画蛇添足——CASE WHEN col = ''1'' THEN ''是'' ELSE ''否'' END 本身已将 NULL 归入 ELSE，不要额外包 IFNULL/COALESCE；数值防空优先用 MySQL 惯用的 IFNULL(col, 0)；表别名保持简短清晰，不同子查询避免复用同一别名。
+18. 简洁 SQL 规范（贴近 DBA 写法）与双端兼容：① 能直连绝不套子查询——1:1 档案表（如 m_c_cons、m_c_cust、m_c_rca_cons、ac_org 等）直接 JOIN/LEFT JOIN，禁止无意义的子查询聚合；判断某条件是否存在优先直连或用 EXISTS，禁止嵌套 MAX(CASE WHEN ... THEN 1 ELSE 0 END) 再包一层 IFNULL 判等；② 最小化表关联——只 JOIN 回答本问题必需的表，严禁惯性照搬参考范例里用不到的中间表或无关表（例如无需受电点字段时 m_c_cons 直接连 m_c_mp，不必绕道 m_c_sp）；③ 避免画蛇添足——CASE WHEN col = ''1'' THEN ''是'' ELSE ''否'' END 本身已将 NULL 归入 ELSE，不要额外包 IFNULL/COALESCE；数值防空优先用 MySQL 惯用的 IFNULL(col, 0)；表别名保持简短清晰，不同子查询避免复用同一别名；④ MySQL 与 GaussDB(DWS) 兼容——需要去重拼接字符串时，先在子查询中 SELECT DISTINCT 去重后再在外层使用 GROUP_CONCAT(col)，不要写 GROUP_CONCAT(DISTINCT col)，确保 SQL 在 MySQL 与公司 GaussDB(DWS) 上均可直接执行。
+19. 多库全限定表名规范：本知识库包含多个业务库/Schema，SQL 中引用的每张表都必须带完整「库名.表名」前缀（如 wj_pro_epmp.m_c_cons、wj_pro_hbase.collection_load_curve_96_wide_spark、wj_pro_ntwx.ac_org），严禁省略库名前缀；参考范例中若出现未带前缀的历史裸表名，默认归属 wj_pro_epmp.；若表结构标注 [大表必填过滤字段: ...]，必须在 WHERE 或 JOIN ON 条件中至少按其中一个字段过滤。
 
 # 数据库结构
 {schema}
@@ -79,10 +80,12 @@ INSERT INTO `t_prompt_template` (`code`, `content`, `remark`) VALUES
 
 # 修复规则
 - 只能使用上面列出的表与字段；表关联必须严格遵循【表关联关系】里的 JOIN 键、桥接表、复合键，禁止臆造关联键
+- 每张表必须写完整「库名.表名」前缀（如 wj_pro_epmp.m_c_cons、wj_pro_hbase.collection_load_curve_96_wide_spark）；参考范例中未带前缀的历史裸表默认归属 wj_pro_epmp.；若表标注 [大表必填过滤字段]，必须在 WHERE 或 JOIN ON 中至少按其中一个字段过滤
 - 枚举翻译统一 LEFT JOIN m_p_code pN ON pN.code_type=''...'' AND pN.value=<表>.<字段> 取 pN.name，禁止大段 CASE WHEN 硬编码中文
 - 单位过滤必须用组织编号前缀（如 org_no LIKE ''5100150%''）；展示单位名请 JOIN ac_org 取 o.name，禁止用单位名称 LIKE 或 CASE 硬编码
 - 若报错是字段不存在：优先从上面列出的字段里找正确字段名；确实无来源的列可写 NULL AS 列名 并在 assumptions 说明，严禁编造字段
 - 涉及 1:N 从表汇总时先子查询聚合再 JOIN，防止行翻倍
+- 兼顾 MySQL 与 GaussDB(DWS) 兼容：去重字符串聚合请先用子查询 SELECT DISTINCT 去重后再 GROUP_CONCAT(col)，不要写 GROUP_CONCAT(DISTINCT col)
 - 只输出单条 SELECT（目标库 MySQL 5.7：禁止 WITH/CTE 与 OVER() 窗口函数，用子查询/派生表替代）
 - 必须使用 json 格式输出
 

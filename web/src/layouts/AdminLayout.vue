@@ -106,7 +106,7 @@ onBeforeUnmount(() => {
         <span class="brand-mark">SQL</span>
         <div class="brand-text">
           <strong>SQLGen 管理后台</strong>
-          <small>知识库 · 系统配置</small>
+          <small>业务系统 · 知识库配置</small>
         </div>
       </div>
 
@@ -178,8 +178,8 @@ onBeforeUnmount(() => {
           <span class="header-sub">所有知识库改动会立即影响问答生成效果</span>
         </div>
         <div class="header-right">
-          <KnowledgeBaseSelect width="210px" />
-          <span class="kb-scope-hint" title="知识库选择只影响管理端数据；对话的知识库在会话创建时锁定">只影响管理数据，不影响对话</span>
+          <KnowledgeBaseSelect width="240px" />
+          <span class="kb-scope-hint" title="业务系统选择只影响管理端数据；对话绑定的系统在会话创建时锁定">只影响管理数据，不影响对话</span>
           <el-divider direction="vertical" />
           <el-tooltip :content="`管理员验证剩余时间：${remainingText}`" placement="bottom-end">
             <el-tag :type="remainingTagType" size="small" effect="plain">{{ remainingText }}</el-tag>

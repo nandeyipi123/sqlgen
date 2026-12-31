@@ -19,12 +19,25 @@ class TableDict(Base):
     __table_args__ = (
         Index("uk_ds_tbl", "ds_id", "table_name", unique=True),
         Index("idx_tbl_name", "table_name"),
+        Index("idx_ds_schema", "ds_id", "schema_name"),
         {"comment": "表字典"},
     )
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
     ds_id: Mapped[int] = mapped_column(BigInteger, nullable=False, comment="数据源 id")
+    schema_name: Mapped[str] = mapped_column(
+        String(64),
+        nullable=False,
+        default="",
+        server_default=text("''"),
+        comment="所属库/Schema名，如 wj_pro_epmp",
+    )
     table_name: Mapped[str] = mapped_column(String(128), nullable=False, comment="库里的表名")
+    required_filter_cols: Mapped[str | None] = mapped_column(
+        String(255),
+        default=None,
+        comment="大表必填过滤字段，逗号分隔，命中任一即可",
+    )
     table_comment: Mapped[str | None] = mapped_column(
         String(512), default=None, comment="库里原始注释（真实库多为空）"
     )

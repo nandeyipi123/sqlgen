@@ -13,13 +13,14 @@ import {
   batchReviewColumns,
   getAdminDictColumns,
   getAdminDictTables,
+  getAdminSchemas,
   updateAdminDictColumn,
 } from '@/api/admin'
 import { isApiNotFound, toErrorMessage } from '@/api/http'
 import type { AdminDictColumn, AdminDictTable, ReviewStatus } from '@/api/types'
 import InlineTableNameEdit from '@/components/InlineTableNameEdit.vue'
 import { useKnowledgeStore } from '@/stores/knowledge'
-import { kbEmptyText } from '@/utils/kb-filter'
+import { kbEmptyText, parseTableRef, type ParsedTableRef } from '@/utils/kb-filter'
 
 type StatusFilter = 'all' | ReviewStatus
 
@@ -27,8 +28,14 @@ const kb = useKnowledgeStore()
 const pending = ref(false)
 const tables = ref<AdminDictTable[]>([])
 const tablesLoading = ref(false)
+const schemas = ref<string[]>([])
+const selectedSchema = ref('')
 const tableKeyword = ref('')
 const selectedTable = ref<AdminDictTable | null>(null)
+
+let schemaSeq = 0
+let tableSeq = 0
+let columnSeq = 0
 
 const columns = ref<AdminDictColumn[]>([])
 const columnsLoading = ref(false)
@@ -48,14 +55,22 @@ const editDialog = reactive({
   isEnum: false,
 })
 
+function tableRef(table: Pick<AdminDictTable, 'tableName' | 'schemaName' | 'rawTableName'>): ParsedTableRef {
+  return parseTableRef(table)
+}
+
 const filteredTables = computed<AdminDictTable[]>(() => {
   const keyword = tableKeyword.value.trim().toLowerCase()
   if (keyword === '') return tables.value
-  return tables.value.filter(
-    (item) =>
+  return tables.value.filter((item) => {
+    const parsed = tableRef(item)
+    return (
       item.tableName.toLowerCase().includes(keyword) ||
-      (item.businessName ?? '').toLowerCase().includes(keyword),
-  )
+      parsed.rawTableName.toLowerCase().includes(keyword) ||
+      parsed.schemaName.toLowerCase().includes(keyword) ||
+      (item.businessName ?? '').toLowerCase().includes(keyword)
+    )
+  })
 })
 
 const pendingFieldTotal = computed<number>(() =>
@@ -96,10 +111,29 @@ function statusMeta(row: unknown): { label: string; type: 'info' | 'success' | '
   return STATUS_META[asColumn(row).reviewStatus]
 }
 
+async function loadSchemas(): Promise<void> {
+  const seq = ++schemaSeq
+  try {
+    const list = await getAdminSchemas(kb.currentKbId)
+    if (seq !== schemaSeq) return
+    schemas.value = list
+  } catch {
+    if (seq !== schemaSeq) return
+    schemas.value = []
+  }
+}
+
 async function loadTables(): Promise<void> {
+  const seq = ++tableSeq
   tablesLoading.value = true
   try {
-    const result = await getAdminDictTables({ size: 500, dsId: kb.currentKbId })
+    const schemaName = (selectedSchema.value ?? '').trim()
+    const result = await getAdminDictTables({
+      size: 1000,
+      dsId: kb.currentKbId,
+      schemaName: schemaName !== '' ? schemaName : undefined,
+    })
+    if (seq !== tableSeq) return
     tables.value = result.list
     pending.value = false
     // 保持当前选中的表；表被删除/首次加载时选第一张
@@ -114,9 +148,10 @@ async function loadTables(): Promise<void> {
       columns.value = []
     }
   } catch (error) {
+    if (seq !== tableSeq) return
     handleError(error, '加载表列表')
   } finally {
-    tablesLoading.value = false
+    if (seq === tableSeq) tablesLoading.value = false
   }
 }
 
@@ -126,30 +161,46 @@ async function loadColumns(): Promise<void> {
     columns.value = []
     return
   }
+  const seq = ++columnSeq
   columnsLoading.value = true
   try {
+    const parsed = tableRef(table)
+    const fallbackSchema = (selectedSchema.value ?? '').trim()
+    const effectiveSchema = parsed.schemaName !== '' ? parsed.schemaName : fallbackSchema
     const result = await getAdminDictColumns({
       tableName: table.tableName,
+      schemaName: effectiveSchema !== '' ? effectiveSchema : undefined,
       reviewStatus: statusFilter.value === 'all' ? undefined : statusFilter.value,
-      // M11 起不传 dsId 默认查示例库，必须带当前知识库才能看到 epmp 字段
+      // M11 起不传 dsId 默认查示例库，必须带当前业务系统才能看到对应字段
       dsId: kb.currentKbId,
       size: 500,
     })
+    if (seq !== columnSeq) return
     // 后端若忽略 table_name 过滤会返回全表字段，这里再兜底过滤一次
-    const rows = result.list.filter((row) => row.tableName === table.tableName)
+    const rows = result.list.filter(
+      (row) => row.tableName === table.tableName || (parsed.rawTableName !== '' && row.tableName === parsed.rawTableName),
+    )
     columns.value =
       statusFilter.value === 'all' ? rows : rows.filter((row) => row.reviewStatus === statusFilter.value)
     pending.value = false
   } catch (error) {
+    if (seq !== columnSeq) return
     handleError(error, '加载字段列表')
   } finally {
-    columnsLoading.value = false
+    if (seq === columnSeq) columnsLoading.value = false
   }
 }
 
 async function refreshAll(): Promise<void> {
   await loadTables()
   await loadColumns()
+}
+
+async function onSchemaChange(): Promise<void> {
+  selectedTable.value = null
+  selectedRows.value = []
+  columns.value = []
+  await refreshAll()
 }
 
 async function selectTable(table: AdminDictTable): Promise<void> {
@@ -305,16 +356,19 @@ async function handleAiSuggest(): Promise<void> {
 watch(
   () => kb.currentKbId,
   async () => {
+    selectedSchema.value = ''
+    schemas.value = []
     selectedTable.value = null
+    selectedRows.value = []
     columns.value = []
-    await loadTables()
+    await Promise.all([loadSchemas(), loadTables()])
     await loadColumns()
   },
 )
 
 onMounted(async () => {
   void kb.load()
-  await loadTables()
+  await Promise.all([loadSchemas(), loadTables()])
   await loadColumns()
 })
 </script>
@@ -325,7 +379,7 @@ onMounted(async () => {
       <div>
         <h2 class="page-title">字段字典审核</h2>
         <div class="toolbar-summary">
-          <el-tag size="small" type="info" effect="plain">知识库：{{ kb.kbName(kb.currentKbId) }}</el-tag>
+          <el-tag size="small" type="info" effect="plain">业务系统：{{ kb.kbName(kb.currentKbId) }}</el-tag>
           <span>共 <strong>{{ tables.length }}</strong> 张表</span>
           <el-divider direction="vertical" />
           <span>
@@ -356,16 +410,30 @@ onMounted(async () => {
     <div class="review-body">
       <!-- 左侧表列表 -->
       <aside class="table-panel">
-        <el-input
-          v-model="tableKeyword"
-          size="small"
-          clearable
-          placeholder="搜索表名 / 中文名"
-          :prefix-icon="Search"
-          class="table-search"
-        />
+        <div class="table-filters">
+          <el-select
+            v-if="schemas.length > 1"
+            v-model="selectedSchema"
+            size="small"
+            clearable
+            value-on-clear=""
+            placeholder="所属库：全部库"
+            class="table-schema-select"
+            @change="onSchemaChange"
+          >
+            <el-option label="全部库" value="" />
+            <el-option v-for="schema in schemas" :key="schema" :label="schema" :value="schema" />
+          </el-select>
+          <el-input
+            v-model="tableKeyword"
+            size="small"
+            clearable
+            placeholder="搜索表名 / 中文名"
+            :prefix-icon="Search"
+          />
+        </div>
         <div v-if="!tablesLoading && filteredTables.length === 0" class="table-list-empty">
-          {{ kbEmptyText(kb.kbName(kb.currentKbId), '表') }}，请确认顶部选择的知识库是否正确。
+          {{ kbEmptyText(kb.kbName(kb.currentKbId), '表') }}，请确认顶部选择的业务系统是否正确。
         </div>
         <div v-loading="tablesLoading" class="table-list">
           <div
@@ -381,7 +449,18 @@ onMounted(async () => {
           >
             <span class="table-item-main">
               <InlineTableNameEdit :table="table" @updated="onTableNameUpdated" />
-              <span class="table-item-code mono">{{ table.tableName }}</span>
+            </span>
+            <span class="table-item-code-row">
+              <el-tag
+                v-if="tableRef(table).schemaName !== ''"
+                size="small"
+                type="info"
+                effect="plain"
+                class="schema-badge mono"
+              >
+                {{ tableRef(table).schemaName }}
+              </el-tag>
+              <span class="table-item-code mono" :title="table.tableName">{{ tableRef(table).rawTableName }}</span>
             </span>
             <span class="table-item-badge">
               <el-tag v-if="table.pendingCount > 0" type="warning" size="small" effect="plain">
@@ -399,8 +478,19 @@ onMounted(async () => {
       <section class="field-panel">
         <div class="field-header">
           <div class="field-title">
-            <strong>{{ selectedTable !== null ? selectedTable.businessName ?? selectedTable.tableName : '请选择表' }}</strong>
-            <span v-if="selectedTable !== null" class="mono muted">{{ selectedTable.tableName }}</span>
+            <strong>{{ selectedTable !== null ? selectedTable.businessName ?? tableRef(selectedTable).rawTableName : '请选择表' }}</strong>
+            <el-tag
+              v-if="selectedTable !== null && tableRef(selectedTable).schemaName !== ''"
+              size="small"
+              type="info"
+              effect="plain"
+              class="mono"
+            >
+              {{ tableRef(selectedTable).schemaName }}
+            </el-tag>
+            <span v-if="selectedTable !== null" class="mono muted" :title="selectedTable.tableName">
+              {{ tableRef(selectedTable).rawTableName }}
+            </span>
             <span v-if="selectedTable !== null" class="muted">
               待审 {{ selectedTable.pendingCount }} / 共 {{ selectedTable.columnCount }}
             </span>
@@ -440,7 +530,7 @@ onMounted(async () => {
           size="small"
           border
           row-key="id"
-          :empty-text="kbEmptyText(kb.kbName(kb.currentKbId), '字段') + '；若刚切换知识库，请确认顶部选择是否正确'"
+          :empty-text="kbEmptyText(kb.kbName(kb.currentKbId), '字段') + '；若刚切换业务系统，请确认顶部选择是否正确'"
           class="field-table"
           @selection-change="handleSelectionChange"
         >
@@ -599,9 +689,16 @@ onMounted(async () => {
   overflow: hidden;
 }
 
-.table-search {
+.table-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
   padding: 12px;
   border-bottom: 1px solid var(--sqlgen-border-subtle);
+}
+
+.table-schema-select {
+  width: 100%;
 }
 
 .table-list-empty {
@@ -657,9 +754,27 @@ onMounted(async () => {
   white-space: nowrap;
 }
 
+.table-item-code-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.schema-badge {
+  flex: 0 0 auto;
+  font-size: 10.5px;
+  height: 18px;
+  padding: 0 5px;
+  line-height: 16px;
+}
+
 .table-item-code {
+  min-width: 0;
   font-size: 11px;
   color: var(--sqlgen-text-muted);
+  word-break: break-all;
 }
 
 .table-item-badge {

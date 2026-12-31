@@ -52,6 +52,7 @@ const items = ref<SqlReviewItem[]>([])
 const total = ref(0)
 const page = ref(1)
 const pageSize = ref(20)
+let loadSeq = 0
 
 const counts = reactive<SqlReviewCounts>({ PENDING: 0, RESOLVED: 0, IGNORED: 0 })
 
@@ -166,6 +167,7 @@ function parseMessageIdInput(raw: string, notify: boolean): number | undefined |
 }
 
 async function loadList(): Promise<void> {
+  const seq = ++loadSeq
   loading.value = true
   try {
     const parsedMessageId = parseMessageIdInput(filters.messageId, false)
@@ -179,6 +181,7 @@ async function loadList(): Promise<void> {
       page: page.value,
       size: pageSize.value,
     })
+    if (seq !== loadSeq) return
     items.value = result.list
     total.value = result.total
     const nextCounts: SqlReviewCounts | null | undefined = result.counts
@@ -192,6 +195,7 @@ async function loadList(): Promise<void> {
     }
     pending.value = false
   } catch (error) {
+    if (seq !== loadSeq) return
     if (isApiNotFound(error)) {
       pending.value = true
       items.value = []
@@ -200,7 +204,7 @@ async function loadList(): Promise<void> {
     }
     ElMessage.error(toErrorMessage(error, '加载问题审查列表失败'))
   } finally {
-    loading.value = false
+    if (seq === loadSeq) loading.value = false
   }
 }
 
@@ -416,6 +420,7 @@ watch(
   () => kb.currentKbId,
   () => {
     page.value = 1
+    drawer.visible = false
     void loadList()
   },
 )
@@ -432,7 +437,7 @@ onMounted(async () => {
       <div>
         <h2 class="page-title">问题审查</h2>
         <p class="page-subtitle">查看使用中标记的错误 SQL，补充表/字段/枚举/口径或沉淀正确范例，处理完归档</p>
-        <el-tag class="kb-tag" size="small" type="info" effect="plain">知识库：{{ kb.kbName(kb.currentKbId) }}</el-tag>
+        <el-tag class="kb-tag" size="small" type="info" effect="plain">业务系统：{{ kb.kbName(kb.currentKbId) }}</el-tag>
       </div>
       <div class="header-actions">
         <el-button :icon="Refresh" :loading="loading" @click="loadList">刷新</el-button>

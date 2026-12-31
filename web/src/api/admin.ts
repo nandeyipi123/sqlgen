@@ -51,6 +51,7 @@ import type {
   SqlReviewListResult,
   SqlReviewStatus,
   SqlReviewSummary,
+  TableUpdatePayload,
   UpdateDictColumnPayload,
 } from './types'
 
@@ -58,20 +59,51 @@ import type {
 // 字段字典
 // ---------------------------------------------------------------------------
 
+/** 查询当前业务系统下的所有非空 schema（管理端） */
+export async function getAdminSchemas(dsId?: number): Promise<string[]> {
+  try {
+    const params: Record<string, number> = {}
+    if (dsId !== undefined) params.dsId = dsId
+    const raw = await request<unknown>({
+      url: '/admin/dict/schemas',
+      method: 'get',
+      params,
+      silent: true,
+    })
+    if (Array.isArray(raw)) {
+      return raw.filter((item): item is string => typeof item === 'string' && item.trim() !== '')
+    }
+    if (raw !== null && typeof raw === 'object') {
+      const record = raw as Record<string, unknown>
+      const list = Array.isArray(record.list) ? record.list : Array.isArray(record.schemas) ? record.schemas : []
+      return list.filter((item): item is string => typeof item === 'string' && item.trim() !== '')
+    }
+    return []
+  } catch (error) {
+    if (isApiNotFound(error) || isUnsupportedParamError(error)) {
+      return []
+    }
+    throw error
+  }
+}
+
 export interface AdminDictTableQuery {
   page?: number
   size?: number
   keyword?: string
   reviewStatus?: ReviewStatus
-  /** 知识库 id（多知识库） */
+  /** 业务系统 / 知识库 id */
   dsId?: number
+  /** 所属库（多库业务系统筛选） */
+  schemaName?: string
 }
 
 /** 表列表（含字段数与待审数） */
 export function getAdminDictTables(query: AdminDictTableQuery = {}): Promise<PagedList<AdminDictTable>> {
-  const { page = 1, size = 100, keyword, reviewStatus, dsId } = query
+  const { page = 1, size = 100, keyword, reviewStatus, dsId, schemaName } = query
   const params: Record<string, string | number> = { page, size }
   if (dsId !== undefined) params.dsId = dsId
+  if (schemaName !== undefined && schemaName.trim() !== '') params.schemaName = schemaName.trim()
   if (keyword !== undefined && keyword !== '') params.keyword = keyword
   if (reviewStatus !== undefined) {
     params.reviewStatus = reviewStatus
@@ -85,23 +117,30 @@ export function getAdminDictTables(query: AdminDictTableQuery = {}): Promise<Pag
   })
 }
 
+export const getAdminTables = getAdminDictTables
+
 export interface AdminDictColumnQuery {
   /** 不传则返回全部字段（用于枚举字段列表等跨表场景） */
   tableName?: string
   reviewStatus?: ReviewStatus
-  /** 知识库 id：M11 起不传默认示例库，审核页必须传 */
+  /** 业务系统 / 知识库 id：M11 起不传默认示例库，审核页必须传 */
   dsId?: number
+  /** 所属库（多库业务系统筛选） */
+  schemaName?: string
   page?: number
   size?: number
 }
 
 /** 字段列表；兼容后端 snake_case 参数（P0 修复前 camelCase 会被忽略） */
 export async function getAdminDictColumns(query: AdminDictColumnQuery = {}): Promise<PagedList<AdminDictColumn>> {
-  const { tableName, reviewStatus, dsId, page = 1, size = 500 } = query
+  const { tableName, reviewStatus, dsId, schemaName, page = 1, size = 500 } = query
   const baseParams: Record<string, string | number> = { page, size }
   if (tableName !== undefined && tableName !== '') {
     baseParams.tableName = tableName
     baseParams.table_name = tableName
+  }
+  if (schemaName !== undefined && schemaName.trim() !== '') {
+    baseParams.schemaName = schemaName.trim()
   }
   if (reviewStatus !== undefined) {
     baseParams.reviewStatus = reviewStatus
@@ -127,6 +166,8 @@ export async function getAdminDictColumns(query: AdminDictColumnQuery = {}): Pro
     silent: true,
   })
 }
+
+export const getAdminColumns = getAdminDictColumns
 
 /** 修改单个字段（中文名 / 审核状态 / 是否枚举） */
 export function updateAdminDictColumn(id: number, payload: UpdateDictColumnPayload): Promise<AdminDictColumn> {
@@ -478,24 +519,24 @@ export function batchReviewEnums(ids: number[], reviewStatus: number): Promise<B
 // 多知识库：表池（M5）
 // ---------------------------------------------------------------------------
 
-/** 修改表池状态：1 纳入核心池 / 0 移出 */
-export function updateDictTablePool(tableId: number, poolStatus: number): Promise<AdminDictTable> {
+/** 更新表元数据（中文名 / 表池状态 / 常用标记 / 强制过滤列） */
+export function updateDictTable(tableId: number, payload: TableUpdatePayload): Promise<AdminDictTable> {
   return request<AdminDictTable>({
     url: `/admin/dict/tables/${tableId}`,
     method: 'put',
-    data: { poolStatus },
+    data: payload,
     silent: true,
   })
 }
 
+/** 修改表池状态：1 纳入核心池 / 0 移出 */
+export function updateDictTablePool(tableId: number, poolStatus: number): Promise<AdminDictTable> {
+  return updateDictTable(tableId, { poolStatus })
+}
+
 /** 修改表中文名（businessName，会立即刷新 schema 缓存） */
 export function updateDictTableName(tableId: number, businessName: string): Promise<AdminDictTable> {
-  return request<AdminDictTable>({
-    url: `/admin/dict/tables/${tableId}`,
-    method: 'put',
-    data: { businessName },
-    silent: true,
-  })
+  return updateDictTable(tableId, { businessName })
 }
 
 // ---------------------------------------------------------------------------

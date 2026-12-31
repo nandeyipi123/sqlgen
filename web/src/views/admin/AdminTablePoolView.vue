@@ -7,12 +7,12 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Check, Minus, Refresh, Search } from '@element-plus/icons-vue'
 
-import { getAdminDictTables, updateDictTablePool } from '@/api/admin'
+import { getAdminDictTables, getAdminSchemas, updateDictTablePool } from '@/api/admin'
 import { isApiNotFound, toErrorMessage } from '@/api/http'
 import type { AdminDictTable } from '@/api/types'
 import InlineTableNameEdit from '@/components/InlineTableNameEdit.vue'
 import { useKnowledgeStore } from '@/stores/knowledge'
-import { kbEmptyText } from '@/utils/kb-filter'
+import { kbEmptyText, parseTableRef, type ParsedTableRef } from '@/utils/kb-filter'
 
 const PREFIX_OPTIONS = ['m_c', 'm_e', 'm_a', 'm_g', 'm_r']
 
@@ -20,19 +20,37 @@ const kb = useKnowledgeStore()
 const pending = ref(false)
 const loading = ref(false)
 const tables = ref<AdminDictTable[]>([])
+const schemas = ref<string[]>([])
+const selectedSchema = ref('')
 const keyword = ref('')
 const prefix = ref('')
 const updatingId = ref<number | null>(null)
 const batchLoading = ref(false)
 const selectedRows = ref<AdminDictTable[]>([])
 
+let schemaSeq = 0
+let tableSeq = 0
+
+function tableRef(row: unknown): ParsedTableRef {
+  return parseTableRef(row as Pick<AdminDictTable, 'tableName' | 'schemaName' | 'rawTableName'>)
+}
+
+const showSchemaColumn = computed<boolean>(
+  () => schemas.value.length > 1 || tables.value.some((row) => tableRef(row).schemaName !== ''),
+)
+
 const filteredTables = computed<AdminDictTable[]>(() => {
   const text = keyword.value.trim().toLowerCase()
   return tables.value.filter((row) => {
-    if (prefix.value !== '' && !row.tableName.startsWith(prefix.value)) return false
+    const parsed = tableRef(row)
+    if (prefix.value !== '' && !parsed.rawTableName.toLowerCase().startsWith(prefix.value.toLowerCase())) {
+      return false
+    }
     if (text === '') return true
     return (
       row.tableName.toLowerCase().includes(text) ||
+      parsed.rawTableName.toLowerCase().includes(text) ||
+      parsed.schemaName.toLowerCase().includes(text) ||
       (row.businessName ?? '').toLowerCase().includes(text) ||
       (row.tableComment ?? '').toLowerCase().includes(text)
     )
@@ -73,17 +91,37 @@ function handleError(error: unknown, action: string): void {
   ElMessage.error(toErrorMessage(error, `${action}失败，请稍后重试`))
 }
 
+async function loadSchemas(): Promise<void> {
+  const seq = ++schemaSeq
+  try {
+    const list = await getAdminSchemas(kb.currentKbId)
+    if (seq !== schemaSeq) return
+    schemas.value = list
+  } catch {
+    if (seq !== schemaSeq) return
+    schemas.value = []
+  }
+}
+
 async function loadTables(): Promise<void> {
+  const seq = ++tableSeq
   loading.value = true
   try {
-    const result = await getAdminDictTables({ size: 500, dsId: kb.currentKbId })
+    const schemaName = (selectedSchema.value ?? '').trim()
+    const result = await getAdminDictTables({
+      size: 1000,
+      dsId: kb.currentKbId,
+      schemaName: schemaName !== '' ? schemaName : undefined,
+    })
+    if (seq !== tableSeq) return
     tables.value = result.list
     selectedRows.value = []
     pending.value = false
   } catch (error) {
+    if (seq !== tableSeq) return
     handleError(error, '加载表列表')
   } finally {
-    loading.value = false
+    if (seq === tableSeq) loading.value = false
   }
 }
 
@@ -156,13 +194,17 @@ function handleSelectionChange(rows: AdminDictTable[]): void {
 watch(
   () => kb.currentKbId,
   () => {
+    selectedSchema.value = ''
+    schemas.value = []
+    prefix.value = ''
+    void loadSchemas()
     void loadTables()
   },
 )
 
 onMounted(async () => {
   void kb.load()
-  await loadTables()
+  await Promise.all([loadSchemas(), loadTables()])
 })
 </script>
 
@@ -176,7 +218,7 @@ onMounted(async () => {
         </p>
       </div>
       <div class="header-actions">
-        <el-tag size="small" type="info" effect="plain">知识库：{{ kb.kbName(kb.currentKbId) }}</el-tag>
+        <el-tag size="small" type="info" effect="plain">业务系统：{{ kb.kbName(kb.currentKbId) }}</el-tag>
         <el-button :icon="Refresh" :loading="loading" @click="loadTables">刷新</el-button>
       </div>
     </div>
@@ -222,6 +264,18 @@ onMounted(async () => {
       <div class="control-divider" />
 
       <div class="filter-bar">
+        <el-select
+          v-if="schemas.length > 1"
+          v-model="selectedSchema"
+          class="schema-select"
+          clearable
+          value-on-clear=""
+          placeholder="所属库：全部库"
+          @change="loadTables"
+        >
+          <el-option label="全部库" value="" />
+          <el-option v-for="schema in schemas" :key="schema" :label="schema" :value="schema" />
+        </el-select>
         <el-input
           v-model="keyword"
           class="filter-input"
@@ -256,13 +310,29 @@ onMounted(async () => {
         row-key="id"
         height="100%"
         class="pool-table"
-        :empty-text="kbEmptyText(kb.kbName(kb.currentKbId), '表') + '，请确认顶部选择的知识库是否正确'"
+        :empty-text="kbEmptyText(kb.kbName(kb.currentKbId), '表') + '，请确认顶部选择的业务系统是否正确'"
         @selection-change="handleSelectionChange"
       >
         <el-table-column type="selection" width="44" />
+        <el-table-column v-if="showSchemaColumn" label="所属库" width="165">
+          <template #default="{ row }">
+            <el-tag
+              v-if="tableRef(row).schemaName !== ''"
+              size="small"
+              type="info"
+              effect="plain"
+              class="mono"
+            >
+              {{ tableRef(row).schemaName }}
+            </el-tag>
+            <span v-else class="muted">—</span>
+          </template>
+        </el-table-column>
         <el-table-column label="表名" min-width="220">
           <template #default="{ row }">
-            <span class="mono table-name">{{ row.tableName }}</span>
+            <span class="mono table-name" :title="row.tableName">
+              {{ showSchemaColumn ? tableRef(row).rawTableName : row.tableName }}
+            </span>
           </template>
         </el-table-column>
         <el-table-column label="中文名" min-width="260">
@@ -401,8 +471,12 @@ onMounted(async () => {
   flex-wrap: wrap;
 }
 
+.schema-select {
+  width: 190px;
+}
+
 .filter-input {
-  width: 320px;
+  width: 300px;
 }
 
 .prefix-label {
@@ -447,5 +521,10 @@ onMounted(async () => {
 .table-name {
   font-weight: 600;
   color: var(--sqlgen-text);
+}
+
+.muted {
+  font-size: 12px;
+  color: var(--sqlgen-text-muted);
 }
 </style>

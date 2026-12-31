@@ -7,21 +7,27 @@ import { onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 import { CopyDocument, Refresh, Search } from '@element-plus/icons-vue'
 
-import { getDictTableColumns, getDictTables, searchDictColumns } from '@/api/dict'
+import { getDictTableColumns, getDictTables, getPublicSchemas, searchDictColumns } from '@/api/dict'
 import { isApiNotFound, toErrorMessage } from '@/api/http'
 import type { DictColumn, DictColumnSearchItem, DictTable } from '@/api/types'
 import { useKnowledgeStore } from '@/stores/knowledge'
 import { copyText } from '@/utils/clipboard'
-import { kbEmptyText, tableBelongsToKb } from '@/utils/kb-filter'
+import { kbEmptyText, parseTableRef, tableBelongsToKb, type ParsedTableRef } from '@/utils/kb-filter'
 
 const kb = useKnowledgeStore()
 const keyword = ref('')
 const commonOnly = ref(false)
+const schemas = ref<string[]>([])
+const selectedSchema = ref('')
 const tables = ref<DictTable[]>([])
 const columns = ref<DictColumnSearchItem[]>([])
 const tablesLoading = ref(false)
 const columnsLoading = ref(false)
 const pending = ref(false)
+
+let schemaSeq = 0
+let tableSeq = 0
+let columnSeq = 0
 
 /** 表详情抽屉 */
 const drawer = reactive({
@@ -45,18 +51,42 @@ function handleError(error: unknown): void {
   ElMessage.error(toErrorMessage(error, '查询失败，请稍后重试'))
 }
 
+function tableRef(item: unknown): ParsedTableRef {
+  return parseTableRef(item as { tableName: string; schemaName?: string; rawTableName?: string })
+}
+
+function currentSchemaParam(): string | undefined {
+  const value = (selectedSchema.value ?? '').trim()
+  return value !== '' ? value : undefined
+}
+
+async function loadSchemas(): Promise<void> {
+  const seq = ++schemaSeq
+  try {
+    const list = await getPublicSchemas(kb.currentKbId)
+    if (seq !== schemaSeq) return
+    schemas.value = list
+  } catch {
+    if (seq !== schemaSeq) return
+    schemas.value = []
+  }
+}
+
 async function loadTables(): Promise<void> {
+  const seq = ++tableSeq
   tablesLoading.value = true
   try {
-    const result = await getDictTables(keyword.value.trim(), commonOnly.value, kb.currentKbId)
+    const result = await getDictTables(keyword.value.trim(), commonOnly.value, kb.currentKbId, currentSchemaParam())
+    if (seq !== tableSeq) return
     tables.value = result.dsScoped
       ? result.list
       : result.list.filter((table) => tableBelongsToKb(table.tableName, kb.currentKbId))
     pending.value = false
   } catch (error) {
+    if (seq !== tableSeq) return
     handleError(error)
   } finally {
-    tablesLoading.value = false
+    if (seq === tableSeq) tablesLoading.value = false
   }
 }
 
@@ -66,17 +96,20 @@ async function loadColumns(): Promise<void> {
     columns.value = []
     return
   }
+  const seq = ++columnSeq
   columnsLoading.value = true
   try {
-    const result = await searchDictColumns(text, 50, kb.currentKbId)
+    const result = await searchDictColumns(text, 50, kb.currentKbId, currentSchemaParam())
+    if (seq !== columnSeq) return
     columns.value = result.dsScoped
       ? result.list
       : result.list.filter((column) => tableBelongsToKb(column.tableName, kb.currentKbId))
     pending.value = false
   } catch (error) {
+    if (seq !== columnSeq) return
     handleError(error)
   } finally {
-    columnsLoading.value = false
+    if (seq === columnSeq) columnsLoading.value = false
   }
 }
 
@@ -87,6 +120,7 @@ async function handleSearch(): Promise<void> {
 function handleReset(): void {
   keyword.value = ''
   commonOnly.value = false
+  selectedSchema.value = ''
   columns.value = []
   void loadTables()
 }
@@ -120,13 +154,17 @@ async function copyColumnName(columnName: string): Promise<void> {
 watch(
   () => kb.currentKbId,
   () => {
+    selectedSchema.value = ''
+    schemas.value = []
+    drawer.visible = false
+    void loadSchemas()
     void handleSearch()
   },
 )
 
 onMounted(async () => {
   void kb.load()
-  await loadTables()
+  await Promise.all([loadSchemas(), loadTables()])
 })
 </script>
 
@@ -136,7 +174,7 @@ onMounted(async () => {
       <div>
         <h2 class="page-title">字段速查</h2>
         <p class="page-subtitle">按拼音字段名或中文名搜索表与字段，避免写 SQL 时记错字段。</p>
-        <el-tag class="kb-tag" size="small" type="info" effect="plain">知识库：{{ kb.kbName(kb.currentKbId) }}</el-tag>
+        <el-tag class="kb-tag" size="small" type="info" effect="plain">业务系统：{{ kb.kbName(kb.currentKbId) }}</el-tag>
       </div>
       <el-button :icon="Refresh" :loading="tablesLoading" @click="handleSearch">刷新</el-button>
     </div>
@@ -153,6 +191,19 @@ onMounted(async () => {
 
     <el-card shadow="never" class="search-card">
       <div class="search-bar">
+        <el-select
+          v-if="schemas.length > 1"
+          v-model="selectedSchema"
+          class="schema-select"
+          size="large"
+          clearable
+          value-on-clear=""
+          placeholder="所属库：全部库"
+          @change="handleSearch"
+        >
+          <el-option label="全部库" value="" />
+          <el-option v-for="schema in schemas" :key="schema" :label="schema" :value="schema" />
+        </el-select>
         <el-input
           v-model="keyword"
           class="search-input"
@@ -179,7 +230,7 @@ onMounted(async () => {
       </div>
 
       <div v-if="!tablesLoading && tables.length === 0" class="empty-hint">
-        {{ kbEmptyText(kb.kbName(kb.currentKbId), '表') }}，请确认顶部选择的知识库是否正确。
+        {{ kbEmptyText(kb.kbName(kb.currentKbId), '表') }}，请确认顶部选择的业务系统是否正确。
       </div>
       <div v-loading="tablesLoading" class="table-grid">
         <el-card
@@ -190,8 +241,19 @@ onMounted(async () => {
           @click="openTable(table)"
         >
           <div class="table-card-head">
-            <span class="table-name mono">{{ table.tableName }}</span>
-            <el-tag v-if="table.isCommon" type="success" size="small" effect="plain">常用</el-tag>
+            <span class="table-name mono" :title="table.tableName">{{ tableRef(table).rawTableName }}</span>
+            <div class="table-card-tags">
+              <el-tag
+                v-if="tableRef(table).schemaName !== ''"
+                size="small"
+                type="info"
+                effect="plain"
+                class="schema-tag mono"
+              >
+                {{ tableRef(table).schemaName }}
+              </el-tag>
+              <el-tag v-if="table.isCommon" type="success" size="small" effect="plain">常用</el-tag>
+            </div>
           </div>
           <div class="table-display-name">{{ displayNameText(table.displayName) }}</div>
           <div class="table-card-meta">
@@ -220,10 +282,21 @@ onMounted(async () => {
         class="field-table"
         :empty-text="kbEmptyText(kb.kbName(kb.currentKbId), '字段')"
       >
-          <el-table-column prop="tableName" label="所属表" width="150">
+          <el-table-column prop="tableName" label="所属表" min-width="230">
             <template #default="{ row }">
-              <span class="mono">{{ row.tableName }}</span>
-              <span v-if="row.tableDisplayName" class="table-display-inline">{{ row.tableDisplayName }}</span>
+              <div class="column-table-cell">
+                <el-tag
+                  v-if="tableRef(row).schemaName !== ''"
+                  size="small"
+                  type="info"
+                  effect="plain"
+                  class="schema-tag mono"
+                >
+                  {{ tableRef(row).schemaName }}
+                </el-tag>
+                <span class="mono" :title="row.tableName">{{ tableRef(row).rawTableName }}</span>
+                <span v-if="row.tableDisplayName" class="table-display-inline">{{ row.tableDisplayName }}</span>
+              </div>
             </template>
           </el-table-column>
           <el-table-column prop="columnName" label="字段名" width="150">
@@ -305,9 +378,14 @@ onMounted(async () => {
   flex-wrap: wrap;
 }
 
+.schema-select {
+  width: 190px;
+  flex: 0 0 auto;
+}
+
 .search-input {
-  flex: 1 1 420px;
-  min-width: 260px;
+  flex: 1 1 380px;
+  min-width: 240px;
 }
 
 .result-section {
@@ -371,15 +449,38 @@ onMounted(async () => {
 
 .table-card-head {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 8px;
 }
 
 .table-name {
+  min-width: 0;
   font-size: 14px;
   font-weight: 600;
   color: var(--sqlgen-accent);
+  word-break: break-all;
+}
+
+.table-card-tags {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.schema-tag {
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+.column-table-cell {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
 .table-display-name {

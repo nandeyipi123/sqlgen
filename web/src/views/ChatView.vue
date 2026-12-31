@@ -839,7 +839,7 @@ onBeforeUnmount(() => {
       <div class="session-scope">
         <el-radio-group v-model="sessionScope" size="small">
           <el-radio-button value="all">全部会话</el-radio-button>
-          <el-radio-button value="current">仅本库</el-radio-button>
+          <el-radio-button value="current">仅本系统</el-radio-button>
         </el-radio-group>
         <span class="scope-hint">{{ kb.kbName(kb.currentKbId) }}</span>
       </div>
@@ -868,7 +868,7 @@ onBeforeUnmount(() => {
 
         <el-empty
           v-if="!sessionsLoading && visibleSessions.length === 0 && sessionsError === ''"
-          :description="sessionScope === 'all' ? '还没有提过问题' : `当前知识库（${kb.kbName(kb.currentKbId)}）还没有会话`"
+          :description="sessionScope === 'all' ? '还没有提过问题' : `当前业务系统（${kb.kbName(kb.currentKbId)}）还没有会话`"
           :image-size="56"
           class="session-empty"
         />
@@ -910,10 +910,10 @@ onBeforeUnmount(() => {
         <div class="header-kb">
           <!-- 侧栏隐藏时才需要这个入口（侧栏显示时用侧栏里的【新建会话】） -->
           <el-button v-if="!SHOW_HISTORY_SIDEBAR" size="small" :icon="Plus" @click="newChat">新建会话</el-button>
-          <el-tag size="small" type="info" effect="plain">知识库：{{ kb.kbName(sessionKbId) }}</el-tag>
+          <el-tag size="small" type="info" effect="plain">业务系统：{{ kb.kbName(sessionKbId) }}</el-tag>
           <el-tooltip
             v-if="kb.sessionLock !== null"
-            content="当前会话已绑定知识库，追问不能换库；需要换库请先新建会话"
+            content="当前会话已绑定业务系统，追问不能换系统；需要换系统请先新建会话"
             placement="bottom-end"
           >
             <el-tag size="small" type="warning" effect="plain">已锁定</el-tag>
@@ -1007,15 +1007,21 @@ onBeforeUnmount(() => {
                   </div>
                   <div v-if="turn.message.tables.length > 0" class="insight-row">
                     <span class="insight-label">用到的表</span>
-                    <el-tag
-                      v-for="tableName in turn.message.tables"
-                      :key="tableName"
-                      size="small"
-                      effect="plain"
-                      class="table-tag"
-                    >
-                      {{ tableName }}
-                    </el-tag>
+                    <div class="table-tag-list">
+                      <el-tag
+                        v-for="tableName in turn.message.tables"
+                        :key="tableName"
+                        size="small"
+                        effect="plain"
+                        class="table-tag mono"
+                        :title="tableName"
+                      >
+                        <template v-if="tableName.includes('.')">
+                          <span class="table-tag-schema">{{ tableName.slice(0, tableName.indexOf('.') + 1) }}</span><span>{{ tableName.slice(tableName.indexOf('.') + 1) }}</span>
+                        </template>
+                        <template v-else>{{ tableName }}</template>
+                      </el-tag>
+                    </div>
                   </div>
                 </section>
 
@@ -1737,8 +1743,26 @@ onBeforeUnmount(() => {
   line-height: 1.7;
 }
 
+.table-tag-list {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
 .table-tag {
-  margin-right: 4px;
+  max-width: 100%;
+  height: auto;
+  padding: 2px 7px;
+  line-height: 1.45;
+  white-space: normal;
+  word-break: break-all;
+}
+
+.table-tag-schema {
+  color: var(--sqlgen-text-muted);
+  font-weight: 400;
 }
 
 .preview-section {
