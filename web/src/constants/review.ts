@@ -24,4 +24,14 @@ export const RESOLUTION_TYPE_OPTIONS: string[] = [
 ]
 
 /** 范例业务域（与后端 VALID_DOMAINS 一致） */
-export const EXAMPLE_DOMAIN_OPTIONS: string[] = ['客户档案', '电费', '电量', '计量', '台区', '其他']
+export const EXAMPLE_DOMAIN_OPTIONS: string[] = [
+  '客户档案',
+  '电费',
+  '电量',
+  '计量',
+  '台区',
+  '采集',
+  '费控',
+  '缴费',
+  '其他',
+]

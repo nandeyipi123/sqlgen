@@ -24,7 +24,7 @@ import { copyText } from '@/utils/clipboard'
 import { kbEmptyText, sqlBelongsToKb } from '@/utils/kb-filter'
 import { promptExampleTableChanges, promptMissingTables } from '@/utils/missing-tables'
 
-const DOMAIN_OPTIONS = ['客户档案', '电费', '电量', '计量', '台区', '其他']
+const DOMAIN_OPTIONS = ['客户档案', '电费', '电量', '计量', '台区', '采集', '费控', '缴费', '其他']
 
 const kb = useKnowledgeStore()
 const router = useRouter()
